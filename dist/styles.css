@@ -1,4 +1,4 @@
-/* Matches the Bangkok event page palette and layout. No logos or copied art. */
+/* Event page palette: yellow poster hero, pill buttons, Montserrat. */
 :root {
   color-scheme: dark;
   --bg: #0b0e11;
@@ -333,7 +333,7 @@ h1 {
 }
 .footer-grid { display: grid; gap: 22px; }
 .footer-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
-.footer-disclaimer { margin-top: 10px; max-width: 36ch; color: var(--ink); }
+.footer-disclaimer { margin-top: 10px; max-width: 46ch; color: var(--ink); }
 .footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .footer-links a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .footer-links a:hover { color: var(--yellow); }
