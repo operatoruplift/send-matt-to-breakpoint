@@ -1,4 +1,4 @@
-/* Binance Week sponsor page: motion layer.
+/* Consensus Hong Kong creator page: motion layer.
    Progressive: the page is complete without this file. Nothing here runs
    while the tab is hidden, and prefers-reduced-motion keeps everything still. */
 (() => {
@@ -115,7 +115,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   });
 
-  /* ---------- Hero globe: halftone dots on a screen grid, turning toward Bangkok ---------- */
+  /* ---------- Hero globe: halftone dots on a screen grid, turning toward Hong Kong ---------- */
   const canvas = document.querySelector('.hero-globe');
   const banner = document.querySelector('.hero-banner');
   if (!canvas || !banner || !canvas.getContext) return;
@@ -140,9 +140,9 @@
   };
   mask.src = '/assets/land-mask.png';
 
-  const BKK_LAT = 13.7563 * Math.PI / 180, BKK_LON = 100.5018 * Math.PI / 180;
-  const bkk = [Math.cos(BKK_LAT) * Math.sin(BKK_LON), Math.sin(BKK_LAT), Math.cos(BKK_LAT) * Math.cos(BKK_LON)];
-  const TILT = -0.24; // faces Bangkok's latitude
+  const HKG_LAT = 22.2830 * Math.PI / 180, HKG_LON = 114.1733 * Math.PI / 180;
+  const hkg = [Math.cos(HKG_LAT) * Math.sin(HKG_LON), Math.sin(HKG_LAT), Math.cos(HKG_LAT) * Math.cos(HKG_LON)];
+  const TILT = -0.39; // faces Hong Kong's latitude
   let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, cell = 9;
 
   function resize() {
@@ -157,7 +157,7 @@
 
   function draw(t) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const yaw = BKK_LON - 0.55 + t * 0.09;
+    const yaw = HKG_LON - 0.55 + t * 0.09;
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), ct = Math.cos(TILT), st = Math.sin(TILT);
     // soft disc, like the shade of the globe on the event banner
     ctx.fillStyle = 'rgba(120, 82, 0, 0.07)';
@@ -198,9 +198,9 @@
     ctx.fill(landPath);
     ctx.fillStyle = narrow ? 'rgba(96, 62, 0, 0.11)' : 'rgba(96, 62, 0, 0.15)';
     ctx.fill(seaPath);
-    // Bangkok pin when it faces us
-    const bx = cyw * bkk[0] - syw * bkk[2], bzY = syw * bkk[0] + cyw * bkk[2];
-    const sy = ct * bkk[1] + st * bzY, sz = -st * bkk[1] + ct * bzY;
+    // Hong Kong pin when it faces us
+    const bx = cyw * hkg[0] - syw * hkg[2], bzY = syw * hkg[0] + cyw * hkg[2];
+    const sy = ct * hkg[1] + st * bzY, sz = -st * hkg[1] + ct * bzY;
     if (sz > 0.12) {
       const pxp = cx + R * bx, pyp = cy - R * sy;
       const a = Math.min(1, (sz - 0.12) / 0.25);

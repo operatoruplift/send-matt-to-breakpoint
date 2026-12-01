@@ -1,4 +1,4 @@
-/* Brand-themed player for the reel on the Binance Week page.
+/* Brand-themed player for the reel on the creator page.
    Progressive: without this file the <video> keeps its native controls.
    Nothing downloads until someone presses play (preload="none"). */
 (() => {

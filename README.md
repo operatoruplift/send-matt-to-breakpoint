@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/banner.png" alt="Matt Sim, @RVAClassic. Independent creator page, Bangkok. Content from the floor. Short videos and X posts from Binance Blockchain Week at QSNCC, Bangkok, 28 to 29 Nov 2026. Spotlight $250, Feature $500, filmed 27 to 30 Nov, email, X or Telegram. binanceweek.rvaclassic.xyz. Beside the copy, the page's yellow hero with its halftone globe on a desktop and the packages section on a phone." width="100%">
+<img src="docs/readme/banner.png" alt="The previous Bangkok creator page, captured before this update. Matt Sim, @RVAClassic. The live page is now independent creator coverage for Consensus Hong Kong, 1 to 3 Feb 2027, at HKCEC. Spotlight $250, Feature $500." width="100%">
 
 <br><br>
 
@@ -11,12 +11,12 @@
 <br><br>
 
 <img src="https://img.shields.io/badge/packages-%24250_and_%24500-F0B90B?style=flat-square&labelColor=0B0E11" alt="Packages at $250 and $500">
-<img src="https://img.shields.io/badge/event-Bangkok%2C_28_to_29_Nov_2026-FCD535?style=flat-square&labelColor=0B0E11" alt="Event in Bangkok, 28 to 29 Nov 2026">
+<img src="https://img.shields.io/badge/event-Hong_Kong%2C_1_to_3_Feb_2027-FCD535?style=flat-square&labelColor=0B0E11" alt="Event in Hong Kong, 1 to 3 Feb 2027">
 <img src="https://img.shields.io/badge/build-none%2C_static_HTML-C5CCD4?style=flat-square&labelColor=0B0E11" alt="No build step, static HTML">
 <img src="https://img.shields.io/badge/hosted_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=0B0E11" alt="Hosted on Vercel">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6F6163?style=flat-square&labelColor=0B0E11" alt="License: MIT"></a>
 
-<h3>Content from the floor at Binance Blockchain Week.</h3>
+<h3>Content from the floor at Consensus Hong Kong.</h3>
 
 <b>Meet Matt</b> &nbsp;→&nbsp; <b>See the posts</b> &nbsp;→&nbsp; <b>Pick Spotlight or Feature</b> &nbsp;→&nbsp; <b>Email Matt</b>
 
@@ -35,12 +35,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/screens-dark.png">
-  <img src="docs/readme/screens-light.png" alt="Four sections of the page on a phone. 01, meet Matt: what he films and writes on the ground, with no invented product claims and no token promotion. 02, see the posts: recent posts from @RVAClassic with their real view, like and reply counts, pulled on 22 Nov 2026. 03, pick a package: Spotlight at $250 for one video and one post, or Feature at $500 for two videos, a thread and a recap mention. 04, book it: email, X or Telegram; agree the filming window, Matt films 27 to 30 Nov, and final files arrive within 72 hours." width="100%">
+  <img src="docs/readme/screens-light.png" alt="The previous Bangkok page on a phone, captured 22 November 2026. The live page is now Consensus Hong Kong, 1 to 3 Feb 2027. The capture shows four sections: meet Matt, recent posts, Spotlight at $250 or Feature at $500, and booking by email, X or Telegram." width="100%">
 </picture>
 
 <p align="center"><sub>Captured from the live page, binanceweek.rvaclassic.xyz, on 22 November 2026 at phone size.</sub></p>
 
-**This is an independent creator page for Matt Sim (@RVAClassic).** It offers two content packages for Binance Blockchain Week at QSNCC, Bangkok. The main event is 28 to 29 Nov 2026. Side events run 27 to 30 Nov 2026. The page is live at [binanceweek.rvaclassic.xyz](https://binanceweek.rvaclassic.xyz). The page's own design does not use the event company's marks; the embedded reel, made for the week, shows the Binance Blockchain Week lockup. The footer states that the page is not affiliated with or endorsed by Binance.
+**This is an independent creator page for Matt Sim (@RVAClassic).** It offers two content packages for Consensus Hong Kong 2027, CoinDesk's Asia flagship, at the Hong Kong Convention and Exhibition Centre. The event is 1 to 3 Feb 2027, focused on digital assets, tokenization, institutional finance and AI. The page is live at [binanceweek.rvaclassic.xyz](https://binanceweek.rvaclassic.xyz). The pictures in this README are the previous Bangkok page, captured on 22 November 2026. The footer states that the page is not affiliated with or endorsed by CoinDesk or Consensus.
 
 There is no checkout. Each package button opens an email to matthew.d.sim@gmail.com with the package in the subject line, and sponsors can also message [@RVAClassic on X](https://x.com/RVAClassic) or [@operatoruplift on Telegram](https://t.me/operatoruplift). Matt is looking for one Feature ($500) and one Spotlight ($250), $750 in total support for the week. The offer is a draft: nothing has been sent or booked.
 
@@ -58,8 +58,8 @@ The same repository serves Matt's portfolio at [rvaclassic.xyz](https://rvaclass
 <table>
   <tr valign="top">
     <td width="33%"><b>No build step</b><br><sub>Hand-written HTML, CSS and JavaScript in <code>dist/</code>. Vercel runs no install or build command and serves the folder exactly as committed.</sub></td>
-    <td width="33%"><b>One deploy, host routing</b><br><sub><a href="vercel.json"><code>vercel.json</code></a> sends <code>rvaclassic.xyz</code> to the portfolio, and sends <code>/llms.txt</code> on the sponsor hosts and on <code>*.vercel.app</code> to the Bangkok offer file.</sub></td>
-    <td width="33%"><b>Email, X or Telegram</b><br><sub>Sponsors write to matthew.d.sim@gmail.com (Spotlight uses the subject “Binance Week Spotlight ($250)”, Feature uses “Binance Week Feature ($500)”), or message @RVAClassic on X or @operatoruplift on Telegram.</sub></td>
+    <td width="33%"><b>One deploy, host routing</b><br><sub><a href="vercel.json"><code>vercel.json</code></a> sends <code>rvaclassic.xyz</code> to the portfolio, and sends <code>/llms.txt</code> on the sponsor hosts and on <code>*.vercel.app</code> to the Consensus Hong Kong offer file.</sub></td>
+    <td width="33%"><b>Email, X or Telegram</b><br><sub>Sponsors write to matthew.d.sim@gmail.com (Spotlight uses the subject “Consensus Hong Kong Spotlight ($250)”, Feature uses “Consensus Hong Kong Feature ($500)”), or message @RVAClassic on X or @operatoruplift on Telegram.</sub></td>
   </tr>
 </table>
 
@@ -69,7 +69,7 @@ The same repository serves Matt's portfolio at [rvaclassic.xyz](https://rvaclass
 
 ## The packages
 
-As listed on the sponsor page. Figures for the X posts were pulled Nov 23, 2026.
+As listed on the sponsor page. The follower count is 9,556 as of 1 December 2026. The pinned @toly post is about 35,600 impressions and 195 likes as of that date. The other X post figures were pulled 23 November 2026.
 
 <table>
   <tr>
@@ -89,7 +89,7 @@ As listed on the sponsor page. Figures for the X posts were pulled Nov 23, 2026.
   </tr>
 </table>
 
-Filmed 27 to 30 Nov 2026 (Asia/Bangkok). Delivered within 72 hours of filming. What is not included: guaranteed view counts, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
+Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming. Filming inside HKCEC needs written permission from the CoinDesk events team. What is not included: guaranteed view counts, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
 
 <br>
 
@@ -111,7 +111,7 @@ Filmed 27 to 30 Nov 2026 (Asia/Bangkok). Delivered within 72 hours of filming. W
 <table>
   <tr valign="top">
     <td width="16%" align="center"><img src="https://img.shields.io/badge/LIVE-34d399?style=for-the-badge" alt="Live"></td>
-    <td>The sponsor page is live at <a href="https://binanceweek.rvaclassic.xyz">binanceweek.rvaclassic.xyz</a>, and the previous sponsor address, breakpoint.rvaclassic.xyz, now shows the same page. Main event 28 to 29 Nov 2026 at QSNCC, Bangkok. Side events 27 to 30 Nov 2026. Filming 27 to 30 Nov 2026 (Asia/Bangkok), with delivery within 72 hours.</td>
+    <td>The sponsor page is live at <a href="https://binanceweek.rvaclassic.xyz">binanceweek.rvaclassic.xyz</a>, and the previous sponsor address, breakpoint.rvaclassic.xyz, shows the same page. Consensus Hong Kong, 1 to 3 Feb 2027 at HKCEC. Filming 1 to 3 Feb 2027 (Asia/Hong_Kong), with delivery within 72 hours.</td>
     <td width="22%"><a href="https://binanceweek.rvaclassic.xyz">Sponsor page</a></td>
   </tr>
   <tr valign="top">
@@ -170,10 +170,11 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 
 | Path | Contents |
 |---|---|
-| `dist/index.html` | Sponsor page, Spotlight and Feature, and social metadata for binanceweek.rvaclassic.xyz |
+| `dist/index.html` | Sponsor page for Consensus Hong Kong 2027, Spotlight and Feature, and social metadata |
 | `dist/styles.css` | Event-site palette, yellow poster hero, pill buttons, Montserrat, and the motion layer (reveals, timeline, ticker, reduced-motion rules) for the sponsor page |
-| `dist/bbw.js` | Sponsor-page motion: the halftone globe drawn on a canvas (turns toward Bangkok, pauses off screen and for reduced motion), scroll reveals, count-ups, section highlight, the mobile action bar and silent film previews |
-| `dist/assets/binanceweek-og.png` | The 1200 by 630 share image for binanceweek.rvaclassic.xyz, in the page's palette and Montserrat. The page requests it as `?v=2`; raise that number when the image changes so X and Telegram fetch the new one |
+| `dist/bbw.js` | Sponsor-page motion: the halftone globe drawn on a canvas (turns toward Hong Kong, pauses off screen and for reduced motion), scroll reveals, count-ups, section highlight, the mobile action bar and silent film previews |
+| `dist/assets/consensus-hk-og.png` | The 1200 by 630 share image, in the page's palette. The page requests it as `?v=1`; raise that number when the image changes so X and Telegram fetch the new one |
+| `dist/assets/binanceweek-og.png` | The previous Bangkok share image, kept in the folder and no longer requested by the page |
 | `dist/assets/land-mask.png` | 360×180 one-bit land and sea grid the globe samples, downsampled from the earth specular map in the three.js examples |
 | `dist/reel-player.js` | The brand-themed player for the reel: poster with a play button, chaptered timeline with hover preview, keyboard control, sound and full screen, auto-hiding controls, an end screen with the booking buttons. Without it the video keeps its native controls |
 | `dist/assets/reel/` | The 54-second reel at 1080p (24 MB, for sharp screens) and 720p (11 MB, phones and Save-Data), and its poster. Nothing downloads until play |
@@ -200,13 +201,13 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 
 The sponsor page uses Montserrat from Google Fonts, a free stand-in for the event site's commercial display face. Archivo and IBM Plex Mono remain in [`dist/assets/fonts/`](dist/assets/fonts) with their SIL Open Font Licenses, and the current page does not load them.
 
-The sponsor page uses Matt's existing portrait and the RVAClassic mark. Its own design does not include the event company's marks, wordmarks, or trademarked art; the hero globe is drawn in code from a land mask. The exception is the reel in `dist/assets/reel/`: it shows the Binance Blockchain Week lockup traced from the event's Bangkok banner, it is cut to Lil Uzi Vert's "20 Min" (the page credits the song under the player), and its event footage comes from Matt's Photon private dinner and Founders mixer films. The X and Telegram glyphs come from [Simple Icons](https://simpleicons.org/) (CC0). The event films section reuses the portfolio's Photon and Founders mixer films and links the two TikTok pieces listed there. X metrics on the page are the figures pulled Nov 23, 2026, from the public posts linked there (views, reposts, quotes and bookmarks through the FxTwitter API; likes and replies checked against X's own syndication endpoint). Older artwork and video files remain in `dist/assets/` and are not used by the current page.
+The sponsor page uses Matt's existing portrait and the RVAClassic mark. Its own design does not include the event company's marks, wordmarks, or trademarked art; the hero globe is drawn in code from a land mask and turns toward Hong Kong. The reel in `dist/assets/reel/` was made for a previous conference week: it shows that week's lockup, it is cut to Lil Uzi Vert's "20 Min" (the page credits the song under the player), and its event footage comes from Matt's Photon private dinner and Founders mixer films. The X and Telegram glyphs come from [Simple Icons](https://simpleicons.org/) (CC0), as do the Binance diamond and OKX block mark on the portfolio. The event films section reuses the portfolio's Photon and Founders mixer films and links the two TikTok pieces listed there, including the prior Consensus Hong Kong recap (29k+ views). X follower count is 9,556 as of 1 December 2026. The pinned @toly post is about 35,600 impressions and 195 likes as of that date. Older post metrics on the page are the figures pulled 23 November 2026 (views, reposts, quotes and bookmarks through the FxTwitter API; likes and replies checked against X's own syndication endpoint). Older artwork and video files remain in `dist/assets/` and are not used by the current page.
 
 <details>
 <summary><b>Portfolio content and attribution notes</b></summary>
 <br>
 
-The portfolio keeps the sky and projector hero from its supplied template, with Builder, Founder, Events and Creator sections adapted to Matt's real work. The Starter Launch Drop is $100 one-time for the website and launch package, plus $50 a month for hosting and maintenance; initial domain registration and setup are included for now, and scope, delivery date and future domain renewals are agreed before kickoff. Video editing, graphic design, social media management and business development are separate custom projects with brief links and scoped quotes. Operator Uplift is described with 7,150+ accounts on both sites, the figure Matt confirmed on 22 November 2026; AI review is described as one verification signal. Historical Velocity Esports partnerships are labeled separately from Operator Uplift's use of Solana. The Featured in section links to original features from CEO Weekly, Voyage New York and New York Weekly supplied by Matt, each labeled branded content to match its publication's disclosure. Additional testimonials require original sources before inclusion.
+The portfolio keeps the sky and projector hero from its supplied template, with Builder, Founder, Events and Creator sections adapted to Matt's real work. The Starter Launch Drop is $100 one-time for the website and launch package, plus $50 a month for hosting and maintenance; initial domain registration and setup are included for now, and scope, delivery date and future domain renewals are agreed before kickoff. Video editing, graphic design, social media management and business development are separate custom projects with brief links and scoped quotes. Operator Uplift is described with 7,150+ accounts on both sites, the figure Matt confirmed on 22 November 2026; AI review is described as one verification signal. Historical Velocity Esports partnerships are labeled separately from Operator Uplift's use of Solana. Binance KOL and OKX KOL were announced 1 December 2026. Solflare Guardian was announced 22 November 2026. Nansen is listed as Community Ambassador since June 2026. Cookies Global is listed as represented at two Breakpoints. The swap.io client video and the Solana Spaces Breakpoint merch video link the posts on X. The Featured in section links to original features from CEO Weekly, Voyage New York and New York Weekly supplied by Matt, each labeled branded content to match its publication's disclosure. Additional testimonials require original sources before inclusion.
 
 The Featured in section links interviews from Web3 TV, Ivy Tier, Web3 Educator, Matt's Operator Uplift interview archive, Benyam Ephrem, Outpost Lookout and Secret Experts Podcast Episode 18. The original Web3 TV upload replaces the duplicate Operator Uplift repost. The unlisted archive link was supplied for inclusion by Matt; the Spotify episode covers an earlier AI-agent chapter of Operator Uplift. Thumbnails for the YouTube interviews come from the linked uploads. LinkedIn reach is the rounded public-profile count displayed on October 22, 2026. The Actioners and The Residency story links Matt's own posts documenting the rejection and later selection. The EMpower Founders Residency line links the residency's Da Nang 2026 cohort page, which lists Matt Sim of Uplift among the founders. Founders Inc workspace use was confirmed by Matt; workspace use is not described as program acceptance.
 
