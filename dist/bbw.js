@@ -160,7 +160,7 @@
     const yaw = HKG_LON - 0.55 + t * 0.09;
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), ct = Math.cos(TILT), st = Math.sin(TILT);
     // soft disc, like the shade of the globe on the event banner
-    ctx.fillStyle = 'rgba(120, 82, 0, 0.07)';
+    ctx.fillStyle = 'rgba(38, 236, 255, 0.05)';
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
     const landPath = new Path2D(), seaPath = new Path2D();
     const x0 = Math.floor((cx - R) / cell) * cell, y0 = Math.floor((cy - R) / cell) * cell;
@@ -194,9 +194,9 @@
       }
     }
     const narrow = W < 720;
-    ctx.fillStyle = narrow ? 'rgba(96, 62, 0, 0.24)' : 'rgba(96, 62, 0, 0.3)';
+    ctx.fillStyle = narrow ? 'rgba(38, 236, 255, 0.34)' : 'rgba(38, 236, 255, 0.42)';
     ctx.fill(landPath);
-    ctx.fillStyle = narrow ? 'rgba(96, 62, 0, 0.11)' : 'rgba(96, 62, 0, 0.15)';
+    ctx.fillStyle = narrow ? 'rgba(38, 236, 255, 0.09)' : 'rgba(38, 236, 255, 0.12)';
     ctx.fill(seaPath);
     // Hong Kong pin when it faces us
     const bx = cyw * hkg[0] - syw * hkg[2], bzY = syw * hkg[0] + cyw * hkg[2];
@@ -205,10 +205,10 @@
       const pxp = cx + R * bx, pyp = cy - R * sy;
       const a = Math.min(1, (sz - 0.12) / 0.25);
       const phase = (t % 1.8) / 1.8;
-      ctx.strokeStyle = `rgba(11, 14, 17, ${0.55 * (1 - phase) * a})`;
+      ctx.strokeStyle = `rgba(255, 0, 98, ${0.45 * (1 - phase) * a})`;
       ctx.lineWidth = 2 * dpr;
       ctx.beginPath(); ctx.arc(pxp, pyp, (6 + phase * 26) * dpr, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = `rgba(11, 14, 17, ${0.9 * a})`;
+      ctx.fillStyle = `rgba(255, 0, 98, ${0.6 * a})`;
       ctx.beginPath(); ctx.arc(pxp, pyp, 5 * dpr, 0, Math.PI * 2); ctx.fill();
     }
   }

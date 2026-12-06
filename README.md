@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="docs/readme/banner.png" alt="Matt Sim, @RVAClassic. Independent creator page, Hong Kong. Content from the floor. Short videos and X posts from Consensus Hong Kong at HKCEC, 1 to 3 Feb 2027. Spotlight $250, Feature $500, filmed 1 to 3 Feb, email, X or Telegram. consensus.rvaclassic.xyz. Beside the copy, the page's yellow hero with its halftone globe on a desktop and the packages section on a phone." width="100%">
+<img src="docs/readme/banner.png" alt="Matt Sim, @RVAClassic. Independent creator page, Hong Kong. Content from the floor. Short videos and X posts from Consensus Hong Kong at HKCEC, 1 to 3 Feb 2027. Spotlight $250, Feature $500, filmed 1 to 3 Feb, email, X or Telegram. consensus.rvaclassic.xyz. Beside the copy, the page's black hero with its cyan dot globe on a desktop and the packages section on a phone." width="100%">
 
 <br><br>
 
-<a href="https://consensus.rvaclassic.xyz/#packages"><img src="https://img.shields.io/badge/See_the_packages-F0B90B?style=for-the-badge&labelColor=0B0E11" alt="See the packages" height="36"></a>&nbsp;&nbsp;
-<a href="https://rvaclassic.xyz"><img src="https://img.shields.io/badge/See_the_portfolio-171C23?style=for-the-badge&labelColor=0B0E11" alt="See the portfolio" height="36"></a>&nbsp;&nbsp;
-<a href="mailto:matthew.d.sim@gmail.com"><img src="https://img.shields.io/badge/Email_Matt-FCD535?style=for-the-badge&labelColor=0B0E11" alt="Email Matt" height="36"></a>
+<a href="https://consensus.rvaclassic.xyz/#packages"><img src="https://img.shields.io/badge/See_the_packages-26ECFF?style=for-the-badge&labelColor=000000" alt="See the packages" height="36"></a>&nbsp;&nbsp;
+<a href="https://rvaclassic.xyz"><img src="https://img.shields.io/badge/See_the_portfolio-171C23?style=for-the-badge&labelColor=000000" alt="See the portfolio" height="36"></a>&nbsp;&nbsp;
+<a href="mailto:matthew.d.sim@gmail.com"><img src="https://img.shields.io/badge/Email_Matt-D70052?style=for-the-badge&labelColor=000000" alt="Email Matt" height="36"></a>
 
 <br><br>
 
-<img src="https://img.shields.io/badge/packages-%24250_and_%24500-F0B90B?style=flat-square&labelColor=0B0E11" alt="Packages at $250 and $500">
-<img src="https://img.shields.io/badge/event-Hong_Kong%2C_1_to_3_Feb_2027-FCD535?style=flat-square&labelColor=0B0E11" alt="Event in Hong Kong, 1 to 3 Feb 2027">
-<img src="https://img.shields.io/badge/build-none%2C_static_HTML-C5CCD4?style=flat-square&labelColor=0B0E11" alt="No build step, static HTML">
-<img src="https://img.shields.io/badge/hosted_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=0B0E11" alt="Hosted on Vercel">
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6F6163?style=flat-square&labelColor=0B0E11" alt="License: MIT"></a>
+<img src="https://img.shields.io/badge/packages-%24250_and_%24500-26ECFF?style=flat-square&labelColor=000000" alt="Packages at $250 and $500">
+<img src="https://img.shields.io/badge/event-Hong_Kong%2C_1_to_3_Feb_2027-FBE072?style=flat-square&labelColor=000000" alt="Event in Hong Kong, 1 to 3 Feb 2027">
+<img src="https://img.shields.io/badge/build-none%2C_static_HTML-C5CCD4?style=flat-square&labelColor=000000" alt="No build step, static HTML">
+<img src="https://img.shields.io/badge/hosted_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=000000" alt="Hosted on Vercel">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6F6163?style=flat-square&labelColor=000000" alt="License: MIT"></a>
 
 <h3>Content from the floor at Consensus Hong Kong.</h3>
 
@@ -63,13 +63,13 @@ The same repository serves Matt's portfolio at [rvaclassic.xyz](https://rvaclass
   </tr>
 </table>
 
-<p align="center"><sub>Static HTML · CSS · Montserrat from Google Fonts · Vercel host routing</sub></p>
+<p align="center"><sub>Static HTML · CSS · Archivo and Inter · Vercel host routing</sub></p>
 
 <br>
 
 ## The packages
 
-As listed on the sponsor page. The follower count is 9,556 as of 1 December 2026. The pinned @toly post is about 35,600 impressions and 195 likes as of that date. The other X post figures were pulled 23 November 2026.
+As listed on the sponsor page. Every X figure on the page was pulled 6 December 2026: 9,588 followers, and the pinned @toly post at 36,107 views and 201 likes.
 
 <table>
   <tr>
@@ -171,13 +171,13 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 | Path | Contents |
 |---|---|
 | `dist/index.html` | Sponsor page for Consensus Hong Kong 2027, Spotlight and Feature, and social metadata |
-| `dist/styles.css` | Event-site palette, yellow poster hero, pill buttons, Montserrat, and the motion layer (reveals, timeline, ticker, reduced-motion rules) for the sponsor page |
-| `dist/bbw.js` | Sponsor-page motion: the halftone globe drawn on a canvas (turns toward Hong Kong, pauses off screen and for reduced motion), scroll reveals, count-ups, section highlight, the mobile action bar and silent film previews |
-| `dist/assets/consensus-hk-og.png` | The 1200 by 630 share image, in the page's palette. The page requests it as `?v=1`; raise that number when the image changes so X and Telegram fetch the new one |
+| `dist/styles.css` | The Consensus Hong Kong palette (black, cyan, pink and yellow), the pixel-block hero, pill buttons, the event's type names with free stand-ins, and the motion layer (reveals, timeline, ticker, reduced-motion rules) for the sponsor page |
+| `dist/bbw.js` | Sponsor-page motion: the cyan dot globe drawn on a canvas (turns toward Hong Kong, marked in pink, and pauses off screen and for reduced motion), scroll reveals, count-ups, section highlight, the mobile action bar and silent film previews |
+| `dist/assets/consensus-hk-og.png` | The 1200 by 630 share image, in the page's palette. The page requests it as `?v=2`; raise that number when the image changes so X and Telegram fetch the new one |
 | `dist/assets/binanceweek-og.png` | The previous Bangkok share image, kept in the folder and no longer requested by the page |
 | `dist/assets/land-mask.png` | 360×180 one-bit land and sea grid the globe samples, downsampled from the earth specular map in the three.js examples |
 | `dist/reel-player.js` | The brand-themed player for the reel: poster with a play button, chaptered timeline with hover preview, keyboard control, sound and full screen, auto-hiding controls, an end screen with the booking buttons. Without it the video keeps its native controls |
-| `dist/assets/reel/` | The 54-second reel at 1080p (24 MB, for sharp screens) and 720p (11 MB, phones and Save-Data), and its poster. Nothing downloads until play |
+| `dist/assets/reel/` | The 54-second reel at 1080p (24 MB, for sharp screens) and 720p (11 MB, phones and Save-Data), and its poster, a frame of the Photon dinner footage inside the reel. Nothing downloads until play |
 | `dist/site.js` | Unused video-dialog helper kept from the previous page |
 | `dist/journey.js`, `dist/journey.css` | Previous page animation, not loaded by the current sponsor page |
 | `dist/assets/` | Locally served images, fonts, illustrations and the sponsorship video |
@@ -199,9 +199,9 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 
 ## Credits and sources
 
-The sponsor page uses Montserrat from Google Fonts, a free stand-in for the event site's commercial display face. Archivo and IBM Plex Mono remain in [`dist/assets/fonts/`](dist/assets/fonts) with their SIL Open Font Licenses, and the current page does not load them.
+The sponsor page takes its palette from the Consensus Hong Kong site: black, white, cyan #26ECFF, pink #D70052 and yellow #FBE072. The event sets type in Roc Grotesk and Neue Haas Grotesk, served from its own Adobe Fonts kits; those kits are licensed to CoinDesk, so this page does not load them or copy their files. Its stylesheet names both families first, so adding an Adobe Fonts web project that includes them (one `<link>` in `dist/index.html`) switches the page to the real faces. Until then it uses Archivo, self-hosted from [`dist/assets/fonts/`](dist/assets/fonts) under the SIL Open Font License, for headings, and Helvetica Neue where the device has it, otherwise Inter from Google Fonts, for text. IBM Plex Mono remains in that folder, unused.
 
-The sponsor page uses Matt's existing portrait and the RVAClassic mark. Its own design does not include the event company's marks, wordmarks, or trademarked art; the hero globe is drawn in code from a land mask and turns toward Hong Kong. The reel in `dist/assets/reel/` was made for a previous conference week: it shows that week's lockup, it is cut to Lil Uzi Vert's "20 Min" (the page credits the song under the player), and its event footage comes from Matt's Photon private dinner and Founders mixer films. The X and Telegram glyphs come from [Simple Icons](https://simpleicons.org/) (CC0), as do the Binance diamond and OKX block mark on the portfolio. The event films section reuses the portfolio's Photon and Founders mixer films and links the two TikTok pieces listed there, including the prior Consensus Hong Kong recap (29k+ views). X follower count is 9,556 as of 1 December 2026. The pinned @toly post is about 35,600 impressions and 195 likes as of that date. Older post metrics on the page are the figures pulled 23 November 2026 (views, reposts, quotes and bookmarks through the FxTwitter API; likes and replies checked against X's own syndication endpoint). Older artwork and video files remain in `dist/assets/` and are not used by the current page.
+The sponsor page uses Matt's existing portrait and the RVAClassic mark. Its own design does not include the event company's marks, wordmarks, or trademarked art; the hero globe is drawn in code from a land mask and turns toward Hong Kong, and the pixel blocks are plain CSS squares. The reel in `dist/assets/reel/` was made for a previous conference week: it shows that week's lockup, it is cut to Lil Uzi Vert's "20 Min" (the page credits the song under the player), and its event footage comes from Matt's Photon private dinner and Founders mixer films. The X and Telegram glyphs come from [Simple Icons](https://simpleicons.org/) (CC0), as do the Binance diamond and OKX block mark on the portfolio. The event films section reuses the portfolio's Photon and Founders mixer films and links the two TikTok pieces listed there, including the prior Consensus Hong Kong recap (29k+ views). X figures were pulled 6 December 2026 through the FxTwitter API (the follower count, and each post's views, likes, reposts, replies, quotes and bookmarks), with the pinned post's likes and replies checked against X's own syndication endpoint. TikTok figures were read from TikTok the same day: 29,300 views on the Consensus Hong Kong recap and 34,900 on Interview Highlights. Older artwork and video files remain in `dist/assets/` and are not used by the current page.
 
 <details>
 <summary><b>Portfolio content and attribution notes</b></summary>
