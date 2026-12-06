@@ -2,7 +2,7 @@
 
 > Independent creator page. Not affiliated with or endorsed by CoinDesk or Consensus.
 
-Matt Sim (@RVAClassic) is offering creator coverage and sponsorship around Consensus Hong Kong 2027, CoinDesk's Asia flagship. The event is 1 to 3 February 2027 at the Hong Kong Convention and Exhibition Centre (HKCEC), focused on digital assets, tokenization, institutional finance and AI. He films on the ground and is looking for one Feature ($500) and one Spotlight ($250): $750 in total support for Consensus Hong Kong.
+Matt Sim (@RVAClassic) is offering creator coverage and sponsorship around Consensus Hong Kong 2027, CoinDesk's Asia flagship. The event is 1 to 3 February 2027 at the Hong Kong Convention and Exhibition Centre (HKCEC), focused on digital assets, tokenization, institutional finance and AI. He films on the ground and is looking for one Feature ($600) and one Spotlight ($300): $900 in total support for Consensus Hong Kong.
 
 Page: https://consensus.rvaclassic.xyz/
 Event: https://consensus-hongkong.coindesk.com/
@@ -13,23 +13,49 @@ Short-form video, X posts or a short thread, and a simple event recap or mention
 
 ## Packages
 
-- Spotlight ($250): 1 short video (about 15-60s) filmed at your booth, stage, or side event, plus 1 X post from @RVAClassic. Usage: You may repost or embed the finished pieces, with credit. When: Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming.
-- Feature ($500): 2 short videos, 1 X thread (or a longer recap post), and a mention in an event recap. Usage: Same, plus I can supply the raw clip on request. When: Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming.
+- Spotlight ($300): 1 short video (about 15-60s) filmed at your booth, stage, or side event, plus 1 X post from @RVAClassic. Usage: You may repost or embed the finished pieces, with credit. When: Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming.
+- Feature ($600): 2 short videos, 1 X thread (or a longer recap post), and a mention in an event recap. Usage: Same, plus I can supply the raw clip on request. When: Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming.
 
-The goal is one of each, $750 in total. A custom brief is fine if it stays in this range, and two Spotlight packages with two teams also work if a single $500 Feature is more than you need.
+The goal is one of each, $900 in total. A custom brief is fine if it stays in this range, and two Spotlight packages with two teams also work if a single $600 Feature is more than you need.
 
-What is not included: guaranteed view counts, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
+Add-on, priced separately: merch on camera. On top of either package, Matt can wear a sponsor's shirt, hoodie or cap on the days agreed, in what he films and posts from Hong Kong and on any stage he is on. Earlier apparel partners: Arma Apparel, Insight Apparel and eSports Apparel. Format example, his merch recap for Solana Spaces: https://x.com/RVAClassic/status/2123154958627598374
+
+What is not included: guaranteed view counts, stage time, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
+
+## Exposure
+
+Where Matt has been seen lately and where he has been featured. Past appearances are not part of a package, and stage time in Hong Kong is not promised.
+
+On stage:
+- Binance Blockchain Week Bangkok, November 2026: placed 3rd on the main stage in the Aster Open Qualifier, a trading competition with a $200K prize pool.
+- AI Tinkerers Da Nang, 5 December 2026: main-stage talk, "Operator Uplift: AI Commitments". https://da-nang.aitinkerers.org/
+
+Interviews:
+- Superteam Spotlight at Breakpoint London, interviewed on the Spotlight set at Olympia, November 2026: https://x.com/RVAClassic/status/2122781154160030103
+- Web3 TV, "Founder of Operator Uplift at Breakpoint 2025": https://www.youtube.com/watch?v=bd5P4LVTSeE
+- Web3 Educator, "Showcase with Yinusa: Operator Uplift": https://www.youtube.com/watch?v=Da29BFeaadk
+- Benyam Ephrem, founder interview "From hacker houses to building my own path": https://x.com/bephrem/status/1986841083511185771
+- Ivy Tier, "Starting Virginia Velocity at 14": https://www.youtube.com/watch?v=hMhkIQyLEXo
+
+Podcasts:
+- Outpost Lookout, Episode 2, "Keep Your Word, Bet on Yourself": https://x.com/outpostcast_/status/2111444057046257950
+- Secret Experts Podcast, Episode 18, "The Future of AI Agents: Unifying Devices": https://open.spotify.com/episode/4SbFiDPjIamQ2dC7y0ukN2
+
+Articles (each is branded content, as its publication discloses):
+- CEO Weekly, "Matt Sim on What Elite Esports Taught Him About Performance": https://ceoweekly.com/matt-sim-on-what-elite-esports-taught-him-about-performance/
+- Voyage New York, "Matt Sim and the Case for Depth Over Breadth": https://voyageny.com/matt-sim-and-the-case-for-depth-over-breadth/
+- New York Weekly, "Matt Sim and the Idea That Discipline Is Built, Not Born": https://nyweekly.com/entrepreneur/matt-sim-and-the-idea-that-discipline-is-built-not-born/
 
 ## How it works
 
-1. You pick Spotlight ($250) or Feature ($500), or a small custom brief.
+1. You pick Spotlight ($300) or Feature ($600), or a small custom brief, and add merch on camera if you want it.
 2. We agree the filming window (your booth, side event, or both) and any review preference.
 3. He films during 1 to 3 Feb 2027 and sends drafts, then final files, within 72 hours.
 4. Payment details can be agreed in writing before filming. Nothing is posted until the draft is approved if you want a review.
 
 ## About
 
-Matt Sim is a Binance KOL and an OKX KOL (announced 1 December 2026), a Solflare Guardian (announced 22 November 2026), and a Nansen Community Ambassador (since June 2026). He is the founder of Operator Uplift, a Solana commitment app where people put down a refundable commitment deposit and submit AI-checked daily proof. It has 7,150+ accounts and is live in the Solana Mobile Seeker dApp Store as a private ecosystem beta.
+Matt Sim is a KOL and content creator for Binance, OKX, Toshi.bet, Solflare and KAST: a Binance KOL and an OKX KOL (announced 1 December 2026), a Toshi.bet partner (since December 2026), a Solflare KOL and Guardian (since November 2026), and a KAST KOL (since February 2026). He is the founder of Operator Uplift, a Solana commitment app where people put down a refundable commitment deposit and submit AI-checked daily proof. It has 7,150+ accounts and is live in the Solana Mobile Seeker dApp Store as a private ecosystem beta.
 
 - 9,588 followers on X. Updated 6 December 2026.
 - Prior Consensus Hong Kong recap, 29.3K views on TikTok (6 December 2026): https://www.tiktok.com/t/ZTyK62ekQ/
@@ -43,7 +69,7 @@ Matt Sim is a Binance KOL and an OKX KOL (announced 1 December 2026), a Solflare
 
 A 55-second reel for Consensus Hong Kong 2027, playable on the page: https://consensus.rvaclassic.xyz/#reel · 720p file: https://consensus.rvaclassic.xyz/assets/reel/consensus-reel-720p.mp4
 
-It is cut to YG's "Pop It" and uses Matt's own footage: the prior Consensus Hong Kong recap, Interview Highlights and his three latest TikToks. It covers the dates (1 to 3 February 2027, HKCEC), who is filming, current audience figures, the two packages and how booking works.
+It is cut to YG's "Pop It" and uses Matt's own footage: the prior Consensus Hong Kong recap, Interview Highlights and his three latest TikToks. It covers the dates (1 to 3 February 2027, HKCEC), who is filming, current audience figures, his record (including 3rd on the main stage at Binance Blockchain Week Bangkok), the two packages at $300 and $600, and how booking works.
 
 ## Event films
 
@@ -76,7 +102,8 @@ All figures were pulled 6 December 2026. These are what the posts had done by th
 
 Sponsorship email goes to matthew.d.sim@gmail.com. X and Telegram messages work too.
 
-- Spotlight ($250): mailto:matthew.d.sim@gmail.com?subject=Consensus%20Hong%20Kong%20Spotlight%20(%24250)
-- Feature ($500): mailto:matthew.d.sim@gmail.com?subject=Consensus%20Hong%20Kong%20Feature%20(%24500)
+- Spotlight ($300): mailto:matthew.d.sim@gmail.com?subject=Consensus%20Hong%20Kong%20Spotlight%20(%24300)
+- Feature ($600): mailto:matthew.d.sim@gmail.com?subject=Consensus%20Hong%20Kong%20Feature%20(%24600)
+- Merch on camera (add-on): mailto:matthew.d.sim@gmail.com?subject=Consensus%20Hong%20Kong%20merch%20add-on
 - X: https://x.com/RVAClassic
 - Telegram: https://t.me/operatoruplift

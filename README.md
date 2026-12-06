@@ -10,7 +10,7 @@
 
 <br><br>
 
-<img src="https://img.shields.io/badge/packages-%24250_and_%24500-26ECFF?style=flat-square&labelColor=000000" alt="Packages at $250 and $500">
+<img src="https://img.shields.io/badge/packages-%24300_and_%24600-26ECFF?style=flat-square&labelColor=000000" alt="Packages at $300 and $600">
 <img src="https://img.shields.io/badge/event-Hong_Kong%2C_1_to_3_Feb_2027-FBE072?style=flat-square&labelColor=000000" alt="Event in Hong Kong, 1 to 3 Feb 2027">
 <img src="https://img.shields.io/badge/build-none%2C_static_HTML-C5CCD4?style=flat-square&labelColor=000000" alt="No build step, static HTML">
 <img src="https://img.shields.io/badge/hosted_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=000000" alt="Hosted on Vercel">
@@ -42,7 +42,7 @@
 
 **This is an independent creator page for Matt Sim (@RVAClassic).** It offers two content packages for Consensus Hong Kong 2027, CoinDesk's Asia flagship, at the Hong Kong Convention and Exhibition Centre. The event is 1 to 3 Feb 2027, focused on digital assets, tokenization, institutional finance and AI. The page is live at [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz), and its earlier addresses, binanceweek.rvaclassic.xyz and breakpoint.rvaclassic.xyz, redirect to it. The footer states that the page is not affiliated with or endorsed by CoinDesk or Consensus.
 
-There is no checkout. Each package button opens an email to matthew.d.sim@gmail.com with the package in the subject line, and sponsors can also message [@RVAClassic on X](https://x.com/RVAClassic) or [@operatoruplift on Telegram](https://t.me/operatoruplift). Matt is looking for one Feature ($500) and one Spotlight ($250), $750 in total support for Consensus Hong Kong. The offer is a draft: nothing has been sent or booked.
+There is no checkout. Each package button opens an email to matthew.d.sim@gmail.com with the package in the subject line, and sponsors can also message [@RVAClassic on X](https://x.com/RVAClassic) or [@operatoruplift on Telegram](https://t.me/operatoruplift). Matt is looking for one Feature ($600) and one Spotlight ($300), $900 in total support for Consensus Hong Kong. The offer is a draft: nothing has been sent or booked.
 
 The same repository serves Matt's portfolio at [rvaclassic.xyz](https://rvaclassic.xyz). Both sites are hand-written static files in `dist/`, with no framework and no build step. The previous sponsor page remains in git history.
 
@@ -59,7 +59,7 @@ The same repository serves Matt's portfolio at [rvaclassic.xyz](https://rvaclass
   <tr valign="top">
     <td width="33%"><b>No build step</b><br><sub>Hand-written HTML, CSS and JavaScript in <code>dist/</code>. Vercel runs no install or build command and serves the folder exactly as committed.</sub></td>
     <td width="33%"><b>One deploy, host routing</b><br><sub><a href="vercel.json"><code>vercel.json</code></a> sends <code>rvaclassic.xyz</code> to the portfolio, and sends <code>/llms.txt</code> on <code>consensus.rvaclassic.xyz</code> and on <code>*.vercel.app</code> to the Consensus Hong Kong offer file, and redirects the two earlier sponsor addresses there.</sub></td>
-    <td width="33%"><b>Email, X or Telegram</b><br><sub>Sponsors write to matthew.d.sim@gmail.com (Spotlight uses the subject “Consensus Hong Kong Spotlight ($250)”, Feature uses “Consensus Hong Kong Feature ($500)”), or message @RVAClassic on X or @operatoruplift on Telegram.</sub></td>
+    <td width="33%"><b>Email, X or Telegram</b><br><sub>Sponsors write to matthew.d.sim@gmail.com (Spotlight uses the subject “Consensus Hong Kong Spotlight ($300)”, Feature uses “Consensus Hong Kong Feature ($600)”, the merch add-on uses “Consensus Hong Kong merch add-on”), or message @RVAClassic on X or @operatoruplift on Telegram.</sub></td>
   </tr>
 </table>
 
@@ -79,17 +79,24 @@ As listed on the sponsor page. Every X figure on the page was pulled 6 December 
   </tr>
   <tr valign="top">
     <td><b>Spotlight</b></td>
-    <td>$250</td>
+    <td>$300</td>
     <td>1 short video (about 15 to 60 seconds) filmed at your booth, stage, or side event, plus 1 X post from @RVAClassic. You may repost or embed the finished pieces, with credit.</td>
   </tr>
   <tr valign="top">
     <td><b>Feature</b></td>
-    <td>$500</td>
+    <td>$600</td>
     <td>2 short videos, 1 X thread (or a longer recap post), and a mention in an event recap. Same usage, plus the raw clip on request.</td>
+  </tr>
+  <tr valign="top">
+    <td><b>Merch on camera</b><br><sub>add-on</sub></td>
+    <td>Priced separately</td>
+    <td>On top of either package, Matt wears the sponsor's shirt, hoodie or cap on the days agreed, in what he films and posts from Hong Kong and on any stage he is on.</td>
   </tr>
 </table>
 
-Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming. Filming inside HKCEC needs written permission from the CoinDesk events team. What is not included: guaranteed view counts, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
+Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming. Filming inside HKCEC needs written permission from the CoinDesk events team. What is not included: guaranteed view counts, stage time, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
+
+Under the packages, an Exposure section shows where a sponsor's brand gets seen: Matt's 3rd place on the main stage in the Aster trading competition at Binance Blockchain Week Bangkok ($200K prize pool), his main-stage talk at AI Tinkerers Da Nang on 5 Dec 2026, the merch add-on, and the interviews, podcasts and articles he has been featured in, each article labeled branded content as its publication discloses. It says plainly that past appearances are not part of a package and that stage time in Hong Kong is not promised.
 
 <br>
 
@@ -116,7 +123,7 @@ Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming. F
   </tr>
   <tr valign="top">
     <td align="center"><img src="https://img.shields.io/badge/DRAFT-C5CCD4?style=for-the-badge&labelColor=0B0E11" alt="Draft"></td>
-    <td>$750 in total support for Consensus Hong Kong: one Feature ($500) and one Spotlight ($250).</td>
+    <td>$900 in total support for Consensus Hong Kong: one Feature ($600) and one Spotlight ($300).</td>
     <td><a href="mailto:matthew.d.sim@gmail.com">matthew.d.sim@gmail.com</a></td>
   </tr>
   <tr valign="top">
@@ -202,7 +209,7 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 
 The sponsor page takes its palette from the Consensus Hong Kong site: black, white, cyan #26ECFF, pink #D70052 and yellow #FBE072. The event sets type in Roc Grotesk and Neue Haas Grotesk, served from its own Adobe Fonts kits; those kits are licensed to CoinDesk, so this page does not load them or copy their files. Its stylesheet names both families first, so adding an Adobe Fonts web project that includes them (one `<link>` in `dist/index.html`) switches the page to the real faces. Until then it uses Archivo, self-hosted from [`dist/assets/fonts/`](dist/assets/fonts) under the SIL Open Font License, for headings, and Helvetica Neue where the device has it, otherwise Inter from Google Fonts, for text. IBM Plex Mono remains in that folder, unused.
 
-The sponsor page uses Matt's existing portrait and the RVAClassic mark. Its own design does not include the event company's marks, wordmarks, or trademarked art; the hero globe is drawn in code from a land mask and turns toward Hong Kong, and the pixel blocks are plain CSS squares. The reel in `dist/assets/reel/` was made for this page on 6 December 2026. It uses the page's own look (black ground, cyan halftone globe, Archivo, the pixel blocks), draws no event company marks, sets "Consensus Hong Kong" in type as the page does, and ends on the page's disclaimer. It is cut to YG's "Pop It" (the page credits the song under the player), and all footage is Matt's own: the Consensus Hong Kong recap, Interview Highlights and the three latest TikToks. Its who-is-filming scene shows the five brands Matt works with as a KOL and content creator, each with its own mark as an app-style tile: Binance and OKX from Simple Icons (CC0), Solflare's app icon from solflare.com, KAST's mark from kast.xyz, and Toshi.bet's X profile picture. The X and Telegram glyphs come from [Simple Icons](https://simpleicons.org/) (CC0), as do the Binance diamond and OKX block mark on the portfolio. The event films section reuses the portfolio's Photon and Founders mixer films, links the two TikTok pieces listed there, including the prior Consensus Hong Kong recap (29.3K views), and adds a Latest on TikTok row with the three most recent edits. X figures were pulled 6 December 2026 through the FxTwitter API (the follower count, and each post's views, likes, reposts, replies, quotes and bookmarks), with the pinned post's likes and replies checked against X's own syndication endpoint. TikTok figures were read from TikTok the same day: 29,300 views on the Consensus Hong Kong recap, 34,900 on Interview Highlights, and, in the Latest on TikTok row on both sites, 66,400 on Nightshot and 62,500 on Night out (both posted 5 December 2026) and 46,600 on Only possible on Solana (24 November 2026). The two newest have no captions, so their titles describe what each shows. Older artwork and video files remain in `dist/assets/` and are not used by the current page.
+The sponsor page uses Matt's existing portrait and the RVAClassic mark. Its own design does not include the event company's marks, wordmarks, or trademarked art; the hero globe is drawn in code from a land mask and turns toward Hong Kong, and the pixel blocks are plain CSS squares. The reel in `dist/assets/reel/` was made for this page on 6 December 2026. It uses the page's own look (black ground, cyan halftone globe, Archivo, the pixel blocks), draws no event company marks, sets "Consensus Hong Kong" in type as the page does, and ends on the page's disclaimer. It is cut to YG's "Pop It" (the page credits the song under the player), and all footage is Matt's own: the Consensus Hong Kong recap, Interview Highlights and the three latest TikToks. Its who-is-filming scene shows the five brands Matt works with as a KOL and content creator, each with its own mark as an app-style tile: Binance and OKX from Simple Icons (CC0), Solflare's app icon from solflare.com, KAST's mark from kast.xyz, and Toshi.bet's X profile picture. Its record scene ends on Matt's 3rd place on the main stage in the Aster trading competition at Binance Blockchain Week Bangkok, and its prices match the page: Spotlight $300, Feature $600, $900 for one of each. The X and Telegram glyphs come from [Simple Icons](https://simpleicons.org/) (CC0), as do the Binance diamond and OKX block mark on the portfolio. The Exposure section reuses the portfolio's photo from the Aster trading competition, the AI Tinkerers Da Nang speaker card, five interview thumbnails and three publication logos, and links the same interviews, podcasts and articles as the portfolio's Featured in section. The event films section reuses the portfolio's Photon and Founders mixer films, links the two TikTok pieces listed there, including the prior Consensus Hong Kong recap (29.3K views), and adds a Latest on TikTok row with the three most recent edits. X figures were pulled 6 December 2026 through the FxTwitter API (the follower count, and each post's views, likes, reposts, replies, quotes and bookmarks), with the pinned post's likes and replies checked against X's own syndication endpoint. TikTok figures were read from TikTok the same day: 29,300 views on the Consensus Hong Kong recap, 34,900 on Interview Highlights, and, in the Latest on TikTok row on both sites, 66,400 on Nightshot and 62,500 on Night out (both posted 5 December 2026) and 46,600 on Only possible on Solana (24 November 2026). The two newest have no captions, so their titles describe what each shows. Older artwork and video files remain in `dist/assets/` and are not used by the current page.
 
 <details>
 <summary><b>Portfolio content and attribution notes</b></summary>
