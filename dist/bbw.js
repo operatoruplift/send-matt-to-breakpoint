@@ -9,11 +9,12 @@
   const hasIO = 'IntersectionObserver' in window;
 
   /* ---------- Count-ups ---------- */
-  const fmt = n => Math.round(n).toLocaleString('en-US');
   const countUp = el => {
     if (el.dataset.counted) return;
     el.dataset.counted = '1';
     const target = Number(el.dataset.count);
+    const places = Number(el.dataset.decimals) || 0;
+    const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places });
     if (!Number.isFinite(target) || reduce.matches) { el.textContent = fmt(target); return; }
     const dur = 1400;
     const t0 = performance.now();

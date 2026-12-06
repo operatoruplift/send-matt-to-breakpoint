@@ -680,6 +680,17 @@ h1 {
 .film-stat-title { margin-top: 18px; font-family: var(--font-display); font-stretch: 110%; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
 .film-stat-link { margin-top: 14px; color: var(--cyan); }
 
+/* Latest on TikTok: square previews under the event films */
+.tiktok-head { margin-top: 56px; max-width: 720px; }
+.tiktok-title { font-size: clamp(1.6rem, 3vw, 2.1rem); text-transform: none; }
+.tiktok-head p { margin-top: 10px; color: var(--ink); }
+.tiktok-head a { color: var(--cyan); font-weight: 700; }
+.tiktok-grid { display: grid; gap: 20px; margin-top: 26px; }
+.film-media-square { aspect-ratio: 1 / 1; }
+.tiktok-views { margin-top: 6px; color: var(--ink); font-size: 0.95rem; }
+.tiktok-views strong { color: var(--gold); font-family: var(--font-display); font-stretch: 110%; font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; margin-right: 4px; }
+@media (min-width: 720px) { .tiktok-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
 /* Work on X: relative reach bars */
 .views-bar { position: relative; height: 6px; margin-top: 16px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .views-bar span {
