@@ -18,6 +18,22 @@
 .p-starter-title { font-size:clamp(30px,3.5vw,42px); font-weight:500; letter-spacing:-.035em; line-height:1.15; }
 .p-starter-offer .p-offer-label { color:#7239a8; }
 .p-starter-offer .p-service-price strong { font-size:52px; }
+/* Brand sponsorship: where a sponsor's merch and mentions are seen. */
+.p-sponsor-offer { margin-top:40px; padding-top:36px; border-top:1px solid #14131826; }
+.p-sponsor-offer .p-offer-label { color:#7239a8; }
+.p-sponsor-title { font-size:clamp(30px,3.5vw,42px); font-weight:500; letter-spacing:-.035em; line-height:1.15; }
+.p-sponsor-intro { max-width:520px; margin-top:18px!important; color:#55535b; font-size:16px; font-weight:300; line-height:1.65; }
+.p-sponsor-next { display:flex; flex-direction:column; gap:4px; max-width:520px; margin:22px 0 26px!important; padding:16px 18px; border-radius:14px; background:#e6e1ee; color:#55535b; font-size:14px; line-height:1.55; }
+.p-sponsor-next strong { color:#141318; font-size:15px; font-weight:500; }
+.p-exposure-heading { margin:0 0 6px!important; color:#7239a8; font-size:12px; line-height:1.5; }
+.p-exposure-list { margin:0; padding:0; list-style:none; border-top:1px solid #14131826; }
+.p-exposure-list li { display:grid; grid-template-columns:38px minmax(0,1fr); gap:14px; align-items:start; padding:16px 0; border-bottom:1px solid #14131826; }
+.p-exposure-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#21162f; }
+.p-exposure-icon svg { width:19px; height:19px; fill:none; stroke:#c3a1f2; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.p-exposure-list h4 { font-size:17px; font-weight:500; line-height:1.3; letter-spacing:-.01em; }
+.p-exposure-list p { margin-top:4px!important; color:#55535b; font-size:14.5px; font-weight:300; line-height:1.6; }
+.p-exposure-list a { color:#141318; }
+.p-exposure-list a:hover { color:#7239a8; }
 .p-services .p-service-maintenance {
   margin:16px 0 0;
   color:#55535b;
@@ -71,6 +87,10 @@
   .p-custom-offer-description { font-size:15px; }
   .p-starter-offer { margin-top:30px; padding-top:30px; }
   .p-starter-offer .p-service-price strong { font-size:48px; }
+  .p-sponsor-offer { margin-top:30px; padding-top:30px; }
+  .p-sponsor-intro { font-size:15px; }
+  .p-exposure-list li { grid-template-columns:34px minmax(0,1fr); gap:12px; padding:14px 0; }
+  .p-exposure-icon { width:34px; height:34px; }
   .p-services .p-service-maintenance { margin-top:14px; font-size:15px; }
   .p-services .p-service-feature summary { min-height:58px; padding:16px 0; font-size:17px; }
   .p-services .p-service-feature p { margin-right:10px; font-size:14px; }
