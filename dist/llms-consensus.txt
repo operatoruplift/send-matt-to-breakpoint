@@ -32,7 +32,7 @@ What is not included: guaranteed view counts, token or trading calls, or any pos
 Matt Sim is a Binance KOL and an OKX KOL (announced 1 December 2026), a Solflare Guardian (announced 22 November 2026), and a Nansen Community Ambassador (since June 2026). He is the founder of Operator Uplift, a Solana commitment app where people put down a refundable commitment deposit and submit AI-checked daily proof. It has 7,150+ accounts and is live in the Solana Mobile Seeker dApp Store as a private ecosystem beta.
 
 - 9,588 followers on X. Updated 6 December 2026.
-- Prior Consensus Hong Kong recap, 29k+ views: https://www.tiktok.com/t/ZTyK62ekQ/
+- Prior Consensus Hong Kong recap, 29.3K views on TikTok (6 December 2026): https://www.tiktok.com/t/ZTyK62ekQ/
 - 20 hackathon prize finishes in one year and 900+ events attended in one year.
 - 13 years in esports content and competing.
 - Door-to-door sales background ($1M+ in sales).
@@ -41,21 +41,23 @@ Matt Sim is a Binance KOL and an OKX KOL (announced 1 December 2026), a Solflare
 
 ## The reel
 
-A 54-second sample reel, playable on the page: https://consensus.rvaclassic.xyz/#reel · 720p file: https://consensus.rvaclassic.xyz/assets/reel/reel-720p.mp4
+A 55-second reel for Consensus Hong Kong 2027, playable on the page: https://consensus.rvaclassic.xyz/#reel · 720p file: https://consensus.rvaclassic.xyz/assets/reel/consensus-reel-720p.mp4
 
-The reel was made for a previous conference week. It uses footage from the Photon private dinner and Founders mixer. It is not footage from Consensus Hong Kong.
+It is cut to YG's "Pop It" and uses Matt's own footage: the prior Consensus Hong Kong recap, Interview Highlights and his three latest TikToks. It covers the dates (1 to 3 February 2027, HKCEC), who is filming, current audience figures, the two packages and how booking works.
 
 ## Event films
 
-- Prior Consensus Hong Kong recap (independent event coverage, 29k+ views): https://www.tiktok.com/t/ZTyK62ekQ/
+- Prior Consensus Hong Kong recap (independent event coverage, 29.3K views): https://www.tiktok.com/t/ZTyK62ekQ/
 - Photon private dinner (client film, photography and video for Photon): https://rvaclassic.xyz/portfolio/assets/history-media/photon-private-dinner.mp4 · client recap: https://x.com/PhotonHQ/status/2024190128756076990
 - Founders mixer recap: https://rvaclassic.xyz/portfolio/assets/history-media/founders-mixer-recap.mp4
-- Interview Highlights (founder interviews, 34k+ views): https://www.tiktok.com/t/ZTyK6YPv7/
+- Interview Highlights (founder interviews, 34.9K views): https://www.tiktok.com/t/ZTyK6YPv7/
 
-Latest on TikTok, views counted 6 December 2026:
+## Latest on TikTok
+
+Views counted 6 December 2026. Account: https://www.tiktok.com/@rvaclassic
 
 - Nightshot, 66,400 views (posted 5 December 2026): https://www.tiktok.com/@rvaclassic/video/7715856574576708877
-- Street scene, 62,500 views (posted 5 December 2026): https://www.tiktok.com/@rvaclassic/video/7715856728549625101
+- Night out, 62,500 views (posted 5 December 2026): https://www.tiktok.com/@rvaclassic/video/7715856728549625101
 - Only possible on Solana, 46,600 views (posted 24 November 2026): https://www.tiktok.com/@rvaclassic/video/7711753040448998670
 
 ## Work samples

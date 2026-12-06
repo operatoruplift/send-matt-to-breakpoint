@@ -29,12 +29,13 @@
   const fsBtn = $('.reel-fs');
   if (!frame || !video || !ui) return;
 
-  // Chapters follow the bar lines the reel is cut on.
+  // Chapters start on the song's hits, which is where the reel cuts.
   const CHAPTERS = [
-    [0, 'Cold open'], [4.0, 'The drop'], [11.78, 'From the floor'], [15.67, 'Who is filming'],
-    [19.56, 'By the numbers'], [27.34, 'Event films'], [33.18, 'Packages'], [40.96, 'Four steps'], [46.79, 'Book a spot'],
+    [0, 'Cold open'], [2.0, 'Consensus Hong Kong'], [6.49, 'From the floor'], [10.69, 'The event'],
+    [14.9, 'Who is filming'], [19.95, 'On X'], [24.43, 'The record'], [29.48, 'Latest on TikTok'],
+    [33.41, 'Prior coverage'], [37.61, 'Packages'], [42.94, '$750 in total'], [47.43, 'Four steps'], [51.35, 'Book a spot'],
   ];
-  let D = 54.016;
+  let D = 55.0;
 
   fig.classList.add('is-custom');
   video.removeAttribute('controls');
