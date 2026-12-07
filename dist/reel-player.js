@@ -33,7 +33,7 @@
   const CHAPTERS = [
     [0, 'Cold open'], [2.0, 'Consensus Hong Kong'], [6.49, 'From the floor'], [10.69, 'The event'],
     [14.9, 'Who is filming'], [19.95, 'On X'], [24.43, 'The record'], [29.48, 'Latest on TikTok'],
-    [33.41, 'Prior coverage'], [37.61, 'Packages'], [42.94, '$750 in total'], [47.43, 'Four steps'], [51.35, 'Book a spot'],
+    [33.41, 'Prior coverage'], [37.61, 'Packages'], [42.94, '$900 in total'], [47.43, 'Four steps'], [51.35, 'Book a spot'],
   ];
   let D = 55.0;
 
