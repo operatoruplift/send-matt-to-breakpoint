@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/banner.png" alt="Matt Sim, @RVAClassic. Independent creator page, Hong Kong. Content from the floor. Short videos and X posts from Consensus Hong Kong at HKCEC, 1 to 3 Feb 2027. Spotlight $250, Feature $500, filmed 1 to 3 Feb, email, X or Telegram. consensus.rvaclassic.xyz. Beside the copy, the page's black hero with its cyan dot globe on a desktop and the packages section on a phone." width="100%">
+<img src="docs/readme/banner.png" alt="Matt Sim, @RVAClassic. Independent creator page, Hong Kong. Content from the floor. Short videos and X posts from Consensus Hong Kong at HKCEC, 1 to 3 Feb 2027. Spotlight $300, Feature $600, filmed 1 to 3 Feb, email, X or Telegram. consensus.rvaclassic.xyz. Beside the copy, the page's black hero with its cyan dot globe on a desktop and the packages section on a phone." width="100%">
 
 <br><br>
 
@@ -35,7 +35,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/screens-dark.png">
-  <img src="docs/readme/screens-light.png" alt="The page on a phone in four steps. 01, Meet Matt: what he films and writes on the ground, with no invented product claims and no token promotion. 02, See the posts: recent posts from @RVAClassic with their real view, like and reply counts, and the date each was pulled. 03, Pick a package: Spotlight at $250 for one video and one post, or Feature at $500 for two videos, a thread and a recap mention. 04, Book it: email, X or Telegram; Matt films 1 to 3 Feb 2027 and final files arrive within 72 hours." width="100%">
+  <img src="docs/readme/screens-light.png" alt="The page on a phone in four steps. 01, Meet Matt: what he films and writes on the ground, with no invented product claims and no token promotion. 02, See the posts: recent posts from @RVAClassic with their real view, like and reply counts, and the date each was pulled. 03, Pick a package: Spotlight at $300 for one video and one post, or Feature at $600 for two videos, a thread and a recap mention. 04, Book it: email, X or Telegram; Matt films 1 to 3 Feb 2027 and final files arrive within 72 hours." width="100%">
 </picture>
 
 <p align="center"><sub>Captured on 6 December 2026 at phone size.</sub></p>
