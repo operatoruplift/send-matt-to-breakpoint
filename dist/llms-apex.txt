@@ -60,12 +60,13 @@ As listed on Matt's X profile on 6 December 2026.
 - Networking Event & Pitch Competition for icm.run: 400 RSVPs and 75 attendees. Set up in four days.
 - Popup Hackathon sponsored by Lovable: 24 teams. Set up in under 24 hours and ran it end to end.
 - In planning: Dragon Connector · Da Nang / 001, a Solana Mobile and AI hackathon in Da Nang, Vietnam, with Matt as Lead Executive Producer. Dates, venue, funding and prizes are still proposals.
+- Main stage speaker: SpaceX & GrokBot Hosted Meetup, The Local Beans, Da Nang, Saturday 12 December 2026, 13:00 to 16:00. https://x.com/rvaclassic/status/2130968681824010494
 - Main stage speaker: AI Tinkerers Da Nang, 5 December 2026, "Operator Uplift: AI Commitments". https://da-nang.aitinkerers.org/
 - Exhibited: WISE HCMC+ 2026, Ho Chi Minh City, December 2026, with a sponsored booth for Operator Uplift.
 - Attended and filmed: Binance Blockchain Week Bangkok, 27 to 30 November 2026. Met CZ, filmed side events, attended the Binance 100 awards, and placed 3rd on the main stage in the Aster Open Qualifier trading competition ($200K prize pool).
 - Attended and filmed: Breakpoint London, November 2026, including a Solana Spaces merch video, and was interviewed for a Superteam Spotlight: https://x.com/RVAClassic/status/2122781154160030103
 - Pitch: Team1 Builders Demo Day with @Team1TH and @0xShardLab. https://luma.com/q11tngkm
-- Has spoken or pitched at AI Tinkerers Da Nang (main stage), Google, The Residency, Road to Colosseum, DAVAS, the Web3 Builders Summit, Unchained Summit, Network School and MuShanghai.
+- Has spoken or pitched at AI Tinkerers Da Nang (main stage), Google, The Residency, Road to Colosseum, DAVAS, the Web3 Builders Summit, Unchained Summit, Network School and MuShanghai, and is a main stage speaker at the SpaceX & GrokBot Hosted Meetup in Da Nang on 12 December 2026.
 
 ## Creator
 
@@ -89,7 +90,7 @@ As listed on Matt's X profile on 6 December 2026.
 - Custom Product, GTM & Launch Video Partner: from $2,500. Scope, milestones and delivery are agreed before kickoff.
 - Starter Launch Drop: $100 one-time website and launch package, plus $50/month for hosting and maintenance.
 - Brand sponsorship: short videos and X posts filmed on the ground at the events Matt attends, with the sponsor's booth or product in frame. Wearing the sponsor's merch is an optional add-on, priced separately from the packages: on camera while he films, and on stage when he is on one; stage time is never promised. Next up: Consensus Hong Kong at HKCEC, 1 to 3 February 2027, with packages and booking at [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz/). Where he shows up:
-  - Main stages: 3rd in the Aster trading competition on the Binance Blockchain Week main stage ($200K prize pool), and a main stage talk at AI Tinkerers Da Nang.
+  - Main stages: 3rd in the Aster trading competition on the Binance Blockchain Week main stage ($200K prize pool), and main stage talks at AI Tinkerers Da Nang and, on 12 December 2026, the SpaceX & GrokBot Hosted Meetup.
   - Booths and events: a sponsored Operator Uplift booth at WISE HCMC+ 2026, and hosted events with up to 600 RSVPs.
   - Interviews: Superteam Spotlight at Breakpoint 2026, Web3 TV at Breakpoint 2025, a founder interview with Benyam Ephrem, and two podcast episodes.
   - Articles: CEO Weekly, Voyage New York and New York Weekly (branded content).
