@@ -8,6 +8,10 @@ div.p-events-photo:hover { border-color:var(--p-line); }
 .p-events-photo img.p-photo-contain { object-fit:contain; background:#0d0d10; }
 .p-events-photo figure { height:100%; }
 .p-events-photo img { width:100%; aspect-ratio:3/2; height:auto; object-fit:cover; }
+/* The newest speaker card is portrait, so it stands two rows tall on the left. */
+.p-events-photo-tall { grid-row:span 2; }
+.p-events-photo-tall figure { display:flex; flex-direction:column; }
+.p-events-photo-tall img { flex:1; min-height:0; aspect-ratio:auto; }
 .p-events-photo figcaption { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:16px 20px; font-size:16px; line-height:1.4; font-weight:400; }
 .p-events-photo svg,.p-events-row svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; flex-shrink:0; }
 .p-events-columns,.p-events-row { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.82fr) minmax(0,1.3fr); gap:28px; }
@@ -36,6 +40,8 @@ div.p-events-photo:hover { border-color:var(--p-line); }
 }
 @media(max-width:480px) {
   .p-events-photos { grid-template-columns:1fr; gap:16px; }
+  .p-events-photo-tall { grid-row:auto; }
+  .p-events-photo-tall img { flex:none; aspect-ratio:4/5; }
   .p-events-row { grid-template-columns:1fr; gap:12px; }
   .p-events-row h3 a { display:inline-block; }
   .p-events-scale,.p-events-role { grid-column:auto; }
