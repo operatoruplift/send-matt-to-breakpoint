@@ -130,6 +130,8 @@ div.p-events-photo:hover { border-color:var(--p-line); }
 .p-experience-catalog ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px 24px; padding:20px 0 0; margin:0; list-style:none; }
 .p-experience-catalog li { color:#c6c9d0; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
 .p-attended { margin-top:30px; padding-top:26px; border-top:1px solid var(--p-line); }
+/* Straight after the events list, its last row's border is the divider. */
+.p-events-list + .p-attended { margin-top:0; border-top:0; }
 .p-attended h3 { margin-bottom:12px; font-size:22px; font-weight:500; line-height:1.3; }
 .p-attended ul { max-width:850px; margin:0; padding:0; list-style:none; }
 .p-attended li { color:#bdc2cb; font-size:17px; font-weight:300; line-height:1.7; }
