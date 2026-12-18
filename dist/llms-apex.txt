@@ -31,7 +31,7 @@ As listed on Matt's X profile on 6 December 2026.
 ## Builds
 
 - [COLD](https://coldthecompany.vercel.app/): Open-source AI outbound workspace. It finds prospects, drafts cold emails and DMs, preps calls and sorts replies, and a person approves every send. Early access by waitlist.
-- [Dragon Connector](https://dragonconnector.com/app/): Installable, offline-ready participant app for Dragon Connector · Da Nang / 001, the free two-day hackathon for mobile apps on Solana that Matt is organizing in Da Nang on 12 and 13 December 2026.
+- [Dragon Connector](https://github.com/operatoruplift/dragonconnector): Installable, offline-ready participant app Matt built for Dragon Connector · Da Nang / 001, a free two-day Solana mobile hackathon planned for Da Nang on 12 and 13 December 2026. The event was canceled; the app's code is open source.
 - [Buffer](https://bufferonsolana.vercel.app/): Read-only Solana perpetual-position scenarios with visible assumptions, coverage and per-position math.
 - [Velocity AI](https://omnivoiceai.vercel.app/): Voice-AI speed-to-lead website for calling, qualifying and routing inbound leads. 1st place at the OmniDimension Voice AI Hackathon.
 - [DLMM](https://road-to-bp2026-dlmm.vercel.app/): A beginner-friendly Meteora DLMM guide with visual lessons, quizzes and a liquidity playground.
@@ -59,7 +59,6 @@ As listed on Matt's X profile on 6 December 2026.
 - Hacker House Launch Event for The Residency: 500 RSVPs, with 100–200 people present over 5–6 hours. Hosted and ran it.
 - Networking Event & Pitch Competition for icm.run: 400 RSVPs and 75 attendees. Set up in four days.
 - Popup Hackathon sponsored by Lovable: 24 teams. Set up in under 24 hours and ran it end to end.
-- In planning: Dragon Connector · Da Nang / 001, a Solana Mobile and AI hackathon in Da Nang, Vietnam, with Matt as Lead Executive Producer. Dates, venue, funding and prizes are still proposals.
 - Main stage speaker: SpaceX & GrokBot Hosted Meetup, The Local Beans, Da Nang, Saturday 12 December 2026, 13:00 to 16:00. https://x.com/rvaclassic/status/2130968681824010494
 - Main stage speaker: AI Tinkerers Da Nang, 5 December 2026, "Operator Uplift: AI Commitments". https://da-nang.aitinkerers.org/
 - Exhibited: WISE HCMC+ 2026, Ho Chi Minh City, December 2026, with a sponsored booth for Operator Uplift.
