@@ -186,6 +186,7 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 | `dist/reel-player.js` | The brand-themed player for the reel: poster with a play button, chaptered timeline with hover preview, keyboard control, sound and full screen, auto-hiding controls, an end screen with the booking buttons. Without it the video keeps its native controls |
 | `dist/assets/reel/` | The 55-second Consensus Hong Kong reel at 1080p (for sharp screens) and 720p (phones and Save-Data), and its poster, a frame of the reel's opening slam. Nothing downloads until play. Source project: a HyperFrames film (three.js world layer, GSAP scenes) cut to the hits of YG's "Pop It" |
 | `dist/assets/tiktok/` | Six-second silent square previews and posters of the three latest TikToks, for the Latest on TikTok cards. They load only when a card is hovered or its play button is pressed |
+| `dist/assets/films/` | A six-second silent preview and poster of the Binance Blockchain Week Bangkok recap, cut from the opening of the two-minute recap Matt posted on X on 8 Dec 2026, for the wide card that leads Event films. It loads only when the card is hovered or its play button is pressed |
 | `dist/site.js` | Unused video-dialog helper kept from the previous page |
 | `dist/journey.js`, `dist/journey.css` | Previous page animation, not loaded by the current sponsor page |
 | `dist/assets/` | Locally served images, fonts, illustrations and the sponsorship video |
