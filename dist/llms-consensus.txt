@@ -59,9 +59,11 @@ Articles (each is branded content, as its publication discloses):
 
 Matt Sim is a KOL and content creator for Binance, OKX, Toshi.bet, Solflare and KAST: a Binance KOL and an OKX KOL (announced 1 December 2026), a Toshi.bet partner (since December 2026), a Solflare KOL and Guardian (since November 2026), and a KAST KOL (since February 2026). He is the founder of Operator Uplift, a Solana commitment app where people put down a refundable commitment deposit and submit AI-checked daily proof. It has 7,150+ accounts and is live in the Solana Mobile Seeker dApp Store as a private ecosystem beta.
 
-- 9,723 followers on X. Updated 18 December 2026.
-- Prior Consensus Hong Kong recap, 29.3K views on TikTok (6 December 2026): https://www.tiktok.com/t/ZTyK62ekQ/
+- Main stage speaker at AI Tinkerers Da Nang (5 December 2026) and the SpaceX & GrokBot Hosted Meetup in Da Nang (12 December 2026).
+- 9,781 followers on X. Updated 21 December 2026.
+- Prior Consensus Hong Kong recap, 29.3K views on TikTok (21 December 2026): https://www.tiktok.com/t/ZTyK62ekQ/
 - 20 hackathon prize finishes in one year and 900+ events attended in one year.
+- Four hackathon builds in December 2026 that take Operator Uplift to other platforms: a native Android app for Solana Seeker, Bittensor subnets reviewing daily photo proof, commitment deposits on gno.land, and a commitment escrow on Avalanche Fuji with a BNB Smart Chain testnet build. Results not yet announced. Details: https://rvaclassic.xyz/#builder
 - 13 years in esports content and competing.
 - Door-to-door sales background ($1M+ in sales).
 - Operator Uplift: https://operatoruplift.com/
@@ -71,7 +73,7 @@ Matt Sim is a KOL and content creator for Binance, OKX, Toshi.bet, Solflare and 
 
 A 55-second reel for Consensus Hong Kong 2027, playable on the page: https://consensus.rvaclassic.xyz/#reel · 720p file: https://consensus.rvaclassic.xyz/assets/reel/consensus-reel-720p.mp4
 
-It is cut to YG's "Pop It" and uses Matt's own footage: the prior Consensus Hong Kong recap, Interview Highlights and his three latest TikToks. It covers the dates (1 to 3 February 2027, HKCEC), who is filming, current audience figures, his record (including 3rd on the main stage at Binance Blockchain Week Bangkok), the two packages at $300 and $600, and how booking works.
+It is cut to YG's "Pop It" and uses Matt's own footage: the prior Consensus Hong Kong recap, Interview Highlights and his three latest TikToks. It covers the dates (1 to 3 February 2027, HKCEC), who is filming (his five KOL brands and his two December main-stage talks, at AI Tinkerers Da Nang and the SpaceX & GrokBot Hosted Meetup), audience figures pulled 21 December 2026, his record (including 3rd on the main stage at Binance Blockchain Week Bangkok), the two packages at $300 and $600, and how booking works.
 
 ## Event films
 
@@ -82,7 +84,7 @@ It is cut to YG's "Pop It" and uses Matt's own footage: the prior Consensus Hong
 
 ## Latest on TikTok
 
-Views counted 6 December 2026. Account: https://www.tiktok.com/@rvaclassic
+Views counted 21 December 2026. Account: https://www.tiktok.com/@rvaclassic
 
 - Nightshot, 66,400 views (posted 5 December 2026): https://www.tiktok.com/@rvaclassic/video/7715856574576708877
 - Night out, 62,500 views (posted 5 December 2026): https://www.tiktok.com/@rvaclassic/video/7715856728549625101
@@ -90,14 +92,14 @@ Views counted 6 December 2026. Account: https://www.tiktok.com/@rvaclassic
 
 ## Work samples
 
-All figures were pulled 18 December 2026, except the Solana Spaces merch recap, whose figures are from 6 December 2026. These are what the posts had done by that pull, not a promise of future reach. Account: https://x.com/RVAClassic
+All figures were pulled 21 December 2026. These are what the posts had done by that pull, not a promise of future reach. Account: https://x.com/RVAClassic
 
-- Pinned post: https://x.com/RVAClassic/status/2122354442532188534: 16 Nov 2026, 22:41 Asia/Saigon. “same same but different @toly” (video). 37,602 impressions, 214 likes, 5 reposts, 28 replies, 2 quotes, 5 bookmarks.
-- Event meetup: https://x.com/RVAClassic/status/2123012441411813423: 18 Nov 2026, 18:16 Asia/Saigon. “gm london / met up with some absolute legends” (video). 9,113 views, 159 likes, 5 reposts, 29 replies, 2 quotes, 7 bookmarks.
-- Event filming sample: https://x.com/RVAClassic/status/2122781154160030103: 18 Nov 2026, 02:57 Asia/Saigon. Won a Superteam Spotlight interview and a Solana Mobile Seeker at Breakpoint. 2,841 views, 125 likes, 4 reposts, 21 replies, 1 quote, 6 bookmarks.
+- Pinned post: https://x.com/RVAClassic/status/2122354442532188534: 16 Nov 2026, 22:41 Asia/Saigon. “same same but different @toly” (video). 38,466 impressions, 216 likes, 5 reposts, 28 replies, 2 quotes, 5 bookmarks.
+- Event meetup: https://x.com/RVAClassic/status/2123012441411813423: 18 Nov 2026, 18:16 Asia/Saigon. “gm london / met up with some absolute legends” (video). 9,116 views, 158 likes, 5 reposts, 29 replies, 2 quotes, 7 bookmarks.
+- Event filming sample: https://x.com/RVAClassic/status/2122781154160030103: 18 Nov 2026, 02:57 Asia/Saigon. Won a Superteam Spotlight interview and a Solana Mobile Seeker at Breakpoint. 2,842 views, 125 likes, 4 reposts, 21 replies, 1 quote, 6 bookmarks.
 - Social proof: https://x.com/RVAClassic/status/2121541801794207804: 14 Nov 2026, 16:52 Asia/Saigon. “nice to meet you @vibhu”. 3,035 views, 129 likes, 0 reposts, 14 replies, 0 quotes, 3 bookmarks.
 - Closing recap: https://x.com/RVAClassic/status/2123232093434167324: 19 Nov 2026, 08:49 Asia/Saigon. “gn & goodbye london”. 3,088 views, 81 likes, 1 repost, 14 replies, 1 quote, 3 bookmarks.
-- Format example, not scale: https://x.com/RVAClassic/status/2123154958627598374: 19 Nov 2026, 03:42 Asia/Saigon. Short merch recap for Solana Spaces at Breakpoint. 1,005 views, 32 likes, 3 reposts, 4 replies, 0 quotes, 0 bookmarks (figures from 6 December 2026).
+- Format example, not scale: https://x.com/RVAClassic/status/2123154958627598374: 19 Nov 2026, 03:42 Asia/Saigon. Short merch recap for Solana Spaces at Breakpoint. 1,007 views, 32 likes, 3 reposts, 4 replies, 0 quotes, 0 bookmarks.
 - Recent sample: https://x.com/RVAClassic/status/2124426549013418308: 22 Nov 2026, 15:55 Asia/Saigon. “it’s so lit here @solana” (video). 1,625 views, 65 likes, 8 reposts, 11 replies, 0 quotes, 6 bookmarks.
 
 ## Contact
