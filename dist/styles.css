@@ -659,6 +659,26 @@ h1 {
 .film h3 { margin-top: 8px; font-size: 1.45rem; }
 .film figcaption p { margin-top: 8px; color: var(--ink); }
 .film-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+/* The Binance Blockchain Week recap leads the event films as one wide card
+   above the grid. From 960px its preview sits beside the text. The ::before
+   holds the preview at 16:9 or taller and lets it grow with the text, so a
+   longer caption never leaves an empty band under the picture. When the text
+   does run taller (about 960 to 1000px), the crop comes mostly off the left,
+   which is only background, so the title on the right of the frame stays whole. */
+.film-feature { margin-bottom: 20px; }
+.film-feature h3 { font-size: 1.6rem; }
+@media (min-width: 720px) {
+  .film-feature { margin-bottom: 24px; }
+  .film-feature figcaption { padding: 26px 28px 28px; }
+}
+@media (min-width: 960px) {
+  .film-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .film-feature .film-media { aspect-ratio: auto; }
+  .film-feature .film-media::before { content: ""; display: block; padding-top: 56.25%; }
+  .film-feature .film-media img,
+  .film-feature .film-media video { object-position: 75% 50%; }
+  .film-feature figcaption { display: flex; flex-direction: column; justify-content: center; padding: 22px 28px; }
+}
 .film-links a,
 .film-stat-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; }
 .film-links svg,
