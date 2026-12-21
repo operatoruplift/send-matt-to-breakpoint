@@ -667,8 +667,15 @@ h1 {
    which is only background, so the title on the right of the frame stays whole. */
 .film-feature { margin-bottom: 20px; }
 .film-feature h3 { font-size: 1.6rem; }
+/* The OKX Vietnam unboxing uses the same wide card under On camera, as proof
+   for the merch add-on above it. Its flat lay fills the middle of the frame,
+   so any crop is taken evenly from both sides. */
+.film-oncamera { margin-top: 20px; }
+.film-oncamera .film-media img,
+.film-oncamera .film-media video { object-position: 50% 50%; }
 @media (min-width: 720px) {
   .film-feature { margin-bottom: 24px; }
+  .film-oncamera { margin-top: 24px; }
   .film-feature figcaption { padding: 26px 28px 28px; }
 }
 @media (min-width: 960px) {
@@ -1184,7 +1191,8 @@ h1 {
 }
 .stage figcaption { padding: 22px 24px 24px; }
 .stage h4,
-.addon h4 { margin: 8px 0 0; font-family: var(--font-display); font-stretch: 110%; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.addon h4,
+.film h4 { margin: 8px 0 0; font-family: var(--font-display); font-stretch: 110%; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
 .stage figcaption p,
 .addon p { margin-top: 8px; color: var(--ink); }
 
