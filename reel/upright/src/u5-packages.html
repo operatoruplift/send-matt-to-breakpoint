@@ -46,7 +46,7 @@
       FX.shake(tl, "#u5-all", 0.03, { amp: 16, dur: 0.28, seed: 41 });
       [["#u5-a1", 1], ["#u5-a2", 2]].forEach(([id, k]) => tl.fromTo(id, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, k * U - 0.02));
 
-      tl.fromTo("#u5-b", { x: 1000, rotation: 7 }, { x: 0, rotation: 0, duration: 0.4, ease: "expo.out" }, F - 0.02);
+      tl.fromTo("#u5-b", { x: 1300, rotation: 7 }, { x: 0, rotation: 0, duration: 0.4, ease: "expo.out" }, F - 0.02);
       FX.count(tl, $("u5-pb"), 0, 600, F, 0.5, null, "expo.out");
       FX.shake(tl, "#u5-all", F + 0.03, { amp: 20, dur: 0.34, seed: 43 });
       tl.fromTo("#u5-flash", { opacity: 0.28 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, F);
