@@ -48,7 +48,7 @@
   - “FEB” ran off the bottom of the three day tiles, in every cut until this one.
   - The globe was upside down in every cut until this one, with Australia above Asia. The map is read from the other end now (`world.html`).
   - A dark overlay near the frame’s edges greyed the text under it. It is gone.
-  - Photos and film crops keep faces, name plates and logos whole.
+  - Pictures keep their signs, name plates and logos whole: the tournament’s big screen and the Breakpoint interview were both cut off by their tiles at first. In the live stream clip, the edge of the webcam’s own picture cuts Matt’s face, in every frame there is.
   - The mix was lengthened from the finished sound by `build/extend-sound.py`; the join is at 37.61 s, on a hit.
 
 ## Warnings kept on purpose

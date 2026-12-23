@@ -32,10 +32,17 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
    (cd film && npx --yes hyperframes@0.9.81 check)
    ```
 
-4. **Render.** About 25 minutes on four cores, and another seven to encode. To try one scene first, add `--start 42.6 --end 47.2`.
+4. **Render.** About 20 minutes on four cores.
 
    ```bash
    (cd film && npx --yes hyperframes@0.9.81 render -q delivery -f 60 -w 4 -o ../out/reel.mp4)
+   ```
+
+   If `out/reel.mp4` is still there from a full render and you then change one scene, render only that scene, with a little of its neighbours on both sides, and drop it in. This takes about two minutes a scene. The script checks that both joins match before it writes `out/reel-patched.mp4`; give that file to the next step.
+
+   ```bash
+   (cd film && npx --yes hyperframes@0.9.81 render -q delivery -f 60 -w 4 --start 42.5 --end 47.4 -o ../out/span/c10.mp4)
+   python3 build/patch.py out/reel.mp4 out/span/c10.mp4@42.5
    ```
 
 5. **Encode** the 1080p and 720p files for the site, and a sharper copy for phones and social posts:
@@ -50,7 +57,7 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
    python3 build/compare.py
    ```
 
-7. **Publish.** Copy `out/consensus-reel-1080p.mp4` and `out/consensus-reel-720p.mp4` to `dist/assets/reel/`. In `dist/index.html`, change the date in every `consensus-reel-…mp4?v=` address, or browsers keep playing the copy they have saved, and correct the sizes in the download links. If a number changed, change it on the page, in `dist/llms-consensus.txt` and in the main README too.
+7. **Publish.** Copy `out/consensus-reel-1080p.mp4` and `out/consensus-reel-720p.mp4` to `dist/assets/reel/`. If the title scene or the dates changed, `bash build/poster.sh` makes the player's cover again; copy that too. In `dist/index.html`, change the date in every `consensus-reel-…?v=` address, or browsers keep playing the copy they have saved, and correct the sizes in the download links. If a number changed, change it on the page, in `dist/llms-consensus.txt` and in the main README too.
 
 ## Where each fact is
 
@@ -82,7 +89,7 @@ A number that counts up is written twice in its file: once as text, and once in 
 | `film/lib/fx.js` | The beat grid and the shared motion helpers |
 | `film/assets/img/` | Portrait, mark, film grain, globe map, brand tiles, and the tournament, stage and press pictures |
 | `footage/` | Five TikToks, as posted, and four short cuts from other videos, all with their sound removed |
-| `build/` | Setup, assembly, sound, encoding and comparison scripts |
+| `build/` | Setup, assembly, sound, scene replacement, encoding, cover and comparison scripts |
 
 ## The music
 
@@ -106,7 +113,7 @@ The 55-second mix was made like this:
   - `hkcec-slow.mp4` is the convention centre shot from the Consensus Hong Kong recap, slowed 3.5 times with motion interpolation.
   - `aster-broadcast.mp4` and `aster-clip.mp4` are cut from Matt's [Binance Blockchain Week recap](https://x.com/RVAClassic/status/2130338609643602205). The second is @Aster_DEX's own clip of Matt, credited on screen.
   - `okx-unboxing.mp4` is cut from Matt's [OKX Vietnam unboxing](https://x.com/RVAClassic/status/2133222838173888824).
-- **Pictures:** the tournament stills come from the same recap and from the photo on the sponsor page. The talk posters and the podcast and interview pictures are the ones on the sponsor page.
+- **Pictures:** the tournament stills come from the same recap (the big screen at 45.6 s, brightened) and from the photo on the sponsor page. The Superteam Spotlight picture is a frame of [the interview](https://x.com/RVAClassic/status/2122781154160030103), at 14.8 s, where the sign is whole. The talk posters and the other podcast and interview pictures are the ones on the sponsor page.
 - **Brand tiles:** Binance and OKX from [Simple Icons](https://simpleicons.org/), Solflare's app icon from solflare.com, KAST's mark from kast.xyz, and Toshi.bet's X profile picture. Each mark belongs to its owner.
 - **Globe map:** the earth specular map from the three.js examples (r170).
 - **Installed by setup:** GSAP, three.js, Lucide icons, Inter and JetBrains Mono, at the versions in `package.json`. Archivo comes from the site's own fonts.
