@@ -1,0 +1,56 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c8-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c8-left { position: absolute; left: 130px; top: 250px; width: 940px; }
+    #c8-kick { display: flex; align-items: center; gap: 20px; }
+    #c8-kick .gl { color: #fff; }
+    #c8-num { margin-top: 26px; font-size: 330px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+    #c8-lab { margin-top: 36px; font-size: 112px; font-weight: 600; font-stretch: 110%; letter-spacing: -0.015em; color: #26ecff; line-height: 1; }
+    #c8-card { position: absolute; left: 1130px; top: 250px; width: 660px; height: 502px; padding: 66px 60px; }
+    #c8-imp { margin-top: 56px; font-size: 156px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    #c8-impl { margin-top: 36px; font-size: 74px; font-weight: 600; font-stretch: 110%; line-height: 1; color: #26ecff; }
+    #c8-src { position: absolute; left: 130px; top: 850px; }
+    #c8-pk { left: 1764px; top: 800px; }
+  </style>
+  <div id="root" data-composition-id="c8" data-width="1920" data-height="1080">
+    <div id="c8-all">
+      <div id="c8-left">
+        <div class="kick" id="c8-kick">{{GLYPH:x:42}}<span>@RVAClassic</span></div>
+        <div class="disp" id="c8-num">9,781</div>
+        <div class="disp" id="c8-lab">followers</div>
+      </div>
+      <div class="card" id="c8-card">
+        <div class="kick">Pinned post</div>
+        <div class="disp" id="c8-imp">38,466</div>
+        <div class="disp" id="c8-impl">impressions</div>
+      </div>
+      <div class="note" id="c8-src">As of 21 Dec 2026</div>
+      <div class="clu" id="c8-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c8-pk"), FX.PK, 52, "p");
+
+      tl.fromTo("#c8-kick", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0);
+      tl.fromTo("#c8-num", { opacity: 0, scale: 1.5, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "expo.out", transformOrigin: "0% 60%" }, 0);
+      FX.count(tl, $("c8-num"), 0, 9781, 0, 1.0, null, "expo.out");
+      FX.shake(tl, "#c8-left", 0, { amp: 18, dur: 0.35, seed: 11 });
+      tl.fromTo("#c8-lab", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" }, 2 * U - 0.02);
+
+      // the pinned post on the same bar
+      tl.fromTo("#c8-card", { opacity: 0, x: 220, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, 4 * U - 0.06);
+      FX.count(tl, $("c8-imp"), 0, 38466, 4 * U, 0.8, null, "expo.out");
+      tl.fromTo("#c8-impl", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5 * U);
+      tl.fromTo("#c8-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 6 * U);
+      FX.pixels(tl, "#c8-pk .px", 6 * U, 0.04);
+      [10, 12].forEach((k) => tl.fromTo("#c8-card", { borderColor: "#26ecff" }, { borderColor: "#2a3236", duration: 0.35, ease: "power2.out", immediateRender: false }, k * U));
+
+      window.__timelines["c8"] = tl;
+    })();
+  </script>
+</template>
