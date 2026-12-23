@@ -8,7 +8,8 @@ then, from reel/:
 
 It first checks that every scene's first and last frames match the full render, which is what makes the joins invisible:
 a mismatch means the span starts or ends inside something that changed. Then it writes out/reel-patched.mp4, which
-build/encode.sh takes in place of out/reel.mp4.
+build/encode.sh takes in place of out/reel.mp4. The upright film works the same way (out/upright.mp4, rendered from
+upright/film/), and gives out/upright-patched.mp4.
 """
 import re
 import subprocess
@@ -16,7 +17,6 @@ import sys
 import tempfile
 
 FPS = 60
-OUT = "out/reel-patched.mp4"
 MATCH_DB = 40  # the same frame from two renders measures 43 dB or more; one frame out during a wipe measures about 20
 
 
@@ -43,6 +43,7 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     base = sys.argv[1]
+    out = base.removesuffix(".mp4") + "-patched.mp4"
     total = frames(base)
     spans = []
     for arg in sys.argv[2:]:
@@ -82,9 +83,9 @@ def main():
                 sys.exit(f"{path}: wanted {count} frames from {start}, got {frames(piece)}")
         with open(f"{tmp}/list.txt", "w") as f:
             f.writelines(f"file '{i:02d}.mp4'\n" for i in range(len(pieces)))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", f"{tmp}/list.txt", "-c", "copy", OUT], check=True)
-    n = frames(OUT)
-    print(f"{OUT}: {n} frames, {n / FPS:.3f} s")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", f"{tmp}/list.txt", "-c", "copy", out], check=True)
+    n = frames(out)
+    print(f"{out}: {n} frames, {n / FPS:.3f} s")
     if n != total:
         sys.exit(f"expected {total} frames")
 
