@@ -17,7 +17,7 @@
 | 24.43 | On TikTok: 175K+ views on three recent TikToks, then 62.5K, 66.4K and 46.6K, each on its own film | pixel wipe |
 | 29.48 | Coverage already shot: Consensus Hong Kong recap 29.3K, Interview Highlights 34.9K | flash cut |
 | 33.41 | @RVAClassic on X: 9,781 followers, the pinned post at 38,466 impressions | pixel wipe |
-| 37.61 | I compete, too: 3rd in the Aster Open Qualifier on the main stage, then #1 in the Minara trading competition | flash cut |
+| 37.61 | I compete, too: 3rd in Qualifier #2 of the Aster Open Qualifier on the main stage, then #1 in the Minara trading competition | flash cut |
 | 42.66 | My jersey is on screen: at the venue, on the live stream, in Aster’s own clips | flash cut |
 | 47.15 | Add-on, merch on camera: “Make it your logo.” I wear it, I unbox it, I post it | pixel wipe |
 | 52.20 | On stage and in the press: two main stage talks, four podcasts and interviews | flash cut |
@@ -50,6 +50,7 @@
   - A dark overlay near the frame’s edges greyed the text under it. It is gone.
   - Pictures keep their signs, name plates and logos whole: the tournament’s big screen and the Breakpoint interview were both cut off by their tiles at first. In the live stream clip, the edge of the webcam’s own picture cuts Matt’s face, in every frame there is.
   - The mix was lengthened from the finished sound by `build/extend-sound.py`; the join is at 37.61 s, on a hit.
+- Wording, after the sixth cut (23 Dec 2026): the tournament scene names the qualifier, “Qualifier #2, on the main stage”, as the result board in Matt’s recap does, and no longer gives a prize pool.
 
 ## Warnings kept on purpose
 
