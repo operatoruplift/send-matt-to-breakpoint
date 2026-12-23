@@ -96,6 +96,8 @@ bash build/encode.sh out/upright.mp4 film/assets/audio/mix-upright.wav
 
 A number that counts up is written twice in its file: once as text, and once in the `FX.count` line that animates it. Change both.
 
+When a clip or its scene moves, check both ends of the clip frame by frame. It must begin on the first frame of its own shot, stop before the source cuts away, and start no later than the tile it plays in. A few stray frames or an empty tile look like a glitch.
+
 ## What is where
 
 | Path | Contents |
