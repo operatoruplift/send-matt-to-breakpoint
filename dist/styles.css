@@ -1123,7 +1123,7 @@ h1 {
 .reel-end[hidden] { display: none; }
 @keyframes end-in { from { opacity: 0; transform: scale(1.03); } }
 .reel-end-kicker { color: var(--gold); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-.reel-end-title { max-width: 18ch; color: var(--ink); font-family: var(--font-display); font-stretch: 110%; font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.04; text-transform: uppercase; }
+.reel-end-title { max-width: 21ch; color: var(--ink); font-family: var(--font-display); font-stretch: 110%; font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.04; text-transform: uppercase; }
 .reel-end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
 /* "Book coverage" above the title says it already, and there is one row for two buttons. Screen readers still hear the verb. */
 @media (max-width: 519px) {
@@ -1176,7 +1176,7 @@ h1 {
   /* The player is only about 200px tall here: two lines, one row of buttons, and room around them. */
   .reel-end { gap: 8px; padding: 10px; }
   .reel-end-kicker { font-size: 0.66rem; line-height: 1; }
-  .reel-end-title { max-width: 20ch; font-size: clamp(1rem, 4.7vw, 1.6rem); }
+  .reel-end-title { font-size: clamp(1rem, 4.7vw, 1.6rem); }
   .reel-end-actions { flex-wrap: nowrap; gap: 8px; margin-top: 4px; }
   .reel-end .button { min-height: 38px; padding: 8px clamp(10px, 3.6vw, 16px); font-size: clamp(0.68rem, 3.1vw, 0.78rem); white-space: nowrap; }
   .reel-replay { margin-top: 0; padding: 6px 14px; font-size: 0.88rem; }
