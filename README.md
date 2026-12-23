@@ -38,7 +38,7 @@
   <img src="docs/readme/screens-light.png" alt="The page on a phone in four steps. 01, Meet Matt: what he films and writes on the ground, with no invented product claims and no token promotion. 02, See the posts: recent posts from @RVAClassic with their real view, like and reply counts, and the date each was pulled. 03, Pick a package: Spotlight at $300 for one video and one post, or Feature at $600 for two videos, a thread and a recap mention. 04, Book it: email, X or Telegram; Matt films 1 to 3 Feb 2027 and final files arrive within 72 hours." width="100%">
 </picture>
 
-<p align="center"><sub>Captured on 6 December 2026 at phone size.</sub></p>
+<p align="center"><sub>Captured on 23 December 2026 at phone size.</sub></p>
 
 **This is an independent creator page for Matt Sim (@RVAClassic).** It offers two content packages for Consensus Hong Kong 2027, CoinDesk's Asia flagship, at the Hong Kong Convention and Exhibition Centre. The event is 1 to 3 Feb 2027, focused on digital assets, tokenization, institutional finance and AI. The page is live at [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz), and its earlier addresses, binanceweek.rvaclassic.xyz and breakpoint.rvaclassic.xyz, redirect to it. The footer states that the page is not affiliated with or endorsed by CoinDesk or Consensus.
 
@@ -104,10 +104,10 @@ Under the packages, an Exposure section shows where a sponsor's brand gets seen:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/portfolio-dark.png">
-  <img src="docs/readme/portfolio-light.png" alt="Four sections of the portfolio at rvaclassic.xyz. 01, Builder: Operator Uplift first, the commitment app on Solana, then hackathon wins, client websites and more builds. 02, Founder: Velocity Esports at 14, the sales floor, three clothing brands and community leadership. 03, Creator: founder interviews and event coverage on @rvaclassic, plus client films for Helm Trading. 04, Work with Matt: custom projects from $2,500, or the $100 Starter Launch Drop with $50 a month hosting." width="100%">
+  <img src="docs/readme/portfolio-light.png" alt="Four sections of the portfolio at rvaclassic.xyz. 01, Builder: Operator Uplift first, the commitment app on Solana, then hackathon wins, client websites and more builds. 02, Founder: Velocity Esports at 14, the sales floor, three clothing brands and community leadership. 03, Creator: founder interviews, event coverage and TikToks on @rvaclassic, plus client films for Helm Trading. 04, Work with Matt: projects from $2,500, sponsorship, or the $100 Starter Launch Drop with $50 a month hosting." width="100%">
 </picture>
 
-<p align="center"><sub>Captured from the live portfolio, rvaclassic.xyz, on 22 November 2026 at 1440 by 900.</sub></p>
+<p align="center"><sub>Captured from the live portfolio, rvaclassic.xyz, on 23 December 2026 at 1440 by 900.</sub></p>
 
 [`dist/portfolio/`](dist/portfolio) is Matt's portfolio, served at the apex domain. It has Builder, Founder, Events and Creator sections, with all 20 hackathon prize finishes listed under Builder, a Featured in section with interviews and articles, and Matt's services: custom product, GTM and launch video projects from $2,500, the Starter Launch Drop (a $100 one-time website and launch package, plus $50 a month for hosting and maintenance), and separately quoted video, design, social and business development work. The public RVAClassic brand kit lives at [`/portfolio/brand/`](dist/portfolio/brand), with logos, favicons, fonts, tokens and the brand guide. [`brand.md`](brand.md) records the palette, type, voice and pricing rules.
 
