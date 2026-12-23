@@ -1,14 +1,16 @@
 /* Shared motion toolkit for the Consensus reel. Every value is a function of timeline time. */
 (function () {
   "use strict";
-  var GRID = {"songStart": 1.9805, "eighth": 0.280421, "hits": [2.0, 6.4867, 10.6931, 14.8994, 19.947, 24.4337, 29.4813, 33.4072, 37.6135, 42.6611, 47.1478, 52.1954, 56.1213, 60.3276, 61.1688, 65.6556, 70.1423, 74.0682], "duration": 77.7};
-  var U = GRID.eighth;               // one eighth note of Pop It (106.98 BPM)
-  var H = GRID.hits;                 // the 18 hits: every loud bar entry, in video seconds (13 and 14 are a double hit)
+  var GRID = {"songStart": 1.9805, "eighth": 0.280374, "hits": [2.0, 6.486, 10.6916, 14.8972, 19.9439, 24.4299, 29.4766, 33.4019, 37.6075, 41.8131, 46.8598, 51.3458, 56.3925, 60.3178, 64.5234, 65.3645, 69.8505, 74.3364, 78.2617], "duration": 81.9};
+  var U = GRID.eighth;               // one eighth note of Pop It (107 BPM)
+  var H = GRID.hits;                 // the 19 hits the scenes are cut to, in video seconds (14 and 15 are a double hit)
+  // The song's drums always fall on eighths 0, 2, 4, 8 and 12 of a two-bar phrase, counted from 2.0 s, and nowhere else.
+  // Moves that should be felt belong on those. Before the first phrase there are two more, at 0.877 and 1.713 s.
   function hit(i) { return H[i]; }
   function e8(i, k) { return H[i] + k * U; }   // k eighths after hit i
   var END = GRID.duration;
-  // Each scene starts on a hit. Packages (c13) run through three of them, the end card (c15) through two.
-  var CUT = { c0: 0, c1: H[0], c2: H[1], c3: H[2], c4: H[3], c5: H[4], c6: H[5], c7: H[6], c8: H[7], c9: H[8], c10: H[9], c11: H[10], c12: H[11], c13: H[12], c14: H[15], c15: H[16], end: END };
+  // Each scene starts on a hit. Packages (c14) run through three of them, the end card (c16) through two.
+  var CUT = { c0: 0, c1: H[0], c2: H[1], c3: H[2], c4: H[3], c5: H[4], c6: H[5], c7: H[6], c8: H[7], c9: H[8], c10: H[9], c11: H[10], c12: H[11], c13: H[12], c14: H[13], c15: H[16], c16: H[17], end: END };
 
   function rng(seed) {
     var a = seed | 0;

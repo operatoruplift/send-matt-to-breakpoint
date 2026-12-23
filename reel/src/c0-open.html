@@ -2,43 +2,61 @@
   <style>
 {{BASECSS}}
     #c0-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    /* The clip is upright, so it stands full height on the right at about its own size, and the words get the left. */
-    #c0-film { position: absolute; left: 840px; top: 0; width: 1080px; height: 1080px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.12) 6%, rgba(0,0,0,0.7) 24%, #000 38%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.12) 6%, rgba(0,0,0,0.7) 24%, #000 38%); }
-    #c0-pan { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; }
-    #c0-pan video { position: absolute; left: 0; top: -352px; width: 1080px; height: 1464px; object-fit: cover; }
-    #c0-low { position: absolute; left: 0; top: 820px; width: 1080px; height: 260px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.72) 100%); }
-    #c0-kick { position: absolute; left: 110px; top: 214px; font-size: 44px; letter-spacing: 0.1em; white-space: nowrap; }
-    #c0-h { position: absolute; left: 104px; top: 300px; font-size: 168px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.025em; line-height: 1.0; white-space: nowrap; }
-    #c0-h div { line-height: inherit; }
-    #c0-h3 { color: #26ecff; }
-    #c0-who { right: 92px; bottom: 74px; font-family: "InterV", sans-serif; font-size: 38px; letter-spacing: 0; }
-    #c0-cy { left: 0; top: 872px; }
+    #c0-rec { left: 92px; top: 86px; }
+    #c0-tc { min-width: 232px; }
+    #c0-line { position: absolute; left: 728px; top: 534px; width: 500px; height: 4px; background: #fff; transform-origin: 0 50%; }
+    #c0-label { position: absolute; left: 1186px; top: 200px; }
+    #c0-hk { font-size: 112px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    #c0-ll { margin-top: 20px; font-family: "JBMono", monospace; font-weight: 700; font-size: 46px; line-height: 1.2; color: #26ecff; white-space: nowrap; }
+    #c0-cy { left: 0; top: 720px; }
+    #c0-pk { left: 1764px; top: 760px; }
   </style>
   <div id="root" data-composition-id="c0" data-width="1920" data-height="1080">
     <div id="c0-all">
-      <div id="c0-film"><div id="c0-pan"><video id="c0v1" class="clip" data-start="0" data-duration="2" data-media-start="0.1" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div><div id="c0-low"></div></div>
-      <div class="vf"><div class="br b2"></div><div class="br b4"></div></div>
-      <div class="kick" id="c0-kick">1 to 3 Feb 2027</div>
-      <div class="disp" id="c0-h"><div id="c0-h1">Put your</div><div id="c0-h2">brand on</div><div id="c0-h3">this floor.</div></div>
-      <div class="tag" id="c0-who">Matt Sim at Consensus Hong Kong</div>
+      <div class="vf"><div class="br b1"></div><div class="br b2"></div><div class="br b3"></div><div class="br b4"></div></div>
+      <div class="tag" id="c0-rec"><div class="recdot" id="c0-dot"></div>REC <span id="c0-tc">00:00:00:00</span></div>
+      <div id="c0-line"></div>
+      <div id="c0-label">
+        <div class="disp" id="c0-hk">Hong Kong</div>
+        <div id="c0-ll">22.28° N, 114.16° E</div>
+      </div>
       <div class="clu" id="c0-cy"></div>
+      <div class="clu" id="c0-pk"></div>
     </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       const $ = (id) => document.getElementById(id);
-      const U = FX.U, D = FX.H[0];
-      FX.cluster($("c0-cy"), FX.CY.slice(0, 4), 52, "c");
+      const D = FX.H[0];
+      const LOCK = 0.877, DIVE = 1.713;   // the song's two hits before the beat comes in
+      FX.timecode(tl, $("c0-tc"), 0, D);
+      FX.cluster($("c0-cy"), FX.CY, 52, "c");
+      FX.cluster($("c0-pk"), FX.PK, 52, "p");
 
-      // Everything is on screen from the first frame: that frame is also the still people see before they press play.
-      tl.fromTo("#c0-pan", { scale: 1.0 }, { scale: 1.06, duration: D, ease: "none", transformOrigin: "44% 60%" }, 0);
-      tl.fromTo("#c0-h3", { x: 0 }, { x: 16, duration: 0.1, ease: "power2.out" }, 4 * U - 0.04);
-      tl.to("#c0-h3", { x: 0, duration: 0.4, ease: "elastic.out(1, 0.5)" }, 4 * U + 0.06);
-      tl.fromTo("#c0-h3", { color: "#ffffff" }, { color: "#26ecff", duration: 0.3, ease: "power2.out", immediateRender: false }, 4 * U);
+      // The viewfinder is on screen from the first frame, over a lit globe: that frame is also the still people see before
+      // they press play. It hunts while the globe spins, and snaps to focus on the first hit.
+      for (let k = 0; k < 4; k++) { tl.set("#c0-dot", { opacity: 1 }, k * 0.5); tl.set("#c0-dot", { opacity: 0.2 }, k * 0.5 + 0.25); }
+      [[".b1", 1, 1], [".b2", -1, 1], [".b3", 1, -1], [".b4", -1, -1]].forEach(([b, sx, sy]) => {
+        const el = "#c0-all .br" + b;
+        tl.fromTo(el, { x: 0, y: 0 }, { x: sx * 46, y: sy * 30, duration: LOCK - 0.1, ease: "power1.in" }, 0);
+        tl.to(el, { x: sx * 86, y: sy * 56, duration: 0.08, ease: "power2.in" }, LOCK - 0.09);
+        tl.to(el, { x: 0, y: 0, duration: 0.5, ease: "back.out(3)" }, LOCK);
+        tl.fromTo(el, { borderColor: "#26ecff" }, { borderColor: "rgba(255, 255, 255, 0.92)", duration: 0.45, ease: "power2.out", immediateRender: false }, LOCK);
+      });
 
-      // pulled into the picture just before the hit
-      tl.to("#c0-all", { scale: 1.12, filter: "blur(8px)", opacity: 0.2, duration: 0.16, ease: "power3.in", transformOrigin: "70% 55%" }, D - 0.16);
+      // on the hit the callout shoots out from the pin, which the globe layer lands at the same moment
+      tl.set("#c0-line", { rotation: -28, scaleX: 0 }, 0);
+      tl.to("#c0-line", { scaleX: 1, duration: 0.2, ease: "power3.out" }, LOCK);
+      const hk = FX.chars($("c0-hk"));
+      tl.fromTo(hk, { opacity: 0, y: 44, scale: 1.25 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out", stagger: 0.016 }, LOCK + 0.05);
+      const ll = FX.chars($("c0-ll"));
+      tl.fromTo(ll, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.008 }, LOCK + 0.16);
+      FX.pixels(tl, "#c0-cy .px", LOCK, 0.04);
+      FX.pixels(tl, "#c0-pk .px", LOCK + 0.28, 0.04);
+
+      // on the second hit the camera dives into the pin, and the words fly past it
+      tl.to("#c0-all", { scale: 1.7, opacity: 0, filter: "blur(12px)", duration: D - DIVE, ease: "power2.in", transformOrigin: "720px 540px" }, DIVE);
 
       window.__timelines["c0"] = tl;
     })();

@@ -1,0 +1,81 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u2-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .u2-l { position: absolute; left: 68px; font-size: 134px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #u2-1 { top: 164px; } #u2-2 { top: 302px; }
+    #u2-3 { top: 440px; font-size: 186px; color: #26ecff; letter-spacing: -0.03em; }
+    /* A drawn example of the finished post. The words in it are the example's, not a quote. */
+    #u2-post { position: absolute; left: 72px; top: 680px; width: 936px; height: 812px; padding: 36px; }
+    #u2-bg { position: absolute; left: 0; top: 0; width: 936px; height: 812px; }
+    #root #u2-bg { border-radius: 40px; }
+    #u2-by { position: relative; display: flex; align-items: center; gap: 24px; height: 100px; }
+    #u2-by img { width: 100px; height: 100px; border-radius: 50%; }
+    #u2-by b { display: block; font-size: 48px; font-weight: 800; line-height: 1.1; }
+    #u2-by span { display: block; margin-top: 4px; font-size: 40px; font-weight: 500; line-height: 1.1; color: rgba(255, 255, 255, 0.76); }
+    #u2-by .gl { margin-left: auto; color: #fff; }
+    #u2-tx { position: relative; margin-top: 24px; font-size: 52px; font-weight: 500; line-height: 1.34; white-space: nowrap; }
+    #u2-tx i { display: inline-block; font-style: normal; font-weight: 800; padding: 0 20px; border-radius: 14px; background: #26ecff; color: #020a0a; }
+    /* The film starts as big as the page (.safe draws everything at 0.897, so that is 1204 x 1964 in here) and is cut down to its
+       place in the post. #u2-win is that place, for what goes on top. */
+    #u2-film { position: absolute; left: -134px; top: -841px; width: 1204px; height: 1964px; }
+    #u2-win { position: absolute; left: 36px; top: 322px; width: 862px; height: 452px; border-radius: 28px; overflow: hidden; }
+    #u2-pan { position: absolute; left: 0; top: 0; width: 862px; height: 1168px; transform-origin: 0 0; }
+    #u2-pan video { position: absolute; left: 0; top: 0; width: 862px; height: 1168px; object-fit: cover; }
+    /* the soft edges the clip has in the scene before, there only for the first moment */
+    #u2-soft { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.84) 14%, rgba(0,0,0,0.4) 35%, rgba(0,0,0,0) 48%, rgba(0,0,0,0) 86%, #000 100%); }
+    #u2-bar { position: absolute; left: 28px; bottom: 28px; padding: 14px 30px; border-radius: 14px; background: #26ecff; color: #020a0a; font-weight: 800; font-size: 52px; line-height: 1.2; white-space: nowrap; }
+    #u2-pk { left: 924px; top: 1620px; }
+  </style>
+  <div id="root" data-composition-id="u2" data-width="1080" data-height="1920">
+    <div id="u2-all">
+      <div class="clu" id="u2-pk"></div>
+      <div class="safe">
+      <div id="u2-post">
+        <div class="card" id="u2-bg"></div>
+        <div id="u2-by"><img src="assets/img/avatar.png" alt="" /><div><b>RVAClassic</b><span>@RVAClassic</span></div>{{GLYPH:x:54}}</div>
+        <div id="u2-tx">On the floor with <i>your brand</i><br />at Consensus Hong Kong</div>
+        <div id="u2-film">
+          <div id="u2-pan"><video id="u2v1" class="clip" data-start="0" data-duration="4.2056" data-media-start="1.9626" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div>
+          <div id="u2-soft"></div>
+        </div>
+        <div id="u2-win"><div id="u2-bar">Your brand</div></div>
+      </div>
+      <div class="disp u2-l" id="u2-1">A short video</div>
+      <div class="disp u2-l" id="u2-2">and an X post</div>
+      <div class="disp u2-l" id="u2-3">from $300</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("u2-pk"), FX.PK, 52, "p");
+
+      // The clip is already on screen, full height, from the scene before. The hit knocks it down into the finished post.
+      const Z = 0.897;
+      tl.fromTo("#u2-film", { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: "inset(1163px 172px 349px 170px round 28px)", duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#u2-pan", { x: -155 / Z, y: 0, scale: 1300 / Z / 862 }, { x: 170, y: 563, scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#u2-soft", { opacity: 1 }, { opacity: 0, duration: 0.16, ease: "none" }, 0.02);
+      tl.fromTo("#u2-bg", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.42, ease: "expo.out", transformOrigin: "50% 60%" }, 0.03);
+      [["#u2-by", 0.12], ["#u2-tx", 0.18]].forEach(([id, t]) => tl.fromTo(id, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, t));
+
+      // the two parts of the package on the hit, the price on the next drum, then they hold
+      [["#u2-1", 0.02], ["#u2-2", 0.1]].forEach(([id, t]) => {
+        tl.fromTo(FX.words(document.querySelector(id)), { opacity: 0, y: 70, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.035 }, t);
+      });
+      tl.fromTo("#u2-3", { opacity: 0, scale: 1.5, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out", transformOrigin: "0% 60%" }, U - 0.03);
+      FX.shake(tl, "#u2-3", U + 0.02, { amp: 12, dur: 0.28, seed: 21 });
+
+      // the brand shows up twice in the example, a drum each: in the words, then on the film
+      tl.fromTo("#u2-tx i", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2)" }, 3 * U - 0.02);
+      tl.fromTo("#u2-bar", { x: -460 }, { x: 0, duration: 0.4, ease: "expo.out" }, 5 * U - 0.02);
+      [9, 13].forEach((k) => tl.fromTo("#u2-bar", { scale: 1.1 }, { scale: 1, duration: 0.32, ease: "power3.out", immediateRender: false, transformOrigin: "0% 100%" }, k * U));
+      FX.pixels(tl, "#u2-pk .px", 5 * U, 0.04);
+
+      window.__timelines["u2"] = tl;
+    })();
+  </script>
+</template>

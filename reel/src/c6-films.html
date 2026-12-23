@@ -24,10 +24,10 @@
         <div class="c6-b" id="c6-b4"><div class="bar"></div><div class="nm">Helm Trading</div><div class="ds">Launch video</div></div>
       </div>
       <div id="c6-film">
-        <div class="c6-w" id="c6-w1"><video id="c6v1" class="clip" data-start="0" data-duration="1.4021" data-media-start="2.72" data-playback-rate="0.66" src="assets/footage/photon-dinner.mp4" muted playsinline></video></div>
-        <div class="c6-w" id="c6-w2"><video id="c6v2" class="clip" data-start="1.4021" data-duration="1.1217" data-media-start="1.4" src="assets/footage/solana-spaces-merch.mp4" muted playsinline></video></div>
-        <div class="c6-w" id="c6-w3"><video id="c6v3" class="clip" data-start="2.5238" data-duration="1.1217" data-media-start="1.3" src="assets/footage/swap-io.mp4" muted playsinline></video></div>
-        <div class="c6-w" id="c6-w4"><video id="c6v4" class="clip" data-start="3.6455" data-duration="1.4021" data-media-start="1.24" src="assets/footage/helm-launch.mp4" muted playsinline></video></div>
+        <div class="c6-w" id="c6-w1"><video id="c6v1" class="clip" data-start="0" data-duration="1.1215" data-media-start="2.72" data-playback-rate="0.66" src="assets/footage/photon-dinner.mp4" muted playsinline></video></div>
+        <div class="c6-w" id="c6-w2"><video id="c6v2" class="clip" data-start="1.1215" data-duration="1.1215" data-media-start="1.4" src="assets/footage/solana-spaces-merch.mp4" muted playsinline></video></div>
+        <div class="c6-w" id="c6-w3"><video id="c6v3" class="clip" data-start="2.243" data-duration="1.1215" data-media-start="1.3" src="assets/footage/swap-io.mp4" muted playsinline></video></div>
+        <div class="c6-w" id="c6-w4"><video id="c6v4" class="clip" data-start="3.3645" data-duration="1.6822" data-media-start="1.24" src="assets/footage/helm-launch.mp4" muted playsinline></video></div>
       </div>
       <div class="clu" id="c6-pk"></div>
     </div>
@@ -45,10 +45,10 @@
       FX.shake(tl, "#c6-film", 0.44, { amp: 5, dur: 0.12, seed: 31 });
 
       // the four names arrive on the first bar; then the light moves down the list as the film changes
-      const cuts = [0, 5, 9, 13];
+      const cuts = [0, 4, 8, 12];   // each on a drum
       cuts.forEach((k, i) => {
         const id = "#c6-b" + (i + 1);
-        tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }, i * U * 0.75 + 0.02);
+        tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }, i * U * 0.66 + 0.02);
         tl.fromTo("#c6-w" + (i + 1), { scale: 1.1 }, { scale: 1, duration: 0.34, ease: "expo.out", transformOrigin: "50% 50%" }, k * U);
         tl.fromTo(id + " .nm", { color: "#ffffff" }, { color: "#26ecff", duration: 0.1, ease: "none", immediateRender: false }, k * U + 0.02);
         tl.fromTo(id + " .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.24, ease: "expo.out", immediateRender: false }, k * U + 0.02);

@@ -1,0 +1,68 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c10-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+    #c10-ph { position: absolute; left: 0; top: -130px; width: 1920px; height: 1280px; }
+    #c10-shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.1) 34%, rgba(0,0,0,0.78) 52%, rgba(0,0,0,0.93) 66%, rgba(0,0,0,0.95) 100%); }
+    #c10-copy { position: absolute; left: 1010px; top: 126px; width: 800px; }
+    #c10-copy .kick { font-size: 46px; }
+    #c10-3 { margin-top: 22px; font-size: 250px; font-weight: 600; font-stretch: 112%; letter-spacing: -0.03em; line-height: 0.92; white-space: nowrap; }
+    #c10-3 small { font-size: 126px; letter-spacing: -0.02em; margin-left: 6px; }
+    #c10-a1 { margin-top: 26px; font-size: 68px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.015em; color: #26ecff; white-space: nowrap; }
+    #c10-a2 { margin-top: 18px; font-size: 42px; font-weight: 600; line-height: 1.3; }
+    #c10-rule { margin-top: 40px; width: 780px; height: 3px; background: rgba(255, 255, 255, 0.24); transform-origin: 0 50%; }
+    #c10-b { margin-top: 40px; display: flex; align-items: center; gap: 36px; }
+    #c10-1 { font-size: 178px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.04em; line-height: 0.86; color: #fbe072; }
+    #c10-b1 { font-size: 50px; font-weight: 700; line-height: 1.12; }
+    #c10-b2 { margin-top: 12px; font-size: 46px; font-weight: 700; line-height: 1.1; color: #fbe072; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="c10" data-width="1920" data-height="1080">
+    <div id="c10-all">
+      <img id="c10-ph" src="assets/img/aster-station.jpg" alt="Matt Sim at a trading station on the main stage" />
+      <div id="c10-shade"></div>
+      <div id="c10-copy">
+        <div class="kick" id="c10-kick">I compete, too</div>
+        <div class="disp" id="c10-3">3<small>rd</small></div>
+        <div class="disp" id="c10-a1">Aster Open Qualifier</div>
+        <div id="c10-a2">Qualifier #2, on the main stage<br />at Binance Blockchain Week</div>
+        <div id="c10-rule"></div>
+        <div id="c10-b">
+          <div class="disp" id="c10-1">#1</div>
+          <div>
+            <div id="c10-b1">Minara trading<br />competition</div>
+            <div id="c10-b2">$1,000 to $25,104</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+
+      // the photo pushes in for the whole scene
+      tl.fromTo("#c10-ph", { scale: 1.14 }, { scale: 1.04, duration: 0.6, ease: "expo.out", transformOrigin: "26% 52%" }, 0);
+      tl.to("#c10-ph", { scale: 1.1, duration: 4.4, ease: "none", transformOrigin: "26% 52%" }, 0.6);
+      tl.fromTo("#c10-shade", { opacity: 0.4 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+
+      const kc = FX.chars($("c10-kick"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.014 }, 0.02);
+      tl.fromTo("#c10-3", { opacity: 0, scale: 1.7, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.38, ease: "expo.out", transformOrigin: "0% 60%" }, 0.02);
+      FX.shake(tl, "#c10-copy", 0.04, { amp: 16, dur: 0.32, seed: 91 });
+      tl.fromTo("#c10-a1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }, 2 * U - 0.02);
+      tl.fromTo("#c10-a2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.34, ease: "expo.out" }, 4 * U - 0.02);
+
+      // the second win on the next bar's stabs
+      tl.fromTo("#c10-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 6 * U - 0.03);
+      tl.fromTo("#c10-1", { opacity: 0, scale: 1.6, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "expo.out", transformOrigin: "0% 60%" }, 6 * U);
+      tl.fromTo("#c10-b1", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.32, ease: "expo.out" }, 6.5 * U - 0.02);
+      tl.fromTo("#c10-b2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.32, ease: "expo.out" }, 7 * U - 0.02);
+      // both results get one more push on the last two drums
+      [["#c10-3", 10], ["#c10-1", 14]].forEach(([id, k]) => tl.fromTo(id, { scale: 1.07 }, { scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false, transformOrigin: "0% 60%" }, k * U));
+
+      window.__timelines["c10"] = tl;
+    })();
+  </script>
+</template>

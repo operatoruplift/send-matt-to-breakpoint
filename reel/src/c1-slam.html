@@ -13,7 +13,9 @@
     .c1-day .dm { font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: 0.12em; text-indent: 0.12em; color: rgba(255, 255, 255, 0.86); }
     /* The exhibition is open on the second and third day only, so the bar sits under those two tiles. */
     #c1-open { position: absolute; left: 810px; top: 804px; width: 636px; height: 72px; border-radius: 14px; background: #26ecff; color: #020a0a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 42px; letter-spacing: 0.06em; white-space: nowrap; }
-    #c1-film .gd { display: inline-block; }
+    #c1-film .pr { position: relative; display: inline-block; margin-left: 16px; }
+    #c1-film .gd { position: relative; display: inline-block; }
+    #c1-mark { position: absolute; left: -18px; right: -18px; top: -4px; bottom: -8px; border-radius: 12px; background: #fbe072; }
     #c1-film { position: absolute; left: 0; top: 926px; width: 1920px; text-align: center; font-size: 68px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap; }
     #c1-cy { left: 0; top: 560px; }
     #c1-pk { left: 1764px; top: 500px; }
@@ -30,7 +32,7 @@
         <div class="card c1-day" id="c1-d3"><div class="dw">WED</div><div class="dn">03</div><div class="dm">FEB</div></div>
       </div>
       <div id="c1-open">SHOW FLOOR OPEN</div>
-      <div class="disp" id="c1-film">A short video and an X post, <span class="gd">from $300</span></div>
+      <div class="disp" id="c1-film">A short video and an X post, <span class="pr"><i id="c1-mark"></i><span class="gd">from $300</span></span></div>
       <div class="clu" id="c1-cy"></div>
       <div class="clu" id="c1-pk"></div>
     </div>
@@ -43,25 +45,27 @@
       FX.cluster($("c1-cy"), FX.CY, 52, "c");
       FX.cluster($("c1-pk"), FX.PK, 52, "p");
 
-      // the slam: every letter falls out of the lens on the hit
+      // One move on every beat: the first word, the second, the days, the offer, and a marker behind the price. Then it holds.
       const l1 = FX.chars($("c1-l1"));
       tl.fromTo(l1, { opacity: 0, scale: 2.6, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out", stagger: 0.016, transformOrigin: "50% 60%" }, 0);
-      const l2 = FX.chars($("c1-l2"));
-      tl.fromTo(l2, { opacity: 0, y: 120, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.36, ease: "expo.out", stagger: 0.018 }, U - 0.02);
       FX.shake(tl, "#c1-type", 0.0, { amp: 26, dur: 0.42, seed: 3 });
-      FX.shake(tl, "#c1-type", 2 * U, { amp: 12, dur: 0.3, seed: 5 });
       FX.pixels(tl, "#c1-cy .px", 0.04, 0.04);
+      const l2 = FX.chars($("c1-l2"));
+      tl.fromTo(l2, { opacity: 0, scale: 2.2, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.012, transformOrigin: "50% 40%" }, 2 * U - 0.02);
+      FX.shake(tl, "#c1-type", 2 * U + 0.02, { amp: 18, dur: 0.34, seed: 5 });
       FX.pixels(tl, "#c1-pk .px", 2 * U, 0.04);
-
-      // three days, one per eighth, then the show floor and the offer; all of it stays up for the rest of the bar
-      [3, 4, 5].forEach((k, i) => {
-        const id = "#c1-d" + (i + 1);
-        tl.fromTo(id, { opacity: 0, y: 90, rotation: [-6, 0, 6][i] }, { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "back.out(1.6)" }, k * U - 0.03);
-        if (i) tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: "#26ecff", duration: 0.12, ease: "none", immediateRender: false }, 6 * U);
+      [0, 1, 2].forEach((i) => {
+        const id = "#c1-d" + (i + 1), t = 3 * U - 0.03 + i * 0.075;
+        tl.fromTo(id, { opacity: 0, y: 90, rotation: [-6, 0, 6][i] }, { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "back.out(1.6)" }, t);
+        if (i) tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: "#26ecff", duration: 0.12, ease: "none", immediateRender: false }, 4 * U);
       });
-      tl.fromTo("#c1-open", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out", transformOrigin: "0% 50%" }, 6 * U - 0.03);
-      tl.fromTo("#c1-film", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" }, 7 * U - 0.02);
-      tl.fromTo("#c1-film .gd", { scale: 1.12 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false, transformOrigin: "50% 60%" }, 11 * U);
+      tl.fromTo("#c1-open", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out", transformOrigin: "0% 50%" }, 4 * U - 0.03);
+      tl.fromTo("#c1-film", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.34, ease: "expo.out", transformOrigin: "50% 60%" }, 6 * U - 0.03);
+      FX.shake(tl, "#c1-film", 6 * U + 0.03, { amp: 9, dur: 0.24, seed: 7, rot: 0.2 });
+      // the price gets a marker drawn behind it on the next drum, and one more push on the last
+      tl.fromTo("#c1-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "expo.out", transformOrigin: "0% 50%" }, 8 * U - 0.03);
+      tl.fromTo("#c1-film .gd", { color: "#fbe072" }, { color: "#020a0a", duration: 0.1, ease: "none", immediateRender: false }, 8 * U);
+      tl.fromTo("#c1-film .gd", { scale: 1.14 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false, transformOrigin: "50% 60%" }, 12 * U);
 
       window.__timelines["c1"] = tl;
     })();

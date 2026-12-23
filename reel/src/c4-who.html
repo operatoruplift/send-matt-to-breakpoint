@@ -68,18 +68,18 @@
       const kc = FX.chars($("c4-kick"));
       tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.014 }, 0.05);
       const nm = FX.chars($("c4-name"));
-      tl.fromTo(nm, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.03 }, U - 0.03);
-      tl.fromTo("#c4-ava", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)" }, 3 * U - 0.04);
+      tl.fromTo(nm, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.03 }, 0.03);
+      tl.fromTo("#c4-ava", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)" }, 2 * U - 0.04);
       const hd = FX.chars($("c4-hd"));
-      tl.fromTo(hd, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.024 }, 3 * U);
+      tl.fromTo(hd, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.024 }, 2 * U);
       tl.fromTo("#c4-founder", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 4 * U - 0.03);
 
       // two figures, then they hold for the rest of the scene
-      [[6, "#c4-s1", "c4-n1", 900], [8, "#c4-s2", "c4-n2", 20]].forEach(([k, id, n, v]) => {
+      [[6, "#c4-s1", "c4-n1", 900], [10, "#c4-s2", "c4-n2", 20]].forEach(([k, id, n, v]) => {
         tl.fromTo(id, { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.8)" }, k * U - 0.03);
         FX.count(tl, $(n), 0, v, k * U, 0.7, null, "expo.out");
       });
-      [[12, "#c4-s1", "#26ecff"], [14, "#c4-s2", "#ff0062"]].forEach(([k, id, c]) => tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: c, duration: 0.12, ease: "none", immediateRender: false }, k * U));
+      [[14, "#c4-s1", "#26ecff"], [14, "#c4-s2", "#ff0062"]].forEach(([k, id, c]) => tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: c, duration: 0.12, ease: "none", immediateRender: false }, k * U));
       FX.pixels(tl, "#c4-pk .px", 6 * U, 0.05);
 
       window.__timelines["c4"] = tl;

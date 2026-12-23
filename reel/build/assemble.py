@@ -1,7 +1,7 @@
 """Builds the scenes of both films: shared CSS, Lucide icons, X and Telegram glyphs.
 
-  src/c*.html          -> film/compositions/          the 78-second reel
-  upright/src/u*.html  -> upright/film/compositions/  the 32-second upright version, which also gets the reel's libraries
+  src/c*.html          -> film/compositions/          the 82-second reel
+  upright/src/u*.html  -> upright/film/compositions/  the 35-second upright version, which also gets the reel's libraries
                                                       and its globe, redrawn for a tall page with cues of its own
 
 Usage: python3 build/assemble.py [reel|upright]     (default: both)
@@ -39,7 +39,7 @@ def upright_world():
         ('width: 1920px; height: 1080px', 'width: 1080px; height: 1920px', 3),
         ('width=1920, height=1080', 'width=1080, height=1920', 1),
         ('data-width="1920" data-height="1080"', 'data-width="1080" data-height="1920"', 1),
-        ('data-duration="77.7"', 'data-duration="32.2667"', 2),
+        ('data-duration="81.9"', 'data-duration="35.4"', 2),
         ('c.width = 1920; c.height = 1080;', 'c.width = 1080; c.height = 1920;', 1),
         ('const W = 1920, H = 1080;', 'const W = 1080, H = 1920;', 1),
         ('vec2(160. + fi * 400., -160.)', 'vec2(60. + fi * 240., -160.)', 1),   # five beams across a narrower page

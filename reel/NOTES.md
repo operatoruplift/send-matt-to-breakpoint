@@ -1,45 +1,47 @@
 # Notes: RVAClassic × Consensus Hong Kong 2027 reel
 
-77.7 s · 1920×1080 · rendered at 60 fps, published at 30 fps · cut to YG “Pop It” (Matt’s choice of track).
+81.9 s · 1920×1080 · rendered at 60 fps, published at 30 fps · cut to YG “Pop It” (Matt’s choice of track).
 
 ## Structure (the song is the clock)
 
-“Pop It” is a stop-start record: every loud bar lands on a hit, holds for about eight eighth notes, then drops out to vocal stabs before the next hit. The hits were measured from the audio (eighth note = 0.2804 s, 106.98 BPM): 13 in the 55-second mix, 18 since bars four to seven play twice. Every scene starts on one. The loud half of each bar carries the motion; the stop carries the reading.
+“Pop It” is a stop-start record at 107 BPM: each two-bar phrase lands on a hit, holds, and drops out just before the next one. The film has 19 of those hits (`build/grid.json`), and every scene starts on one, straight out of the silence. Inside a scene, things move on the drums, which fall on eighths 0, 2, 4, 8 and 12 of every phrase; then the scene holds, and can be read.
 
 | Time | Scene | Into it |
 | --- | --- | --- |
-| 0.00 | The opening: “Put your brand on this floor.” beside Matt on the floor of Consensus Hong Kong. All of it is on screen in the first frame, which is what people see in a chat before they press play | — |
-| 2.00 | CONSENSUS / HONG KONG slam, three day tiles (Mon 1, Tue 2, Wed 3 Feb), “Show floor open” under Tuesday and Wednesday, “A short video and an X post, from $300” | white flash |
-| 6.49 | What you get: “A short video, an X post, yours to repost.” beside a drawn example of the finished post, with “Your brand” in its words and on its film | pixel wipe |
-| 10.69 | Who walks that floor: 11,000 attendees, 122+ countries and regions, 62% senior leadership, over one slowed shot of the convention centre | flash cut |
+| 0.00 | Cold open: a viewfinder over a lit, spinning globe. It locks onto Hong Kong on the song’s first hit (0.88 s) and dives in on the second (1.71 s) | — |
+| 2.00 | CONSENSUS / HONG KONG, three day tiles (Mon 1, Tue 2, Wed 3 Feb), “Show floor open” under Tuesday and Wednesday, “A short video and an X post, from $300” with a marker drawn behind the price | white flash |
+| 6.49 | This year’s Consensus Hong Kong recap, cut to the beat: the hillside title, a robot on the show floor, a KAST card, the OKX Wallet sign with a focus box that locks onto it, a club, the harbour. Then the show floor itself: “Put your brand on this floor.” | pixel wipe |
+| 10.69 | What you get: the show-floor shot is knocked down into an example of the finished post. “A short video, an X post, yours to repost.” | match cut |
 | 14.90 | Who is filming: Matt’s photo resolves from halftone, Founder of Operator Uplift, 900+ events in one year, 20 hackathon prize finishes | pixel wipe |
-| 19.95 | KOL / Content Creator: Binance, OKX, Toshi.bet, Solflare and KAST as app tiles | flash cut |
+| 19.94 | KOL / Content Creator: Binance, OKX, Toshi.bet, Solflare and KAST as app tiles | flash cut |
 | 24.43 | Videos I made for brands: Photon, Solana Spaces, swap.io and Helm Trading. All four names stay up, and each lights as its film plays | pixel wipe |
 | 29.48 | Events I covered: Consensus Hong Kong, Binance Blockchain Week, Breakpoint London | flash cut |
-| 33.41 | @RVAClassic on X: 9,781 followers, the pinned post at 38,466 impressions | pixel wipe |
-| 37.61 | I compete, too: 3rd in Qualifier #2 of the Aster Open Qualifier on the main stage, then #1 in the Minara trading competition | flash cut |
-| 42.66 | When I compete, my jersey gets seen: at the venue, on the live stream, in the clips | flash cut |
-| 47.15 | Add-on, merch on camera: “Make it your logo.” I wear it, I unbox it, I post it | pixel wipe |
-| 52.20 | On stage and in the press: two main stage talks, four podcasts and interviews | flash cut |
-| 56.12 | Spotlight $300, Feature $600 on the hit at 60.33 s, “You approve it before it posts” on the double hit at 61.17 s, then everything holds for four seconds | pixel wipe |
-| 65.66 | Three steps: pick, film, files within 72 hours. Under them, the venue’s rule: filming inside needs CoinDesk’s written permission | pixel wipe |
-| 70.14 | End card: @RVACLASSIC, the address, both prices, DM and Telegram, disclaimer. The pointer clicks the address on the last hit | flash cut |
+| 33.40 | @RVAClassic on X: 9,781 followers, the pinned post at 38,466 impressions | pixel wipe |
+| 37.61 | Who walks that floor: 11,000 attendees, 122+ countries and regions, 62% senior leadership, over one slowed shot of the convention centre | flash cut |
+| 41.81 | I compete, too: 3rd in Qualifier #2 of the Aster Open Qualifier on the main stage, then #1 in the Minara trading competition | pixel wipe |
+| 46.86 | When I compete, my jersey gets seen: at the venue, on the live stream, in the clips | flash cut |
+| 51.35 | Add-on, merch on camera: “Make it your logo.” I wear it, I unbox it, I post it | pixel wipe |
+| 56.39 | On stage and in the press: two main stage talks, four podcasts and interviews | flash cut |
+| 60.32 | Spotlight $300, Feature $600 on the hit at 64.52 s, “You approve it before it posts” on the double hit at 65.36 s, then everything holds for four seconds | pixel wipe |
+| 69.85 | Three steps: pick, film, files within 72 hours. Under them, the venue’s rule: filming inside needs CoinDesk’s written permission | pixel wipe |
+| 74.34 | End card: @RVACLASSIC, the address, both prices, DM and Telegram, disclaimer. The pointer clicks the address on the last hit | flash cut |
 
 ## The upright version
 
-32.27 s · 1080×1920 · its own seven scenes on eight of the same song’s hits. The sound is the reel’s first three bars, then its last ones; the join is at 14.90 s.
+35.4 s · 1080×1920 · its own eight scenes on nine of the same song’s hits. The sound is the reel’s opening, then the reel from its 15th bar on; the join is at 1.97 s, in the silence before the first beat.
 
 | Time | Scene | Into it |
 | --- | --- | --- |
-| 0.00 | “Put your brand on this floor.” over Matt on the floor of Consensus Hong Kong, all of it in the first frame | — |
-| 2.00 | “A short video and an X post, from $300”, over the example post | white flash |
-| 6.49 | Videos I made for brands, two screens at once: Photon then swap.io, Solana Spaces then Helm Trading. Each stays for about two seconds | pixel wipe |
-| 10.69 | When I compete, my jersey is seen: the photo at the venue, the webcam in the live stream, Aster’s player card. “Add-on: your merch.” | flash cut |
-| 14.90 | Spotlight $300, then Feature $600 on the double hit at 15.74 s, and four and a half seconds to read them | pixel wipe |
-| 20.23 | You approve it before it posts. Files within 72 hours. Filming inside the venue needs CoinDesk’s written permission | pixel wipe |
-| 24.71 | End card: @RVAClassic, followers, the address, DM and Telegram, five brands, disclaimer. A tap lands on the address on the last hit | flash cut |
+| 0.00 | The same cold open on a tall page: the globe locks onto Hong Kong, then the camera dives in | — |
+| 2.00 | CONSENSUS / HONG KONG / 1 to 3 Feb 2027 between two screens of this year’s recap, which cut in turn; the focus box locks onto the OKX Wallet sign. Then the show floor: “Put your brand on this floor.” | white flash |
+| 6.21 | The show-floor shot is knocked down into the example post: “A short video and an X post, from $300” | match cut |
+| 10.41 | Videos I made for brands, two screens at once: Photon then swap.io, Solana Spaces then Helm Trading | pixel wipe |
+| 15.46 | When I compete, my jersey is seen: the photo at the venue, the webcam in the live stream, Aster’s player card. “Add-on: your merch.” | flash cut |
+| 19.94 | Spotlight $300, then Feature $600, and almost four seconds to read them both | pixel wipe |
+| 24.99 | You approve it before it posts. Files within 72 hours. Filming inside the venue needs CoinDesk’s written permission | flash cut |
+| 28.92 | End card: @RVAClassic, followers, the address, DM and Telegram, five brands, disclaimer. Two taps land on the address on the double hit at the end | pixel wipe |
 
-- It is for sponsors who open a message or scroll TikTok on a phone, so it leads with the offer and the price, and leaves out attendance, results, talks and podcasts. The page has those.
+- It is for sponsors who open a message or scroll TikTok on a phone, so after the opening it goes straight to the offer and the price, and leaves out attendance, results, talks and podcasts. The page has those.
 - The webcam in the live stream cuts Matt’s face in half in every frame there is. Here the picture is close on the jersey and the name label instead.
 
 ## Creative calls
@@ -77,6 +79,13 @@
   - The tournament scene’s first picture shows the jersey. It was the big screen, without it.
   - The Breakpoint picture in the events scene comes from a clip whose own frame cuts the sign; no frame of it shows the whole name, so the list beside it carries it.
   - Small notes went from 34 to 42 px, for phones.
+
+- Eighth cut (23 Dec 2026): Matt’s two notes on the seventh. The film grew to 81.9 seconds, and the upright version to 35.4.
+  - **“The music glitches out and skips.”** It did. `extend-sound.py` had joined two places 81 eighths apart, which is not a whole number of bars, so the beat came back half a beat late in the middle of a line; the upright version had a join like it. Both sounds are made again with joins a whole number of bars apart, in the song’s own silence. The drums now stay on one unbroken grid from the first hit to the last.
+  - **The older intro.** The globe locking onto Hong Kong, the title, and quick cuts of this year’s recap are back, in both versions, with a new focus box on a brand’s sign. The first frame is lit now; it used to be black. The recap leads into the show floor and the pitch that opened the seventh cut, and that shot turns into the example post.
+  - The hits were measured again from the separated drum track. Until this cut only the scene changes sat on them. Now the moves inside each scene do too.
+  - “Who walks that floor” moved from the fourth scene to just before the tournament.
+  - The focus box and the shrinking film move by transforms and `clip-path`. Moving `left` and `top` snaps to whole pixels and stutters.
 
 ## Warnings kept on purpose
 

@@ -1,0 +1,129 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u1-cut, #u1-land { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    /* Two wide screens of the 2026 recap, with the title in the gap between them. */
+    .u1-band { position: absolute; left: 0; width: 1080px; height: 608px; overflow: hidden; }
+    #u1-top { top: 112px; } #u1-bot { top: 1204px; }
+    .u1-w { position: absolute; left: 0; top: 0; width: 1080px; height: 608px; overflow: hidden; }
+    .u1-w video { position: absolute; left: 0; top: 0; width: 1080px; height: 608px; object-fit: cover; }
+    .u1-t { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+    #u1-l1, #u1-l2 { font-size: 142px; font-weight: 600; font-stretch: 104%; letter-spacing: -0.02em; line-height: 1; }
+    #u1-l1 { top: 730px; } #u1-l2 { top: 868px; color: #26ecff; }
+    #u1-date { top: 1032px; font-size: 68px; letter-spacing: 0.08em; }
+    #u1-what, #u1-by { left: 120px; font-size: 40px; letter-spacing: 0; }
+    #u1-what { top: 624px; } #u1-by { top: 1226px; }
+    /* the focus box: it closes in on the sign and follows it */
+    #u1-land, #u1-box { opacity: 0; }
+    #u1-box { position: absolute; left: 0; top: 0; }
+    #u1-box i { position: absolute; left: 0; top: 0; width: 64px; height: 64px; border: 0 solid #26ecff; }
+    #u1-box .a { border-left-width: 8px; border-top-width: 8px; }
+    #u1-box .b { border-right-width: 8px; border-top-width: 8px; }
+    #u1-box .c { border-left-width: 8px; border-bottom-width: 8px; }
+    #u1-box .d { border-right-width: 8px; border-bottom-width: 8px; }
+    #u1-floor { position: absolute; left: 0; top: -40px; width: 1080px; height: 1762px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 14%, rgba(0,0,0,0.6) 35%, #000 48%, #000 86%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 14%, rgba(0,0,0,0.6) 35%, #000 48%, #000 86%, rgba(0,0,0,0) 100%); }
+    #u1-pan { position: absolute; left: -155px; top: 0; width: 1300px; height: 1762px; }
+    #u1-pan video { position: absolute; left: 0; top: 0; width: 1300px; height: 1762px; object-fit: cover; }
+    #u1-kick { position: absolute; left: 76px; top: 168px; font-size: 54px; letter-spacing: 0.08em; white-space: nowrap; }
+    #u1-h { position: absolute; left: 68px; top: 246px; font-size: 206px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.028em; line-height: 0.98; white-space: nowrap; text-shadow: 0 6px 40px rgba(0, 0, 0, 0.75); }
+    #u1-h div { line-height: inherit; }
+    #u1-h3 { position: relative; width: max-content; }
+    #u1-h3 span { position: relative; color: #26ecff; }
+    #u1-mark { position: absolute; left: -22px; right: -28px; top: 8px; bottom: -12px; border-radius: 22px; background: #26ecff; }
+    #u1-who { left: 72px; top: 1424px; font-family: "InterV", sans-serif; font-size: 44px; letter-spacing: 0; }
+    #u1-pk { left: 924px; top: 96px; }
+    #u1-cy { left: 0; top: 1700px; }
+    #u1-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="u1" data-width="1080" data-height="1920">
+    <div id="u1-cut">
+      <div class="u1-band" id="u1-top">
+        <div class="u1-w" id="u1-w1"><video id="u1v1" class="clip" data-start="0" data-duration="0.5607" data-media-start="17.5" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+        <div class="u1-w" id="u1-w2"><video id="u1v2" class="clip" data-start="0.5607" data-duration="0.5608" data-media-start="22.45" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+        <div class="u1-w" id="u1-w3"><video id="u1v3" class="clip" data-start="1.1215" data-duration="1.1215" data-media-start="8.2" src="assets/footage/consensus-recap.mp4" muted playsinline></video><div id="u1-box"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div>
+      </div>
+      <div class="u1-band" id="u1-bot">
+        <div class="u1-w" id="u1-w4"><video id="u1v4" class="clip" data-start="0" data-duration="0.8411" data-media-start="14.9" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+        <div class="u1-w" id="u1-w5"><video id="u1v5" class="clip" data-start="0.8411" data-duration="0.8411" data-media-start="20" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+        <div class="u1-w" id="u1-w6"><video id="u1v6" class="clip" data-start="1.6822" data-duration="0.2804" data-media-start="5.172" data-playback-rate="0.44" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+        <div class="u1-w" id="u1-w7"><video id="u1v7" class="clip" data-start="1.9626" data-duration="0.2804" data-media-start="4.372" data-playback-rate="0.55" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+      </div>
+      <div class="tag" id="u1-what">Consensus Hong Kong 2026</div>
+      <div class="tag" id="u1-by">Filmed by @RVAClassic</div>
+      <div class="safe" id="u1-type">
+        <div class="disp u1-t" id="u1-l1">CONSENSUS</div>
+        <div class="disp u1-t" id="u1-l2">HONG KONG</div>
+        <div class="kick u1-t" id="u1-date">1 to 3 Feb 2027</div>
+      </div>
+    </div>
+    <div id="u1-land">
+      <div id="u1-floor"><div id="u1-pan"><video id="u1v8" class="clip" data-start="2.243" data-duration="1.9626" data-media-start="0" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div></div>
+      <div class="safe">
+        <div class="kick" id="u1-kick">1 to 3 Feb 2027</div>
+        <div class="disp" id="u1-h"><div id="u1-h1">Put your</div><div id="u1-h2">brand on</div><div id="u1-h3"><i id="u1-mark"></i><span id="u1-h3t">this floor.</span></div></div>
+        <div class="tag" id="u1-who">Matt Sim at Consensus Hong Kong</div>
+      </div>
+      <div class="clu" id="u1-pk"></div>
+      <div class="clu" id="u1-cy"></div>
+    </div>
+    <div id="u1-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U, L = 8 * U;   // the recap runs for eight eighths, then it lands on the show floor
+      FX.cluster($("u1-pk"), FX.PK, 52, "p");
+      FX.cluster($("u1-cy"), FX.CY.slice(0, 4), 52, "c");
+      const flash = (t, a, d) => tl.fromTo("#u1-flash", { opacity: a }, { opacity: 0, duration: d, ease: "power2.out", immediateRender: false }, t);
+
+      // ---- the title and the recap: a word and a cut on every drum, the lower screen cutting in between ----
+      tl.fromTo("#u1-top", { y: -300 }, { y: 0, duration: 0.34, ease: "expo.out" }, 0);
+      tl.fromTo("#u1-bot", { y: 300 }, { y: 0, duration: 0.34, ease: "expo.out" }, 0);
+      [[1, 0], [2, 2], [3, 4], [4, 0], [5, 3], [6, 6], [7, 7]].forEach(([i, k]) => {
+        tl.fromTo("#u1-w" + i, { scale: 1.12 }, { scale: 1, duration: 0.28, ease: "expo.out", transformOrigin: "50% 56%" }, k * U);
+      });
+      tl.fromTo(FX.chars($("u1-l1")), { opacity: 0, scale: 2.4, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.014, transformOrigin: "50% 60%" }, 0);
+      FX.shake(tl, "#u1-type", 0.02, { amp: 20, dur: 0.36, seed: 3 });
+      tl.fromTo(FX.chars($("u1-l2")), { opacity: 0, scale: 2.2, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.012, transformOrigin: "50% 40%" }, 2 * U - 0.02);
+      FX.shake(tl, "#u1-cut", 2 * U + 0.02, { amp: 14, dur: 0.3, seed: 5 });
+      tl.fromTo("#u1-date", { opacity: 0, scale: 1.5, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 4 * U - 0.02);
+      flash(4 * U, 0.26, 0.18);
+      [["#u1-what", 2 * U], ["#u1-by", 3 * U]].forEach(([id, t]) => tl.fromTo(id, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, t - 0.02));
+
+      // the camera locks onto a brand's sign on the drum, and stays with it while the shot moves (page = 0.5625 x the footage)
+      tl.set("#u1-box", { opacity: 1 }, 4 * U);
+      const box = [[20, 20, 1040, 568], [158, 196, 812, 184], [176, 204, 744, 176], [212, 244, 680, 150]];   // left, top, width, height
+      [["a", 0, 0], ["b", 1, 0], ["c", 0, 1], ["d", 1, 1]].forEach(([c, right, low]) => {
+        const at = box.map(([l, t, w, h]) => ({ x: l + right * (w - 64), y: t + low * (h - 64) }));
+        tl.fromTo("#u1-box ." + c, at[0], { ...at[1], duration: 0.2, ease: "expo.out" }, 4 * U);
+        tl.to("#u1-box ." + c, { ...at[2], duration: 0.35, ease: "none" }, 4 * U + 0.2);
+        tl.to("#u1-box ." + c, { ...at[3], duration: 4 * U - 0.55, ease: "none" }, 4 * U + 0.55);
+      });
+      tl.fromTo("#u1-box i", { borderColor: "#ffffff" }, { borderColor: "#26ecff", duration: 0.12, ease: "none", immediateRender: false }, 4 * U + 0.1);
+      [0.26, 0.38].forEach((d) => { tl.set("#u1-box", { opacity: 0.25 }, 4 * U + d); tl.set("#u1-box", { opacity: 1 }, 4 * U + d + 0.05); });
+
+      // ---- the landing: the show floor, and the pitch ----
+      tl.set("#u1-cut", { opacity: 0 }, L);
+      tl.set("#u1-land", { opacity: 1 }, L);
+      flash(L, 0.6, 0.26);
+      tl.fromTo("#u1-pan", { scale: 1.16 }, { scale: 1, duration: 0.42, ease: "expo.out", transformOrigin: "50% 62%" }, L);
+      FX.shake(tl, "#u1-floor", L + 0.02, { amp: 12, dur: 0.28, seed: 27, rot: 0.3 });
+      tl.fromTo("#u1-kick", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }, L);
+      [["#u1-h1", 0], ["#u1-h2", 1], ["#u1-h3", 2]].forEach(([id, k]) => {
+        tl.fromTo(id, { opacity: 0, x: -90, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, L + k * U + (k ? -0.02 : 0.01));
+      });
+      tl.fromTo("#u1-who", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, L + U / 2);
+      FX.pixels(tl, "#u1-pk .px", L + 2 * U, 0.04);
+      FX.pixels(tl, "#u1-cy .px", L + 2 * U, 0.04);
+      // The next drum draws the marker behind the last words. Then the song stops, everything holds, and the next scene
+      // takes this shot over on the hit, so nothing in the clip may move at the end.
+      tl.fromTo("#u1-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "expo.out", transformOrigin: "0% 50%" }, 12 * U - 0.02);
+      tl.fromTo("#u1-h3t", { color: "#26ecff" }, { color: "#020a0a", duration: 0.08, ease: "none", immediateRender: false }, 12 * U);
+      tl.fromTo("#u1-h3t", { textShadow: "0 6px 40px rgba(0, 0, 0, 0.75)" }, { textShadow: "0 0 0 rgba(0, 0, 0, 0)", duration: 0.08, ease: "none", immediateRender: false }, 12 * U);
+      FX.shake(tl, "#u1-h", 12 * U + 0.01, { amp: 10, dur: 0.24, seed: 29, rot: 0.2 });
+
+      window.__timelines["u1"] = tl;
+    })();
+  </script>
+</template>

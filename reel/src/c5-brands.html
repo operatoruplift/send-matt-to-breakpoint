@@ -39,19 +39,19 @@
       const hw = FX.words($("c5-head"));
       tl.fromTo(hw, { opacity: 0, y: 70, scale: 1.15, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out", stagger: 0.05 }, 0);
       FX.shake(tl, "#c5-head", 0.02, { amp: 14, dur: 0.3, seed: 15 });
-      // one brand per eighth
-      [2, 3, 4, 5, 6].forEach((k, i) => {
+      // the five brands roll in from one drum to the next
+      [2, 2.5, 3, 3.5, 4].forEach((k, i) => {
         const id = "#c5-" + (i + 1);
         tl.fromTo(id, { opacity: 0, y: 120, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, k * U - 0.03);
       });
-      // then each logo gets its own stab while the row holds
-      [9, 10, 11, 12, 13].forEach((k, i) => {
+      // then each logo gets its own stab while the row holds, the first and the last on a drum
+      [8, 9, 10, 11, 12].forEach((k, i) => {
         const id = "#c5-" + (i + 1);
         tl.fromTo(id + " img", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, k * U);
         tl.fromTo(id, { borderColor: "#26ecff" }, { borderColor: "#2a3236", duration: 0.5, ease: "power2.out", immediateRender: false }, k * U);
       });
       FX.pixels(tl, "#c5-cy .px", 0.04, 0.04);
-      FX.pixels(tl, "#c5-pk .px", 6 * U, 0.04);
+      FX.pixels(tl, "#c5-pk .px", 4 * U, 0.04);
 
       window.__timelines["c5"] = tl;
     })();

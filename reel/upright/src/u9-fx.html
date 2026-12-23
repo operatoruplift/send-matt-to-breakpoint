@@ -28,7 +28,7 @@
       }
       tl.set(cells.map((o) => o.el), { scale: 0 }, 0);
       // the song has a whoosh into each of these hits
-      [[1, 201], [3, 203], [5, 205]].forEach(([i, s]) => {
+      [[2, 201], [4, 203], [6, 205]].forEach(([i, s]) => {
         const h = H[i], rnd = FX.rng(s);
         cells.forEach((o) => {
           const k = (ROWS - 1 - o.r) / (ROWS - 1) + rnd() * 0.12 + (o.c % 2) * 0.02;
@@ -42,9 +42,10 @@
       });
 
       // ---- hard cuts ----
-      flash(H[0], 0.7, 0.34);
-      flash(H[2], 0.24, 0.2);
-      flash(H[6], 0.4, 0.26);
+      flash(H[0], 0.8, 0.34);
+      flash(H[1], 0.24, 0.2);
+      flash(H[3], 0.24, 0.2);
+      flash(H[5], 0.26, 0.2);
 
       // film grain: a new offset every frame, from the frame number only
       const g = document.getElementById("ufx-grain");

@@ -1,0 +1,63 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u0-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #u0-rec { left: 92px; top: 120px; }
+    #u0-tc { min-width: 232px; }
+    #u0-line { position: absolute; left: 540px; top: 996px; width: 556px; height: 6px; background: #fff; transform-origin: 0 50%; }
+    #u0-label { position: absolute; left: 68px; top: 176px; }
+    #u0-hk { font-size: 158px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    #u0-ll { margin-top: 26px; font-family: "JBMono", monospace; font-weight: 700; font-size: 60px; line-height: 1.2; color: #26ecff; white-space: nowrap; }
+    #u0-cy { left: 0; top: 1500px; }
+    #u0-pk { left: 924px; top: 1400px; }
+  </style>
+  <div id="root" data-composition-id="u0" data-width="1080" data-height="1920">
+    <div id="u0-all">
+      <div class="vf"><div class="br b1"></div><div class="br b2"></div><div class="br b3"></div><div class="br b4"></div></div>
+      <div class="tag" id="u0-rec"><div class="recdot" id="u0-dot"></div>REC <span id="u0-tc">00:00:00:00</span></div>
+      <div id="u0-line"></div>
+      <div class="safe">
+        <div id="u0-label">
+          <div class="disp" id="u0-hk">Hong Kong</div>
+          <div id="u0-ll">22.28° N, 114.16° E</div>
+        </div>
+      </div>
+      <div class="clu" id="u0-cy"></div>
+      <div class="clu" id="u0-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const D = FX.H[0];
+      const LOCK = 0.877, DIVE = 1.713;   // the song's two hits before the beat comes in
+      FX.timecode(tl, $("u0-tc"), 0, D);
+      FX.cluster($("u0-cy"), FX.CY, 52, "c");
+      FX.cluster($("u0-pk"), FX.PK, 52, "p");
+
+      // The reel's opening on a tall page: the viewfinder hunts over a spinning globe and snaps to focus on the first hit.
+      for (let k = 0; k < 4; k++) { tl.set("#u0-dot", { opacity: 1 }, k * 0.5); tl.set("#u0-dot", { opacity: 0.2 }, k * 0.5 + 0.25); }
+      [[".b1", 1, 1], [".b2", -1, 1], [".b3", 1, -1], [".b4", -1, -1]].forEach(([b, sx, sy]) => {
+        const el = "#u0-all .br" + b;
+        tl.fromTo(el, { x: 0, y: 0 }, { x: sx * 30, y: sy * 46, duration: LOCK - 0.1, ease: "power1.in" }, 0);
+        tl.to(el, { x: sx * 56, y: sy * 86, duration: 0.08, ease: "power2.in" }, LOCK - 0.09);
+        tl.to(el, { x: 0, y: 0, duration: 0.5, ease: "back.out(3)" }, LOCK);
+        tl.fromTo(el, { borderColor: "#26ecff" }, { borderColor: "rgba(255, 255, 255, 0.92)", duration: 0.45, ease: "power2.out", immediateRender: false }, LOCK);
+      });
+
+      // the callout runs from the pin, which the globe layer lands at the same moment, up to the name
+      tl.set("#u0-line", { rotation: -124, scaleX: 0 }, 0);
+      tl.to("#u0-line", { scaleX: 1, duration: 0.2, ease: "power3.out" }, LOCK);
+      tl.fromTo(FX.chars($("u0-hk")), { opacity: 0, y: 44, scale: 1.25 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out", stagger: 0.016 }, LOCK + 0.05);
+      tl.fromTo(FX.chars($("u0-ll")), { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.008 }, LOCK + 0.16);
+      FX.pixels(tl, "#u0-cy .px", LOCK, 0.04);
+      FX.pixels(tl, "#u0-pk .px", LOCK + 0.28, 0.04);
+
+      // on the second hit the camera dives into the pin
+      tl.to("#u0-all", { scale: 1.7, opacity: 0, filter: "blur(12px)", duration: D - DIVE, ease: "power2.in", transformOrigin: "540px 1000px" }, DIVE);
+
+      window.__timelines["u0"] = tl;
+    })();
+  </script>
+</template>

@@ -11,9 +11,9 @@
     </style>
   </head>
   <body>
-    <div id="world-root" data-composition-id="world" data-width="1920" data-height="1080" data-start="0" data-duration="77.7" data-motion-blur="off">
+    <div id="world-root" data-composition-id="world" data-width="1920" data-height="1080" data-start="0" data-duration="81.9" data-motion-blur="off">
       <div id="world-stage"></div>
-      <div id="world-drv" class="clip" data-start="0" data-duration="77.7" data-track-index="0" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"></div>
+      <div id="world-drv" class="clip" data-start="0" data-duration="81.9" data-track-index="0" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"></div>
     </div>
 
     <!-- Parameter timeline. Classic script, so the timeline exists before the WebGL module runs. -->
@@ -48,28 +48,42 @@
         // the rotation that puts a longitude in the middle of the globe at time t, spin included
         var face = function (lon, t) { return lon - SPIN * Math.max(0, t - H[0]); };
 
-        // ---------- c0 the opening: the words and the footage own the frame, over a dim globe on the left ----------
-        S({ gX: 380, gY: 640, gR: 560, gA: 0.26, gCell: 11, gTilt: -HK_LAT, gRot: HK_LON - 0.5, rI: 0.35, rX: 380, rY: 640, rOcc: 1, rLen: 700, rFreq: 0.7, rSoft: 2.0, glow: 0.35, vig: 0.5, dust: 0.6 }, 0);
-        T({ gRot: HK_LON, gR: 600 }, 0, 2.0, "power1.inOut");
-        T({ camZ: -80 }, 1.4, 0.6, "power3.in");
+        // ---------- c0 cold open: the globe spins, locks onto Hong Kong on the song's first hit, and the camera dives in on the second ----------
+        const LOCK = 0.877, DIVE = 1.713;
+        S({ gX: 720, gY: 540, gR: 322, gA: 0.95, rI: 0.3, rX: 720, rY: 540, rOcc: 1, rLen: 420, gCell: 10, gTilt: -0.12, gRot: -1.35, glow: 0.35 }, 0);   // lit from the first frame
+        T({ gRot: HK_LON, gTilt: -HK_LAT }, 0, LOCK + 0.06, "power2.inOut");
+        T({ gR: 352 }, 0, LOCK, "power1.in");
+        T({ gR: 396 }, LOCK, 0.4, "expo.out");
+        T({ gR: 408 }, LOCK + 0.4, DIVE - LOCK - 0.4, "none");
+        T({ pin: 1 }, LOCK - 0.03, 0.08, "power2.out");
+        [0, 0.28, 0.56].forEach(function (d) { tl.fromTo(P, { pinP: 0 }, { pinP: 1, duration: d > 0.5 ? 0.26 : 0.42, ease: "power2.out", immediateRender: false }, LOCK + d); });
+        T({ rI: 1.7 }, LOCK - 0.02, 0.05, "none");
+        T({ rI: 0.55 }, LOCK + 0.04, 0.5, "power2.out");
+        T({ rI: 1.9, rLen: 680 }, DIVE, 0.28, "power2.in");
+        T({ rSpin: 0.4 }, 0, 2.0, "none");
+        T({ gR: 1250, gA: 0.2, pin: 0 }, DIVE, H[0] - DIVE, "power3.in");
+        T({ camZ: -80 }, DIVE - 0.2, 0.48, "power3.in");
 
-        // ---------- c1 the slam: a big globe behind the type ----------
-        S({ gX: 960, gY: 620, gR: 560, gA: 0.42, gCell: 10, gTilt: -0.3, gRot: HK_LON - 0.25, rX: 960, rY: 560, rI: 2.6, rLen: 1100, rOcc: 1, rFreq: 0.6, rSoft: 1.6, camZ: 60, vig: 0.4, glow: 0.5, rPk: 0 }, H[0]);
-        T({ rI: 0.5 }, H[0], 0.78, "expo.out");
+        // ---------- c1 the slam: a big globe behind the type, a flare on every drum ----------
+        S({ gX: 960, gY: 620, gR: 560, gA: 0.42, gCell: 10, gTilt: -0.3, gRot: HK_LON - 0.25, rX: 960, rY: 560, rI: 2.6, rLen: 1100, rOcc: 1, rFreq: 0.6, rSoft: 1.6, camZ: 60, vig: 0.4, glow: 0.5, rPk: 0, pin: 0 }, H[0]);
+        T({ rI: 0.5 }, H[0], 0.5, "expo.out");
         T({ camZ: 0 }, H[0], 1.2, "expo.out");
         T({ gR: 600 }, H[0], 0.8, "expo.out");
-        [3, 4, 5].forEach(function (k, i) { T({ rI: 0.85 - i * 0.05, rPk: i === 2 ? 0.6 : 0 }, e8(0, k) - 0.02, 0.06, "none"); T({ rI: 0.42 }, e8(0, k) + 0.05, k === 5 ? 0.4 : 0.2, "power2.out"); });
+        [2, 4, 8, 12].forEach(function (k, i) { T({ rI: 1.0, rPk: i === 3 ? 0.6 : 0 }, e8(0, k) - 0.02, 0.05, "none"); T({ rI: 0.42 }, e8(0, k) + 0.04, 0.4, "power2.out"); });
         T({ gR: 1700, gA: 0, camZ: 200 }, H[1] - 0.3, 0.3, "power3.in");
 
-        // ---------- c2 what you get: a dim globe behind the example post ----------
-        S({ gA: 0, rI: 0, rPk: 0, camZ: 0, gX: 1480, gY: 760, gR: 560, gTilt: -0.3, gRot: face(HK_LON, e8(1, 9)), glow: 0.35, vig: 0.55 }, H[1]);
-        S({ rX: 1480, rY: 760, rLen: 800, rOcc: 1, rFreq: 0.8, rSoft: 2.0 }, e8(1, 3));
-        T({ gA: 0.34 }, e8(1, 3), 0.6, "power2.out");
-        T({ rI: 0.45 }, e8(1, 3), 0.8, "power2.out");
-        T({ gX: 1440, gR: 600 }, e8(1, 3), 3.3, "power1.inOut");
+        // ---------- c2 the recap owns the frame; under the show floor, a dim globe behind the words ----------
+        S({ gA: 0, rI: 0, rPk: 0, camZ: 0, dust: 0.35 }, H[1]);
+        S({ gX: 380, gY: 640, gR: 560, gA: 0.26, gCell: 11, gTilt: -HK_LAT, gRot: face(HK_LON - 0.35, e8(1, 8)), rI: 1.2, rX: 380, rY: 640, rOcc: 1, rLen: 700, rFreq: 0.7, rSoft: 2.0, glow: 0.35, vig: 0.5, dust: 0.6 }, e8(1, 8));
+        T({ rI: 0.35 }, e8(1, 8), 0.5, "expo.out");
+        T({ gRot: "+=0.35", gR: 600 }, e8(1, 8), 1.9, "power1.out");
 
-        // ---------- c3 the room: venue footage owns the frame ----------
-        S({ gA: 0, rI: 0, dust: 0.35 }, H[2]);
+        // ---------- c3 what you get: a dim globe behind the example post ----------
+        S({ gA: 0, rI: 0, rPk: 0, camZ: 0, gX: 1480, gY: 760, gR: 560, gTilt: -0.3, gRot: face(HK_LON, e8(2, 9)), glow: 0.35, vig: 0.55 }, H[2]);
+        S({ rX: 1480, rY: 760, rLen: 800, rOcc: 1, rFreq: 0.8, rSoft: 2.0 }, e8(2, 3));
+        T({ gA: 0.34 }, e8(2, 3), 0.6, "power2.out");
+        T({ rI: 0.45 }, e8(2, 3), 0.8, "power2.out");
+        T({ gX: 1440, gR: 600 }, e8(2, 3), 3.3, "power1.inOut");
 
         // ---------- c4 who is filming: a cyan key light ----------
         var key = function (i, bars) {
@@ -78,7 +92,7 @@
           T({ rSpin: "+=1.2" }, H[i], 5.0, "none");
           bars.forEach(function (k) { T({ rI: 0.95 }, e8(i, k) - 0.02, 0.05, "none"); T({ rI: 0.62 }, e8(i, k) + 0.04, 0.35, "power2.out"); });
         };
-        key(3, [10, 12, 14, 16]);
+        key(3, [6, 10, 14]);
 
         // ---------- c5 brands: over the halftone planet's horizon ----------
         var horizon = function (i, o) {
@@ -87,11 +101,11 @@
         };
         horizon(4, { gY: 2230 });
         T({ gY: 2170 }, H[4], 4.4, "power1.inOut");
-        [9, 10, 11, 12, 13].forEach(function (k) { T({ rI: 0.8 }, e8(4, k) - 0.02, 0.05, "none"); T({ rI: 0.55 }, e8(4, k) + 0.04, 0.22, "power2.out"); });
+        [8, 9, 10, 11, 12].forEach(function (k) { T({ rI: 0.8 }, e8(4, k) - 0.02, 0.05, "none"); T({ rI: 0.55 }, e8(4, k) + 0.04, 0.22, "power2.out"); });
 
-        // ---------- c6 films for brands: stage beams ----------
+        // ---------- c6 films for brands: stage beams, swinging on the drums ----------
         S({ gA: 0, rI: 0, rPk: 0, bI: 1.0, bAng: -0.24, dust: 1, vig: 0.6 }, H[5]);
-        [0, 2, 4, 6, 8, 10, 12, 14].forEach(function (k, i) { T({ bAng: i % 2 ? -0.24 : 0.24 }, e8(5, k) - 0.05, 0.42, "power3.inOut"); });
+        [0, 2, 4, 8, 12, 16].forEach(function (k, i) { T({ bAng: i % 2 ? -0.24 : 0.24 }, e8(5, k) - 0.05, 0.42, "power3.inOut"); });
         T({ bI: 0.55 }, e8(5, 8), 1.2, "power2.inOut");
 
         // ---------- c7 earlier coverage: low beams under the footage ----------
@@ -102,42 +116,45 @@
         horizon(7, { rPk: 0.5, gY: 2350 });
         T({ gY: 2310 }, H[7], 4.2, "power1.inOut");
 
-        // ---------- c9 competing: the photo owns the frame ----------
-        S({ gA: 0, rI: 0, rPk: 0, dust: 0.5 }, H[8]);
+        // ---------- c9 the room: venue footage owns the frame ----------
+        S({ gA: 0, rI: 0, rPk: 0, dust: 0.35 }, H[8]);
 
-        // ---------- c10 the jersey on screen: beams ----------
-        S({ bI: 0.62, bAng: 0.2, dust: 0.9, vig: 0.6 }, H[9]);
-        [2, 4, 6].forEach(function (k, i) { T({ bAng: i % 2 ? 0.2 : -0.2 }, e8(9, k) - 0.05, 0.42, "power3.inOut"); });
-        T({ bI: 0.36 }, e8(9, 6), 1.0, "power2.inOut");
+        // ---------- c10 competing: the photo owns the frame ----------
+        S({ gA: 0, rI: 0, rPk: 0, dust: 0.5 }, H[9]);
 
-        // ---------- c11 merch: the key light again ----------
-        key(10, [12, 14]);
+        // ---------- c11 the jersey on screen: beams ----------
+        S({ bI: 0.62, bAng: 0.2, dust: 0.9, vig: 0.6 }, H[10]);
+        [2, 4, 8, 12].forEach(function (k, i) { T({ bAng: i % 2 ? 0.2 : -0.2 }, e8(10, k) - 0.05, 0.42, "power3.inOut"); });
+        T({ bI: 0.36 }, e8(10, 6), 1.0, "power2.inOut");
 
-        // ---------- c12 stages and press: low beams ----------
-        S({ rI: 0, bI: 0.42, bAng: -0.12, dust: 0.7, vig: 0.6 }, H[11]);
-        T({ bAng: 0.12, bI: 0.3 }, H[11], 3.9, "power1.inOut");
+        // ---------- c12 merch: the key light again ----------
+        key(11, [8, 12, 16]);
 
-        // ---------- c13 packages: the horizon, a flare per price ----------
-        horizon(12, { rI: 2.2, rSoft: 1.8, rFreq: 0.9, gY: 2200, gR: 1500 });
-        T({ gY: 2100, gRot: "+=0.5" }, H[12], 9.4, "power1.inOut");
-        S({ rPk: 0.7, rI: 2.4 }, H[13]);
-        T({ rI: 0.7 }, H[13], 0.7, "expo.out");
-        S({ rPk: 0, rI: 2.4 }, H[14]);
-        T({ rI: 0.5 }, H[14], 1.0, "expo.out");
+        // ---------- c13 stages and press: low beams ----------
+        S({ rI: 0, bI: 0.42, bAng: -0.12, dust: 0.7, vig: 0.6 }, H[12]);
+        T({ bAng: 0.12, bI: 0.3 }, H[12], 3.9, "power1.inOut");
 
-        // ---------- c14 steps: Asia on the right ----------
-        S({ gX: 1500, gY: 620, gR: 560, gA: 0.3, gCell: 10, gTilt: -0.3, gRot: face(HK_LON - 0.15, H[15]), rX: 1500, rY: 620, rI: 1.3, rLen: 900, rOcc: 1, rFreq: 0.7, rSoft: 1.8, rPk: 0, vig: 0.5 }, H[15]);
-        T({ rI: 0.4 }, H[15], 0.8, "expo.out");
-        T({ gR: 600 }, H[15], 4.4, "power1.inOut");
+        // ---------- c14 packages: the horizon, a flare per price ----------
+        horizon(13, { rI: 2.2, rSoft: 1.8, rFreq: 0.9, gY: 2200, gR: 1500 });
+        T({ gY: 2100, gRot: "+=0.5" }, H[13], 9.4, "power1.inOut");
+        S({ rPk: 0.7, rI: 2.4 }, H[14]);
+        T({ rI: 0.7 }, H[14], 0.7, "expo.out");
+        S({ rPk: 0, rI: 2.4 }, H[15]);
+        T({ rI: 0.5 }, H[15], 1.0, "expo.out");
 
-        // ---------- c15 end card: the globe lands behind the avatar, Asia in front ----------
-        S({ pin: 0, gX: 960, gY: 480, gR: 420, gA: 0.42, gCell: 9, gTilt: -HK_LAT, gRot: face(HK_LON - 1.1, H[16]), rX: 960, rY: 480, rI: 2.8, rLen: 1200, rOcc: 1, rFreq: 0.7, rSoft: 1.5, rPk: 0, vig: 0.45, camZ: 120, glow: 0.6, dust: 0.8 }, H[16]);
-        T({ rI: 0.6 }, H[16], 1.2, "expo.out");
-        T({ camZ: 0 }, H[16], 1.5, "expo.out");
-        T({ gR: 470 }, H[16], 7.5, "power1.out");
-        T({ gRot: face(HK_LON - 0.35, H[16]) }, H[16], 1.6, "expo.out");
-        T({ rI: 1.5 }, H[17] - 0.02, 0.05, "none");
-        T({ rI: 0.55 }, H[17] + 0.04, 0.9, "expo.out");
+        // ---------- c15 steps: Asia on the right ----------
+        S({ gX: 1500, gY: 620, gR: 560, gA: 0.3, gCell: 10, gTilt: -0.3, gRot: face(HK_LON - 0.15, H[16]), rX: 1500, rY: 620, rI: 1.3, rLen: 900, rOcc: 1, rFreq: 0.7, rSoft: 1.8, rPk: 0, vig: 0.5 }, H[16]);
+        T({ rI: 0.4 }, H[16], 0.8, "expo.out");
+        T({ gR: 600 }, H[16], 4.4, "power1.inOut");
+
+        // ---------- c16 end card: the globe lands behind the avatar, Asia in front ----------
+        S({ pin: 0, gX: 960, gY: 480, gR: 420, gA: 0.42, gCell: 9, gTilt: -HK_LAT, gRot: face(HK_LON - 1.1, H[17]), rX: 960, rY: 480, rI: 2.8, rLen: 1200, rOcc: 1, rFreq: 0.7, rSoft: 1.5, rPk: 0, vig: 0.45, camZ: 120, glow: 0.6, dust: 0.8 }, H[17]);
+        T({ rI: 0.6 }, H[17], 1.2, "expo.out");
+        T({ camZ: 0 }, H[17], 1.5, "expo.out");
+        T({ gR: 470 }, H[17], 7.5, "power1.out");
+        T({ gRot: face(HK_LON - 0.35, H[17]) }, H[17], 1.6, "expo.out");
+        T({ rI: 1.5 }, H[18] - 0.02, 0.05, "none");
+        T({ rI: 0.55 }, H[18] + 0.04, 0.9, "expo.out");
 
         tl.eventCallback("onUpdate", function () { if (window.__worldRender) window.__worldRender(tl.time()); });
         window.__timelines["world"] = tl;
