@@ -65,7 +65,7 @@
       // the price gets a marker drawn behind it on the next drum, and one more push on the last
       tl.fromTo("#c1-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "expo.out", transformOrigin: "0% 50%" }, 8 * U - 0.03);
       tl.fromTo("#c1-film .gd", { color: "#fbe072" }, { color: "#020a0a", duration: 0.1, ease: "none", immediateRender: false }, 8 * U);
-      tl.fromTo("#c1-film .gd", { scale: 1.14 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false, transformOrigin: "50% 60%" }, 12 * U);
+      tl.fromTo("#c1-film .pr", { scale: 1.1 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: false, transformOrigin: "0% 60%" }, 12 * U);   // the marker goes with the price, away from the comma
 
       window.__timelines["c1"] = tl;
     })();

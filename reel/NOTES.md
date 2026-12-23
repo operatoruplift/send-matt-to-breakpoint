@@ -48,11 +48,11 @@
 
 - The look is consensus.rvaclassic.xyz’s: black ground, the cyan halftone globe, Archivo wide at the site’s 110% stretch, gold kickers, pink and cyan pills, and the stacked-pixel clusters. The pixel wipe is that motif turned into the transition.
 - The five brand chips carry each brand’s own mark as an app-style tile: Binance and OKX from Simple Icons (CC0, the same marks the portfolio uses), Solflare’s app icon from solflare.com, KAST’s mark from kast.xyz, and Toshi.bet’s X profile picture, which Matt chose over the full logo because it is square like the others. Matt works with all five.
-- No CoinDesk or Consensus marks are drawn: they appear only on the signs in Matt’s own footage. “Consensus Hong Kong” is set in type, as the site does, and the end card keeps the site’s disclaimer.
+- No CoinDesk or Consensus marks are drawn: they appear only on the signs and titles in Matt’s own footage. “Consensus Hong Kong” is set in type, as the site does, and the end card keeps the site’s disclaimer.
 - Every number and line comes from the site or, for attendance at the 2026 event, from the organizers’ release (linked in the README). “9,000+” is the sum of the views on the OKX unboxing (3,659) and giveaway (5,390) posts.
 - The footage is Matt’s, with one exception: @Aster_DEX’s own clip of Matt at the tournament, credited on screen.
 - What a package does not include stays out of its scene. The tournament, talks and press are shown as things that have happened, merch is labelled an add-on, and nothing promises views or stage time in Hong Kong.
-- Each scene shows one idea and then holds, so its lines can be read before the cut. The film asks for about 24 characters a second, against 43 in the fifth cut, where the packages, the steps and the end card asked for about 70. The upright version asks for about 25.
+- Each scene shows one idea and then holds, so its lines can be read before the cut. The film asks for about 24 characters a second, against 43 in the fifth cut, where the packages, the steps and the end card asked for about 70. The upright version asks for about 27.
 
 ## Measured
 
@@ -79,20 +79,19 @@
   - The tournament scene’s first picture shows the jersey. It was the big screen, without it.
   - The Breakpoint picture in the events scene comes from a clip whose own frame cuts the sign; no frame of it shows the whole name, so the list beside it carries it.
   - Small notes went from 34 to 42 px, for phones.
-
 - Eighth cut (23 Dec 2026): Matt’s two notes on the seventh. The film grew to 81.9 seconds, and the upright version to 35.4.
   - **“The music glitches out and skips.”** It did. `extend-sound.py` had joined two places 81 eighths apart, which is not a whole number of bars, so the beat came back half a beat late in the middle of a line; the upright version had a join like it. Both sounds are made again with joins a whole number of bars apart, in the song’s own silence. The drums now stay on one unbroken grid from the first hit to the last.
-  - **The older intro.** The globe locking onto Hong Kong, the title, and quick cuts of this year’s recap are back, in both versions, with a new focus box on a brand’s sign. The first frame is lit now; it used to be black. The recap leads into the show floor and the pitch that opened the seventh cut, and that shot turns into the example post.
+  - **The older intro.** The globe locking onto Hong Kong, the title, and quick cuts of this year’s recap are back, in both versions, with a new focus box on a brand’s sign. The older intro began on black; this one is lit from its first frame. The recap leads into the show floor and the pitch that opened the seventh cut, and that shot turns into the example post.
   - The hits were measured again from the separated drum track. Until this cut only the scene changes sat on them. Now the moves inside each scene do too.
   - “Who walks that floor” moved from the fourth scene to just before the tournament.
   - The focus box and the shrinking film move by transforms and `clip-path`. Moving `left` and `top` snaps to whole pixels and stutters.
 
 ## Warnings kept on purpose
 
-Both films pass `hyperframes check` with no errors, and it finds no line that leaves too soon. What it still lists:
+Both films pass `hyperframes check` with no errors. What it still lists:
 
 - `composition_file_too_large`: for the length of `world.html`. It is one shader and its timeline, and is easier to follow in one piece.
-- `nested_media_start_basis_ambiguous`: clip times are scene-local, as intended. The reel has 9 of these.
-- One contrast warning in the reel, at 56.1 s: the pixel wipe is passing over the press heading in that frame.
+- `nested_media_start_basis_ambiguous`: clip times are scene-local, as intended. The reel has 15 of these.
+- `line_unread`, for the coordinates under “Hong Kong” in both openings (0.9 s, there as decoration), and for “1 to 3 Feb 2027” under the upright title (1.1 s; the date is back above the next line at once).
 - Layout notes (`container_overflow`, `escaped_container`, `content_overlap`, `text_occluded`, `panel_out_of_canvas`): pictures and letters caught halfway through a move.
 - Safe-area warnings in the upright version: the checker uses the smaller area of a paid advertisement (see the README).
