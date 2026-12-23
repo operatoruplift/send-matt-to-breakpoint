@@ -1,0 +1,50 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c15-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c15-head { position: absolute; left: 130px; top: 164px; font-size: 168px; font-weight: 600; font-stretch: 112%; letter-spacing: -0.02em; white-space: nowrap; }
+    #c15-track { position: absolute; left: 130px; top: 482px; width: 1140px; height: 5px; background: rgba(255, 255, 255, 0.16); }
+    #c15-fill { position: absolute; left: 0; top: 0; width: 1140px; height: 5px; background: #26ecff; transform-origin: 0 50%; transform: scaleX(0); }
+    .c15-step { position: absolute; top: 420px; width: 520px; }
+    .c15-step .nd { width: 128px; height: 128px; background: #000; border: 5px solid #26ecff; display: flex; align-items: center; justify-content: center; font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 700; font-size: 78px; line-height: 1; color: #26ecff; }
+    .c15-step .tx { margin-top: 34px; font-size: 70px; font-weight: 700; line-height: 1.14; letter-spacing: -0.01em; }
+    #c15-s1 { left: 130px; } #c15-s2 { left: 700px; } #c15-s3 { left: 1270px; }
+    #c15-note { position: absolute; left: 130px; top: 838px; padding: 30px 56px 30px 40px; display: flex; align-items: center; gap: 28px; border-radius: 18px; border: 2px solid rgba(251, 224, 114, 0.55); background: rgba(12, 16, 18, 0.9); font-size: 52px; font-weight: 600; line-height: 1.24; }
+    #c15-note .ic { flex: none; color: #fbe072; }
+    #c15-pk { left: 1764px; top: 130px; }
+  </style>
+  <div id="root" data-composition-id="c15" data-width="1920" data-height="1080">
+    <div id="c15-all">
+      <div class="disp" id="c15-head">How it works</div>
+      <div id="c15-track"><div id="c15-fill"></div></div>
+      <div class="c15-step" id="c15-s1"><div class="nd">1</div><div class="tx">Pick your<br />package</div></div>
+      <div class="c15-step" id="c15-s2"><div class="nd">2</div><div class="tx">I film at the<br />agreed spot</div></div>
+      <div class="c15-step" id="c15-s3"><div class="nd">3</div><div class="tx">Files within<br />72 hours</div></div>
+      <div id="c15-note">{{ICON:info:64:}}<span>Filming inside the venue needs<br />CoinDesk’s written permission.</span></div>
+      <div class="clu" id="c15-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c15-pk"), FX.PK, 52, "p");
+
+      const hw = FX.words($("c15-head"));
+      tl.fromTo(hw, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out", stagger: 0.04 }, 0);
+      // the track draws, the three steps in one roll from the hit to the next drum
+      [0, 1, 2].forEach((k, i) => {
+        const id = "#c15-s" + (i + 1);
+        tl.to("#c15-fill", { scaleX: Math.min(1, (i + 1) * 570 / 1140), duration: 0.4, ease: "expo.out" }, k * U + 0.02);
+        tl.fromTo(id + " .nd", { scale: 0, rotation: 90 }, { scale: 1, rotation: 0, duration: 0.36, ease: "back.out(2)" }, Math.max(0, k * U - 0.02));
+        tl.fromTo(id + " .tx", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, k * U + 0.04);
+        tl.fromTo(id + " .nd", { backgroundColor: "#000000", color: "#26ecff" }, { backgroundColor: "#26ecff", color: "#020a0a", duration: 0.15, ease: "none", immediateRender: false }, k * U + 0.1);
+      });
+      tl.fromTo("#c15-note", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 6 * U - 0.02);
+      FX.pixels(tl, "#c15-pk .px", 4 * U, 0.04);
+
+      window.__timelines["c15"] = tl;
+    })();
+  </script>
+</template>

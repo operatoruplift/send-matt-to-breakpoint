@@ -1,0 +1,6 @@
+      /* Upright: the same colours and type as the reel, on a 1080 x 1920 page. */
+      #root, #root .full { width: 1080px; height: 1920px; }
+      /* TikTok draws its tabs over the top 240 px, its buttons over the right 120 px and the caption over the bottom 480 px.
+         The scenes are laid out from x 72 to 1008 and y 150 to 1490; this fits that block between x 120 and 960 and between
+         y 240 and 1440, clear of all three. Footage, globe and pixel clusters stay outside it and may be covered. */
+      .safe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 820px; transform: translateY(20px) scale(0.897); }

@@ -31,12 +31,12 @@
 
   // Chapters start on the song's hits, which is where the reel cuts.
   const CHAPTERS = [
-    [0, 'Cold open'], [2.0, 'Consensus Hong Kong'], [6.49, 'From the floor'], [10.69, 'Who walks that floor'],
-    [14.9, 'Who is filming'], [19.95, 'Brands'], [24.43, 'On TikTok'], [29.48, 'Prior coverage'], [33.41, 'On X'],
-    [37.61, 'Trading competitions'], [42.66, 'My jersey on screen'], [47.15, 'Merch on camera'], [52.2, 'Stages and press'],
-    [56.12, 'Packages'], [65.66, 'How it works'], [70.14, 'Book a spot'],
+    [0, 'Cold open'], [2.0, 'Consensus Hong Kong'], [6.49, 'From the 2026 event'], [10.69, 'What you get'],
+    [14.9, 'Who is filming'], [19.94, 'Brands'], [24.43, 'Videos for brands'], [29.48, 'Events covered'], [33.4, 'On X'],
+    [37.61, 'Who walks that floor'], [41.81, 'Trading competitions'], [46.86, 'My jersey on screen'], [51.35, 'Merch on camera'],
+    [56.39, 'Stages and press'], [60.32, 'Packages'], [69.85, 'How it works'], [74.34, 'Book a spot'],
   ];
-  let D = 77.7;
+  let D = 81.9;
 
   fig.classList.add('is-custom');
   video.removeAttribute('controls');

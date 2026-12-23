@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Turns a full render into the two files the site serves, plus a sharper copy for phones and social posts.
+# Turns a full render into the two files the site serves, plus a sharper copy for phones and social posts. Give it the
+# upright film's render instead, with its own mix, and it writes the one upright file.
 # The picture comes from the render. The sound is copied, unchanged, from the published reel, unless the film's length or
 # music changed: then name the new mix, and it is encoded once.
 # Usage: bash build/encode.sh [render.mp4] [new-mix.wav]     (default: out/reel.mp4 and the published sound)
+#        bash build/encode.sh out/upright.mp4 film/assets/audio/mix-upright.wav
 set -euo pipefail
 cd "$(dirname "$0")/.."
 in=${1:-out/reel.mp4}
@@ -21,6 +23,12 @@ encode () { # name width kbit/s level
     -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart "out/$1.mp4"
 }
 
+width=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$in")
+if [[ $width == 1080 ]]; then
+  encode consensus-upright 1080 6500 4.1
+  ls -l out/consensus-upright.mp4
+  exit
+fi
 encode consensus-reel-1080p 1920 3400 4.1 & a=$!
 encode consensus-reel-720p 1280 1450 3.1 & b=$!
 encode consensus-reel-phone 1920 8700 4.1 & c=$!

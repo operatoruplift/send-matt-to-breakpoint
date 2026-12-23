@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time setup: installs the pinned libraries, converts the footage, takes the sound from the published reel,
-# and builds the scenes. Needs Node, Python 3 and ffmpeg. Safe to run again.
+# and builds the scenes. Needs Node, ffmpeg, and Python 3 with numpy and soundfile. Safe to run again.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -21,5 +21,6 @@ for f in footage/*.mp4; do
 done
 
 ffmpeg -v error -y -i ../dist/assets/reel/consensus-reel-1080p.mp4 -vn -c:a pcm_s16le film/assets/audio/mix.wav
+python3 build/upright-sound.py
 python3 build/assemble.py
 echo "Ready. Preview with: cd film && npx --yes hyperframes@0.9.81 preview"

@@ -4,10 +4,10 @@
     #c0-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     #c0-rec { left: 92px; top: 86px; }
     #c0-tc { min-width: 232px; }
-    #c0-line { position: absolute; left: 728px; top: 534px; width: 500px; height: 3px; background: #fff; transform-origin: 0 50%; }
-    #c0-label { position: absolute; left: 1196px; top: 196px; }
-    #c0-hk { font-size: 112px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
-    #c0-ll { margin-top: 20px; font-family: "JBMono", monospace; font-weight: 700; font-size: 40px; line-height: 1.2; color: #26ecff; white-space: nowrap; }
+    #c0-line { position: absolute; left: 728px; top: 534px; width: 500px; height: 4px; background: #fff; transform-origin: 0 50%; }
+    #c0-label { position: absolute; left: 1186px; top: 200px; }
+    #c0-hk { font-size: 112px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+    #c0-ll { margin-top: 20px; font-family: "JBMono", monospace; font-weight: 700; font-size: 46px; line-height: 1.2; color: #26ecff; white-space: nowrap; }
     #c0-cy { left: 0; top: 720px; }
     #c0-pk { left: 1764px; top: 760px; }
   </style>
@@ -29,29 +29,34 @@
       const tl = gsap.timeline({ paused: true });
       const $ = (id) => document.getElementById(id);
       const D = FX.H[0];
+      const LOCK = 0.877, DIVE = 1.713;   // the song's two hits before the beat comes in
       FX.timecode(tl, $("c0-tc"), 0, D);
       FX.cluster($("c0-cy"), FX.CY, 52, "c");
       FX.cluster($("c0-pk"), FX.PK, 52, "p");
 
-      // brackets snap in on the first ad-lib
-      tl.fromTo("#c0-all .br", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.025, immediateRender: false }, 0.28);
-      tl.set("#c0-all .br", { opacity: 0 }, 0);
-      tl.fromTo("#c0-rec", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      // The viewfinder is on screen from the first frame, over a lit globe: that frame is also the still people see before
+      // they press play. It hunts while the globe spins, and snaps to focus on the first hit.
       for (let k = 0; k < 4; k++) { tl.set("#c0-dot", { opacity: 1 }, k * 0.5); tl.set("#c0-dot", { opacity: 0.2 }, k * 0.5 + 0.25); }
+      [[".b1", 1, 1], [".b2", -1, 1], [".b3", 1, -1], [".b4", -1, -1]].forEach(([b, sx, sy]) => {
+        const el = "#c0-all .br" + b;
+        tl.fromTo(el, { x: 0, y: 0 }, { x: sx * 46, y: sy * 30, duration: LOCK - 0.1, ease: "power1.in" }, 0);
+        tl.to(el, { x: sx * 86, y: sy * 56, duration: 0.08, ease: "power2.in" }, LOCK - 0.09);
+        tl.to(el, { x: 0, y: 0, duration: 0.5, ease: "back.out(3)" }, LOCK);
+        tl.fromTo(el, { borderColor: "#26ecff" }, { borderColor: "rgba(255, 255, 255, 0.92)", duration: 0.45, ease: "power2.out", immediateRender: false }, LOCK);
+      });
 
-      // the callout draws out from the pin as the globe (world layer) settles on it
+      // on the hit the callout shoots out from the pin, which the globe layer lands at the same moment
       tl.set("#c0-line", { rotation: -28, scaleX: 0 }, 0);
-      tl.to("#c0-line", { scaleX: 1, duration: 0.26, ease: "power3.out" }, 0.86);
+      tl.to("#c0-line", { scaleX: 1, duration: 0.2, ease: "power3.out" }, LOCK);
       const hk = FX.chars($("c0-hk"));
-      tl.fromTo(hk, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out", stagger: 0.02 }, 0.96);
+      tl.fromTo(hk, { opacity: 0, y: 44, scale: 1.25 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out", stagger: 0.016 }, LOCK + 0.05);
       const ll = FX.chars($("c0-ll"));
-      tl.fromTo(ll, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.008 }, 1.08);
+      tl.fromTo(ll, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.008 }, LOCK + 0.16);
+      FX.pixels(tl, "#c0-cy .px", LOCK, 0.04);
+      FX.pixels(tl, "#c0-pk .px", LOCK + 0.28, 0.04);
 
-      FX.pixels(tl, "#c0-cy .px", 0.6, 0.05);
-      FX.pixels(tl, "#c0-pk .px", 1.2, 0.05);
-
-      // everything is pulled into the pin just before the hit
-      tl.to("#c0-all", { scale: 0.86, opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in", transformOrigin: "720px 540px" }, D - 0.2);
+      // on the second hit the camera dives into the pin, and the words fly past it
+      tl.to("#c0-all", { scale: 1.7, opacity: 0, filter: "blur(12px)", duration: D - DIVE, ease: "power2.in", transformOrigin: "720px 540px" }, DIVE);
 
       window.__timelines["c0"] = tl;
     })();

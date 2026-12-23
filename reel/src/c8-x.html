@@ -48,7 +48,7 @@
       tl.fromTo("#c8-impl", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5 * U);
       tl.fromTo("#c8-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 6 * U);
       FX.pixels(tl, "#c8-pk .px", 6 * U, 0.04);
-      [10, 12].forEach((k) => tl.fromTo("#c8-card", { borderColor: "#26ecff" }, { borderColor: "#2a3236", duration: 0.35, ease: "power2.out", immediateRender: false }, k * U));
+      [8, 12].forEach((k) => tl.fromTo("#c8-card", { borderColor: "#26ecff" }, { borderColor: "#2a3236", duration: 0.35, ease: "power2.out", immediateRender: false }, k * U));
 
       window.__timelines["c8"] = tl;
     })();

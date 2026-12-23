@@ -1,0 +1,57 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u3-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #u3-kick { position: absolute; left: 72px; top: 146px; font-size: 58px; letter-spacing: 0.05em; white-space: nowrap; }
+    /* Two screens, two films each: every film stays up for about two seconds. */
+    .u3-cap { position: absolute; left: 72px; width: 936px; height: 80px; overflow: hidden; }
+    .u3-cap div { position: absolute; left: 0; top: 0; height: 80px; display: flex; align-items: baseline; gap: 24px; white-space: nowrap; }
+    .u3-cap b { font-family: "ArchivoV", sans-serif; font-stretch: 106%; font-weight: 600; font-size: 70px; line-height: 80px; letter-spacing: -0.015em; }
+    .u3-cap span { font-size: 46px; font-weight: 600; color: rgba(255, 255, 255, 0.84); }
+    #u3-ca { top: 244px; } #u3-cb { top: 888px; }
+    .u3-scr { position: absolute; left: 72px; width: 936px; height: 530px; border-radius: 26px; overflow: hidden; background: #0c1012; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); }
+    #u3-a { top: 330px; border: 4px solid #26ecff; } #u3-b { top: 974px; border: 4px solid #ff0062; }
+    .u3-w { position: absolute; left: 0; top: 0; width: 928px; height: 522px; overflow: hidden; }
+    .u3-w video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="u3" data-width="1080" data-height="1920">
+    <div id="u3-all"><div class="safe">
+      <div class="kick" id="u3-kick">Videos I made for brands</div>
+      <div class="u3-cap" id="u3-ca"><div id="u3-a1"><b>Photon</b><span>Private dinner</span></div><div id="u3-a2"><b>swap.io</b><span>Client video</span></div></div>
+      <div class="u3-scr" id="u3-a">
+        <div class="u3-w" id="u3-w1"><video id="u3v1" class="clip" data-start="0" data-duration="0.5607" data-media-start="0.45" src="assets/footage/photon-dinner.mp4" muted playsinline></video><video id="u3v2" class="clip" data-start="0.5607" data-duration="1.1215" data-media-start="2.775" data-playback-rate="0.88" src="assets/footage/photon-dinner.mp4" muted playsinline></video></div>
+        <div class="u3-w" id="u3-w2"><video id="u3v3" class="clip" data-start="1.6822" data-duration="3.3645" data-media-start="0.142" data-playback-rate="0.96" src="assets/footage/swap-io.mp4" muted playsinline></video></div>
+      </div>
+      <div class="u3-cap" id="u3-cb"><div id="u3-b1"><b>Solana Spaces</b><span>Merch recap</span></div><div id="u3-b2"><b>Helm Trading</b><span>Launch video</span></div></div>
+      <div class="u3-scr" id="u3-b">
+        <div class="u3-w" id="u3-w3"><video id="u3v4" class="clip" data-start="0.5" data-duration="2.3037" data-media-start="0.2393" src="assets/footage/solana-spaces-merch.mp4" muted playsinline></video></div>
+        <div class="u3-w" id="u3-w4"><video id="u3v5" class="clip" data-start="2.8037" data-duration="2.243" data-media-start="0.72" src="assets/footage/helm-launch.mp4" muted playsinline></video></div>
+      </div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+
+      tl.fromTo(FX.chars($("u3-kick")), { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.01 }, 0.02);
+      tl.fromTo("#u3-a", { x: -240, rotation: -4, opacity: 0.4 }, { x: 0, rotation: 0, opacity: 1, duration: 0.42, ease: "expo.out" }, 0);
+      tl.fromTo("#u3-b", { x: 240, rotation: 4, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: 0.42, ease: "expo.out" }, 2 * U - 0.04);
+      tl.fromTo("#u3-a1", { y: 80 }, { y: 0, duration: 0.32, ease: "expo.out" }, 0.04);
+      tl.fromTo("#u3-b1", { y: 80 }, { y: 0, duration: 0.32, ease: "expo.out" }, 2 * U);
+
+      // every change is on a drum: the upper screen on eighth 6, the lower one on eighth 10, and one more push on 14
+      [[6, "#u3-a1", "#u3-a2", "#u3-w2", "#u3-a", "#26ecff"], [10, "#u3-b1", "#u3-b2", "#u3-w4", "#u3-b", "#ff0062"]].forEach(([k, out, inn, w, scr, col]) => {
+        tl.to(out, { y: -80, duration: 0.2, ease: "power3.in" }, k * U - 0.18);
+        tl.fromTo(inn, { y: 80 }, { y: 0, duration: 0.32, ease: "expo.out" }, k * U + 0.02);
+        tl.fromTo(w, { scale: 1.1 }, { scale: 1, duration: 0.34, ease: "expo.out", transformOrigin: "50% 50%" }, k * U);
+        tl.fromTo(scr, { borderColor: "#ffffff" }, { borderColor: col, duration: 0.3, ease: "power2.out", immediateRender: false }, k * U);
+      });
+
+      [["#u3-a", "#26ecff"], ["#u3-b", "#ff0062"]].forEach(([scr, col]) => tl.fromTo(scr, { borderColor: "#ffffff" }, { borderColor: col, duration: 0.35, ease: "power2.out", immediateRender: false }, 14 * U));
+
+      window.__timelines["u3"] = tl;
+    })();
+  </script>
+</template>

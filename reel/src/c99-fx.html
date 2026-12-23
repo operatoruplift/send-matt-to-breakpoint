@@ -48,7 +48,7 @@
         });
       };
       // the song has a whoosh into each of these hits
-      [[1, 101], [3, 103], [5, 105], [7, 107], [10, 110], [12, 112], [15, 115]].forEach(([i, s]) => wipe(H[i], s));
+      [[1, 101], [3, 103], [5, 105], [7, 107], [9, 109], [11, 110], [13, 112], [16, 115]].forEach(([i, s]) => wipe(H[i], s));
       // the last whoosh runs along the top and bottom edges only, so the end card stays readable
       (function (h, seed) {
         const rnd = FX.rng(seed);
@@ -60,18 +60,18 @@
           tl.fromTo(o.el, { scale: 0 }, { scale: 0.5 + rnd() * 0.5, duration: 0.08, ease: "power2.out", immediateRender: false }, h - 0.26 + k * 0.18);
           tl.to(o.el, { scale: 0, duration: 0.12, ease: "power2.in" }, h + 0.06 + k * 0.3);
         });
-      })(H[17], 117);
+      })(H[18], 117);
 
       // ---- hard-cut hits ----
       flash(H[0], 0.85, 0.34); streak("#fx-s1", H[0], 1.8);
-      flash(H[2], 0.22, 0.2);
+      flash(H[2], 0.24, 0.2);
       flash(H[4], 0.3, 0.22);
       flash(H[6], 0.26, 0.2);
-      flash(H[8], 0.4, 0.26);
-      flash(H[9], 0.26, 0.2);
-      flash(H[11], 0.22, 0.2);
-      streak("#fx-s2", H[13], 1.5);
-      flash(H[16], 0.4, 0.26); streak("#fx-s3", H[16] + 0.03, 1.8);
+      flash(H[8], 0.26, 0.2);
+      flash(H[10], 0.26, 0.2);
+      flash(H[12], 0.22, 0.2);
+      streak("#fx-s2", H[14], 1.5);
+      flash(H[17], 0.4, 0.26); streak("#fx-s3", H[17] + 0.03, 1.8);
 
       // film grain: a new offset every frame, from the frame number only
       const g = document.getElementById("fx-grain");

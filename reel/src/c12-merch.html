@@ -1,0 +1,61 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c12-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c12-card { position: absolute; left: 130px; top: 236px; width: 1040px; height: 585px; border-radius: 24px; overflow: hidden; background: #000; border: 4px solid #fbe072; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); }
+    .c12-w { position: absolute; left: 0; top: 0; width: 1040px; height: 585px; overflow: hidden; }
+    .c12-w video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #c12-cap { position: absolute; left: 130px; top: 850px; font-size: 40px; color: #fff; }
+    #c12-cap b { font-weight: 700; color: #fbe072; }
+    #c12-copy { position: absolute; left: 1236px; top: 262px; width: 580px; }
+    #c12-head { margin-top: 14px; font-size: 128px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; }
+    #c12-head .cy { display: block; }
+    #c12-list { margin-top: 44px; }
+    #c12-kick { font-size: 34px; letter-spacing: 0.1em; white-space: nowrap; }
+    .c12-li { display: flex; align-items: center; gap: 20px; margin-top: 16px; font-size: 52px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .c12-li .ic { flex: none; color: #fbe072; }
+    #c12-pk { left: 1764px; top: 60px; }
+  </style>
+  <div id="root" data-composition-id="c12" data-width="1920" data-height="1080">
+    <div id="c12-all">
+      <div id="c12-card">
+        <div class="c12-w" id="c12-w1"><video id="c12v1" class="clip" data-start="0" data-duration="1.1215" data-media-start="1.5" src="assets/footage/okx-unboxing.mp4" muted playsinline></video></div>
+        <div class="c12-w" id="c12-w2"><video id="c12v2" class="clip" data-start="1.1215" data-duration="1.1215" data-media-start="0.08" data-playback-rate="0.82" src="assets/footage/okx-unboxing.mp4" muted playsinline></video></div>
+        <div class="c12-w" id="c12-w3"><video id="c12v3" class="clip" data-start="2.243" data-duration="1.1215" data-media-start="2.93" data-playback-rate="0.76" src="assets/footage/okx-unboxing.mp4" muted playsinline></video></div>
+        <div class="c12-w" id="c12-w4"><video id="c12v4" class="clip" data-start="3.3645" data-duration="1.6822" data-media-start="4.3" src="assets/footage/okx-unboxing.mp4" muted playsinline></video></div>
+      </div>
+      <div class="note" id="c12-cap"><b>9,000+ views</b> on two OKX Vietnam merch posts</div>
+      <div id="c12-copy">
+        <div class="kick" id="c12-kick">Add-on: merch on camera</div>
+        <div class="disp" id="c12-head">Make it<span class="cy">your logo.</span></div>
+        <div id="c12-list">
+          <div class="c12-li" id="c12-1">{{ICON:shirt:56:}}<span>I wear it</span></div>
+          <div class="c12-li" id="c12-2">{{ICON:package-open:56:}}<span>I unbox it</span></div>
+          <div class="c12-li" id="c12-3">{{ICON:send:56:}}<span>I post it</span></div>
+        </div>
+      </div>
+      <div class="clu" id="c12-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c12-pk"), FX.PK, 52, "p");
+
+      tl.fromTo("#c12-card", { x: -240, opacity: 0.3, rotation: -3 }, { x: 0, opacity: 1, rotation: 0, duration: 0.42, ease: "expo.out" }, 0);
+      [0, 4, 8, 12].forEach((k, i) => tl.fromTo("#c12-w" + (i + 1), { scale: 1.12 }, { scale: 1, duration: 0.34, ease: "expo.out" }, k * U));
+      const kc = FX.chars($("c12-kick"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.012 }, 0.02);
+      tl.fromTo("#c12-head", { opacity: 0, scale: 1.35, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "expo.out", transformOrigin: "0% 50%" }, 0.02);
+      FX.shake(tl, "#c12-copy", 0.04, { amp: 14, dur: 0.3, seed: 111 });
+      [2, 3, 4].forEach((k, i) => tl.fromTo("#c12-" + (i + 1), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.32, ease: "expo.out" }, k * U - 0.02));
+      tl.fromTo("#c12-cap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 8 * U - 0.02);
+      FX.pixels(tl, "#c12-pk .px", 4 * U, 0.04);
+      [4, 8, 12, 16].forEach((k) => tl.fromTo("#c12-card", { borderColor: "#ffffff" }, { borderColor: "#fbe072", duration: 0.3, ease: "power2.out", immediateRender: false }, k * U));
+
+      window.__timelines["c12"] = tl;
+    })();
+  </script>
+</template>

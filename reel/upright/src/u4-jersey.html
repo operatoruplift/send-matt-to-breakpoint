@@ -1,0 +1,62 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u4-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .u4-l { position: absolute; left: 68px; font-size: 104px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.022em; line-height: 1; white-space: nowrap; }
+    #u4-1 { top: 152px; } #u4-2 { top: 260px; }
+    #u4-3 { top: 1338px; font-size: 85px; color: #26ecff; }
+    #u4-src { position: absolute; left: 72px; top: 1448px; font-size: 38px; font-weight: 600; line-height: 1.2; color: rgba(255, 255, 255, 0.76); white-space: nowrap; }
+    #u4-w { position: absolute; left: 72px; top: 1254px; font-size: 45px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .u4-f { position: absolute; border-radius: 26px; overflow: hidden; background: #0c1012; border: 4px solid #26ecff; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); }
+    #u4-a { left: 72px; top: 392px; width: 456px; height: 838px; }
+    #u4-b { left: 552px; top: 392px; width: 456px; height: 407px; border-color: #ff0062; }
+    #u4-c { left: 552px; top: 823px; width: 456px; height: 407px; border-color: #fbe072; }
+    .u4-f img, .u4-f video { position: absolute; }
+    /* the photo, cropped to Matt and the jersey */
+    #u4-a img { left: -392px; top: -294px; width: 1710px; height: 1140px; }
+    /* the webcam in the broadcast, close on the jersey and the name label: the webcam itself cuts his face in half */
+    #u4-b video { left: -753px; top: -586px; width: 1320px; height: 1066px; }
+    #u4-c img { left: -4px; top: -50px; width: 456px; height: 473px; }
+    #u4-cy { left: 0; top: 1600px; }
+  </style>
+  <div id="root" data-composition-id="u4" data-width="1080" data-height="1920">
+    <div id="u4-all">
+      <div class="safe">
+      <div class="disp u4-l" id="u4-1">When I compete,</div>
+      <div class="disp u4-l" id="u4-2">my jersey is seen.</div>
+      <div class="u4-f" id="u4-a"><img src="assets/img/aster-station.jpg" alt="Matt Sim in a tournament jersey at a trading station on the main stage" /></div>
+      <div class="u4-f" id="u4-b"><video id="u4v1" class="clip" data-start="0" data-duration="4.486" data-media-start="0.1" src="assets/footage/aster-broadcast.mp4" muted playsinline></video></div>
+      <div class="u4-f" id="u4-c"><img src="assets/img/aster-card.jpg" alt="Matt Sim’s player card from an Aster clip" /></div>
+      <div id="u4-w">At the venue, on the stream, in the clips</div>
+      <div class="disp u4-l" id="u4-3">Add-on: your merch.</div>
+      <div id="u4-src">Clips via @Aster_DEX</div>
+      </div>
+      <div class="clu" id="u4-cy"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("u4-cy"), FX.CY.slice(0, 4), 52, "c");
+
+      [["#u4-1", 0.02], ["#u4-2", 0.12]].forEach(([id, t]) => {
+        tl.fromTo(FX.words(document.querySelector(id)), { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.035 }, t);
+      });
+      tl.fromTo("#u4-a", { scale: 1.16, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.42, ease: "expo.out" }, 0);
+      tl.fromTo("#u4-a img", { scale: 1.0 }, { scale: 1.06, duration: 4.4, ease: "none", transformOrigin: "40% 60%" }, 0);
+      tl.fromTo("#u4-b", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, 2 * U - 0.03);
+      tl.fromTo("#u4-c", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, 4 * U - 0.03);
+      tl.fromTo("#u4-c img", { scale: 1.0 }, { scale: 1.05, duration: 3.3, ease: "none", transformOrigin: "50% 40%" }, 4 * U);
+      tl.fromTo("#u4-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 4 * U);
+      tl.fromTo("#u4-w", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 4 * U - 0.02);
+      tl.fromTo("#u4-3", { opacity: 0, scale: 1.4, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out", transformOrigin: "0% 60%" }, 8 * U - 0.03);
+      FX.shake(tl, "#u4-3", 8 * U + 0.02, { amp: 10, dur: 0.26, seed: 33 });
+      FX.pixels(tl, "#u4-cy .px", 8 * U, 0.04);
+      [["#u4-a", "#26ecff"], ["#u4-b", "#ff0062"], ["#u4-c", "#fbe072"]].forEach(([id, col]) => tl.fromTo(id, { borderColor: "#ffffff" }, { borderColor: col, duration: 0.35, ease: "power2.out", immediateRender: false }, 12 * U));
+
+      window.__timelines["u4"] = tl;
+    })();
+  </script>
+</template>

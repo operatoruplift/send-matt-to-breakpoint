@@ -1,0 +1,77 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c3-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c3-kick { position: absolute; left: 130px; top: 262px; font-size: 56px; }
+    .c3-l { position: absolute; left: 126px; font-size: 114px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #c3-1 { top: 382px; } #c3-2 { top: 530px; } #c3-3 { top: 678px; color: #26ecff; }
+    /* A drawn example of the finished post. The words in it are the example's, not a quote. */
+    #c3-post { position: absolute; left: 1130px; top: 66px; width: 660px; height: 948px; padding: 34px; }
+    #c3-bg { position: absolute; left: 0; top: 0; width: 660px; height: 948px; border-radius: 34px; }
+    #c3-by { position: relative; display: flex; align-items: center; gap: 22px; height: 92px; }
+    #c3-by img { width: 92px; height: 92px; border-radius: 50%; }
+    #c3-by b { display: block; font-size: 42px; font-weight: 800; line-height: 1.1; }
+    #c3-by span { display: block; margin-top: 4px; font-size: 34px; font-weight: 500; line-height: 1.1; color: rgba(255, 255, 255, 0.72); }
+    #c3-by .gl { margin-left: auto; color: #fff; }
+    #c3-tx { position: relative; margin-top: 24px; font-size: 40px; font-weight: 500; line-height: 1.36; white-space: nowrap; }
+    #c3-tx i { display: inline-block; font-style: normal; font-weight: 800; padding: 0 14px; border-radius: 12px; background: #26ecff; color: #020a0a; }
+    #c3-film { position: absolute; left: 34px; top: 290px; width: 586px; height: 618px; border-radius: 24px; overflow: hidden; background: #0c1012; }
+    #c3-pan { position: absolute; left: 0; top: 0; width: 586px; height: 618px; }
+    #c3-pan video { position: absolute; left: 0; top: -176px; width: 586px; height: 794px; object-fit: cover; }
+    /* the soft edges the clip has in the scene before, there only for the first moment */
+    #c3-soft { position: absolute; left: 0; top: 0; width: 586px; height: 618px; background: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.88) 6%, rgba(0,0,0,0.3) 24%, rgba(0,0,0,0) 38%), linear-gradient(180deg, rgba(0,0,0,0) 74%, rgba(0,0,0,0.72) 97%); }
+    #c3-bar { position: absolute; left: 24px; bottom: 24px; padding: 12px 24px; border-radius: 12px; background: #26ecff; color: #020a0a; font-weight: 800; font-size: 40px; line-height: 1.2; white-space: nowrap; }
+    #c3-cy { left: 0; top: 872px; }
+  </style>
+  <div id="root" data-composition-id="c3" data-width="1920" data-height="1080">
+    <div id="c3-all">
+      <div class="kick" id="c3-kick">What you get</div>
+      <div class="disp c3-l" id="c3-1">A short video,</div>
+      <div class="disp c3-l" id="c3-2">an X post,</div>
+      <div class="disp c3-l" id="c3-3">yours to repost.</div>
+      <div id="c3-post">
+        <div class="card" id="c3-bg"></div>
+        <div id="c3-by"><img src="assets/img/avatar.png" alt="" /><div><b>RVAClassic</b><span>@RVAClassic</span></div>{{GLYPH:x:46}}</div>
+        <div id="c3-tx">On the floor with <i>your brand</i><br />at Consensus Hong Kong</div>
+        <div id="c3-film">
+          <div id="c3-pan"><video id="c3v1" class="clip" data-start="0" data-duration="4.2056" data-media-start="1.9626" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div>
+          <div id="c3-soft"></div>
+          <div id="c3-bar">Your brand</div>
+        </div>
+      </div>
+      <div class="clu" id="c3-cy"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c3-cy"), FX.CY.slice(0, 4), 52, "c");
+
+      const kc = FX.chars($("c3-kick"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.014 }, 0.02);
+      // The clip is already on screen, full height, from the scene before. The hit knocks it down into the finished post.
+      const S = 1080 / 586;
+      tl.fromTo("#c3-film", { x: 840 - 1164, y: -352 + 176 * S - 356, scale: S, borderRadius: 0 }, { x: 0, y: 0, scale: 1, borderRadius: 24, duration: 0.5, ease: "expo.out", transformOrigin: "0% 0%" }, 0);
+      tl.fromTo("#c3-soft", { opacity: 1 }, { opacity: 0, duration: 0.16, ease: "none" }, 0.02);
+      tl.fromTo("#c3-bg", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.42, ease: "expo.out", transformOrigin: "50% 60%" }, 0.03);
+      [["#c3-by", 0.12], ["#c3-tx", 0.18]].forEach(([id, t]) => tl.fromTo(id, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, t));
+      tl.fromTo("#c3-pan", { scale: 1.0 }, { scale: 1.07, duration: 3.6, ease: "none", transformOrigin: "46% 62%" }, 0.6);
+
+      // one part of the package per drum, then they hold (this scene starts an eighth before the bar, so they fall on odd eighths)
+      [["#c3-1", 0], ["#c3-2", 3], ["#c3-3", 5]].forEach(([id, k]) => {
+        const w = FX.words(document.querySelector(id));
+        tl.fromTo(w, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.04 }, k * U + (k ? -0.02 : 0.02));
+      });
+
+      // the brand shows up twice in the example: in the words, then on the film
+      tl.fromTo("#c3-tx i", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2)" }, 3 * U - 0.02);
+      tl.fromTo("#c3-bar", { x: -340 }, { x: 0, duration: 0.4, ease: "expo.out" }, 5 * U - 0.02);
+      [9, 13].forEach((k) => tl.fromTo("#c3-bar", { scale: 1.1 }, { scale: 1, duration: 0.32, ease: "power3.out", immediateRender: false, transformOrigin: "0% 100%" }, k * U));
+      FX.pixels(tl, "#c3-cy .px", 5 * U, 0.04);
+
+      window.__timelines["c3"] = tl;
+    })();
+  </script>
+</template>

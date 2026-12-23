@@ -1,5 +1,12 @@
-"""Builds the scenes: src/c*.html -> film/compositions/*.html (shared CSS, Lucide icons, X and Telegram glyphs)."""
-import re, glob, os
+"""Builds the scenes of both films: shared CSS, Lucide icons, X and Telegram glyphs.
+
+  src/c*.html          -> film/compositions/          the 82-second reel
+  upright/src/u*.html  -> upright/film/compositions/  the 35-second upright version, which also gets the reel's libraries
+                                                      and its globe, redrawn for a tall page with cues of its own
+
+Usage: python3 build/assemble.py [reel|upright]     (default: both)
+"""
+import re, glob, os, shutil, sys
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '')
 LUCIDE = R + 'node_modules/lucide-static/icons/'
 GLYPH = {
@@ -14,11 +21,40 @@ def icon(name, size, cls):
             f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>')
 def glyph(name, size):
     return f'<svg class="gl" width="{size}" height="{size}" viewBox="0 0 24 24"><path fill="currentColor" d="{GLYPH[name]}"/></svg>'
-os.makedirs(R + 'film/compositions', exist_ok=True)
-for src in sorted(glob.glob(R + 'src/c*.html')):
-    s = open(src).read()
-    s = s.replace('{{BASECSS}}', open(R + 'src/_base.css').read())
-    s = re.sub(r'\{\{ICON:([\w-]+):(\d+):([\w-]*)\}\}', lambda m: icon(m.group(1), m.group(2), m.group(3)), s)
-    s = re.sub(r'\{\{GLYPH:(\w+):(\d+)\}\}', lambda m: glyph(m.group(1), m.group(2)), s)
-    open(R + 'film/compositions/' + os.path.basename(src), 'w').write(s)
-    print('wrote', os.path.basename(src))
+def scenes(src, out, *css):
+    base = ''.join(open(R + f).read() for f in css)
+    os.makedirs(R + out, exist_ok=True)
+    for path in sorted(glob.glob(R + src)):
+        s = open(path).read().replace('{{BASECSS}}', base)
+        s = re.sub(r'\{\{ICON:([\w-]+):(\d+):([\w-]*)\}\}', lambda m: icon(m.group(1), m.group(2), m.group(3)), s)
+        s = re.sub(r'\{\{GLYPH:(\w+):(\d+)\}\}', lambda m: glyph(m.group(1), m.group(2)), s)
+        open(R + out + os.path.basename(path), 'w').write(s)
+        print('wrote', out + os.path.basename(path))
+
+def upright_world():
+    s = open(R + 'film/compositions/world.html').read()
+    a, b = s.index('        // ---------- c0 '), s.index('        tl.eventCallback("onUpdate"')
+    s = s[:a] + open(R + 'upright/src/_world.js').read() + s[b:]
+    for old, new, times in [
+        ('width: 1920px; height: 1080px', 'width: 1080px; height: 1920px', 3),
+        ('width=1920, height=1080', 'width=1080, height=1920', 1),
+        ('data-width="1920" data-height="1080"', 'data-width="1080" data-height="1920"', 1),
+        ('data-duration="81.9"', 'data-duration="35.4"', 2),
+        ('c.width = 1920; c.height = 1080;', 'c.width = 1080; c.height = 1920;', 1),
+        ('const W = 1920, H = 1080;', 'const W = 1080, H = 1920;', 1),
+        ('vec2(160. + fi * 400., -160.)', 'vec2(60. + fi * 240., -160.)', 1),   # five beams across a narrower page
+    ]:
+        assert s.count(old) == times, (old, s.count(old))
+        s = s.replace(old, new)
+    open(R + 'upright/film/compositions/world.html', 'w').write(s)
+    print('wrote upright/film/compositions/world.html')
+
+which = sys.argv[1] if len(sys.argv) > 1 else 'both'
+if which in ('reel', 'both'):
+    scenes('src/c*.html', 'film/compositions/', 'src/_base.css')
+if which in ('upright', 'both'):
+    scenes('upright/src/u*.html', 'upright/film/compositions/', 'src/_base.css', 'upright/src/_base.css')
+    upright_world()
+    os.makedirs(R + 'upright/film/lib', exist_ok=True)
+    for name in os.listdir(R + 'film/lib'):
+        shutil.copy(R + 'film/lib/' + name, R + 'upright/film/lib/' + name)

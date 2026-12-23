@@ -1,0 +1,113 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c2-film, .c2-w, #c2-land { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .c2-w { overflow: hidden; }
+    .c2-w video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #c2-shade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 74%, rgba(0,0,0,0.5) 100%); }
+    #c2-rec { left: 92px; top: 86px; }
+    #c2-tc { min-width: 232px; }
+    #c2-what, #c2-by { bottom: 74px; font-size: 38px; letter-spacing: 0; }
+    #c2-what { left: 92px; } #c2-by { right: 92px; }
+    /* the focus box: it closes in on the sign and follows it */
+    #c2-land, #c2-box { opacity: 0; }
+    #c2-box { position: absolute; left: 0; top: 0; }
+    #c2-box i { position: absolute; left: 0; top: 0; width: 96px; height: 96px; border: 0 solid #26ecff; }
+    #c2-box .a { border-left-width: 9px; border-top-width: 9px; }
+    #c2-box .b { border-right-width: 9px; border-top-width: 9px; }
+    #c2-box .c { border-left-width: 9px; border-bottom-width: 9px; }
+    #c2-box .d { border-right-width: 9px; border-bottom-width: 9px; }
+    /* The show-floor clip is upright, so it stands full height on the right at about its own size, and the words get the left. */
+    #c2-floor { position: absolute; left: 840px; top: 0; width: 1080px; height: 1080px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.12) 6%, rgba(0,0,0,0.7) 24%, #000 38%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.12) 6%, rgba(0,0,0,0.7) 24%, #000 38%); }
+    #c2-pan { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; }
+    #c2-pan video { position: absolute; left: 0; top: -352px; width: 1080px; height: 1464px; object-fit: cover; }
+    #c2-low { position: absolute; left: 0; top: 820px; width: 1080px; height: 260px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.72) 100%); }
+    #c2-kick { position: absolute; left: 110px; top: 214px; font-size: 44px; letter-spacing: 0.1em; white-space: nowrap; }
+    #c2-h { position: absolute; left: 104px; top: 300px; font-size: 168px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.025em; line-height: 1.0; white-space: nowrap; }
+    #c2-h div { line-height: inherit; }
+    #c2-h3 { position: relative; width: max-content; }
+    #c2-h3 span { position: relative; color: #26ecff; }
+    #c2-mark { position: absolute; left: -24px; right: -26px; top: 6px; bottom: -8px; border-radius: 18px; background: #26ecff; }
+    #c2-who { right: 92px; bottom: 74px; font-family: "InterV", sans-serif; font-size: 38px; letter-spacing: 0; }
+    #c2-cy { left: 0; top: 872px; }
+    #c2-flash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="c2" data-width="1920" data-height="1080">
+    <!-- The 2026 recap, one cut per beat. The first three shots share its own pink title, so only the picture behind it changes. -->
+    <div id="c2-film">
+      <div class="c2-w" id="c2-w1"><video id="c2v1" class="clip" data-start="0" data-duration="0.5607" data-media-start="3.04" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+      <div class="c2-w" id="c2-w2"><video id="c2v2" class="clip" data-start="0.5607" data-duration="0.2804" data-media-start="5.172" data-playback-rate="0.44" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+      <div class="c2-w" id="c2-w3"><video id="c2v3" class="clip" data-start="0.8411" data-duration="0.2804" data-media-start="4.372" data-playback-rate="0.55" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+      <div class="c2-w" id="c2-w4"><video id="c2v4" class="clip" data-start="1.1215" data-duration="0.5607" data-media-start="8.3" src="assets/footage/consensus-recap.mp4" muted playsinline></video><div id="c2-box"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div></div>
+      <div class="c2-w" id="c2-w5"><video id="c2v5" class="clip" data-start="1.6822" data-duration="0.2804" data-media-start="20.05" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+      <div class="c2-w" id="c2-w6"><video id="c2v6" class="clip" data-start="1.9626" data-duration="0.2804" data-media-start="15" src="assets/footage/consensus-recap.mp4" muted playsinline></video></div>
+      <div id="c2-shade"></div>
+      <div class="vf"><div class="br b1"></div><div class="br b2"></div><div class="br b3"></div><div class="br b4"></div></div>
+      <div class="tag" id="c2-rec"><div class="recdot" id="c2-dot"></div>REC <span id="c2-tc">00:00:00:00</span></div>
+      <div class="tag" id="c2-what">Consensus Hong Kong 2026</div>
+      <div class="tag" id="c2-by">Filmed by @RVAClassic</div>
+    </div>
+    <div id="c2-land">
+      <div id="c2-floor"><div id="c2-pan"><video id="c2v7" class="clip" data-start="2.243" data-duration="1.9626" data-media-start="0" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div><div id="c2-low"></div></div>
+      <div class="vf"><div class="br b2"></div><div class="br b4"></div></div>
+      <div class="kick" id="c2-kick">1 to 3 Feb 2027</div>
+      <div class="disp" id="c2-h"><div id="c2-h1">Put your</div><div id="c2-h2">brand on</div><div id="c2-h3"><i id="c2-mark"></i><span id="c2-h3t">this floor.</span></div></div>
+      <div class="tag" id="c2-who">Matt Sim at Consensus Hong Kong</div>
+      <div class="clu" id="c2-cy"></div>
+    </div>
+    <div id="c2-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U, L = 8 * U;   // the recap runs for eight eighths, then it lands on the show floor
+      FX.cluster($("c2-cy"), FX.CY.slice(0, 4), 52, "c");
+      const flash = (t, a, d) => tl.fromTo("#c2-flash", { opacity: a }, { opacity: 0, duration: d, ease: "power2.out", immediateRender: false }, t);
+
+      // ---- the recap: a cut on every drum, and between them on the eighths; each one lands with a punch-in ----
+      FX.timecode(tl, $("c2-tc"), 812.4, L);
+      for (let k = 0; k < 4; k++) { tl.set("#c2-dot", { opacity: 1 }, k * 2 * U); tl.set("#c2-dot", { opacity: 0.2 }, (k * 2 + 1) * U); }
+      [[0, 1.1], [2, 1.09], [3, 1.06], [4, 1.12], [6, 1.12], [7, 1.12]].forEach(([k, s], i) => {
+        tl.fromTo("#c2-w" + (i + 1), { scale: s }, { scale: 1, duration: 0.28, ease: "expo.out", transformOrigin: "50% 56%" }, k * U);
+      });
+      flash(2 * U, 0.3, 0.16);
+      flash(4 * U, 0.34, 0.18);
+      FX.shake(tl, "#c2-film", 4 * U + 0.02, { amp: 12, dur: 0.24, seed: 25 });
+      // the year is there as soon as the wipe clears: the cuts are quick, so the labels must not be
+      tl.fromTo("#c2-by", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 2 * U - 0.02);
+
+      // the camera locks onto a brand's sign on the drum, and stays with it while the shot moves
+      tl.set("#c2-box", { opacity: 1 }, 4 * U);
+      const box = [[30, 30, 1860, 1020], [286, 356, 1428, 316], [316, 366, 1290, 300]];   // left, top, width, height
+      [["a", 0, 0], ["b", 1, 0], ["c", 0, 1], ["d", 1, 1]].forEach(([c, right, low]) => {
+        const at = box.map(([l, t, w, h]) => ({ x: l + right * (w - 96), y: t + low * (h - 96) }));
+        tl.fromTo("#c2-box ." + c, at[0], { ...at[1], duration: 0.2, ease: "expo.out" }, 4 * U);
+        tl.to("#c2-box ." + c, { ...at[2], duration: 2 * U - 0.2, ease: "none" }, 4 * U + 0.2);
+      });
+      tl.fromTo("#c2-box i", { borderColor: "#ffffff" }, { borderColor: "#26ecff", duration: 0.12, ease: "none", immediateRender: false }, 4 * U + 0.1);
+      [0.26, 0.38].forEach((d) => { tl.set("#c2-box", { opacity: 0.25 }, 4 * U + d); tl.set("#c2-box", { opacity: 1 }, 4 * U + d + 0.05); });
+      tl.set("#c2-box", { opacity: 0 }, 6 * U);
+
+      // ---- the landing: the show floor, and the pitch ----
+      tl.set("#c2-film", { opacity: 0 }, L);
+      tl.set("#c2-land", { opacity: 1 }, L);
+      flash(L, 0.6, 0.26);
+      tl.fromTo("#c2-pan", { scale: 1.16 }, { scale: 1, duration: 0.42, ease: "expo.out", transformOrigin: "44% 60%" }, L);
+      FX.shake(tl, "#c2-floor", L + 0.02, { amp: 12, dur: 0.28, seed: 27, rot: 0.3 });
+      tl.fromTo("#c2-kick", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }, L);
+      [["#c2-h1", 0], ["#c2-h2", 1], ["#c2-h3", 2]].forEach(([id, k]) => {
+        tl.fromTo(id, { opacity: 0, x: -90, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, L + k * U + (k ? -0.02 : 0.01));
+      });
+      tl.fromTo("#c2-who", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, L + U / 2);
+      FX.pixels(tl, "#c2-cy .px", L + 2 * U, 0.04);
+      // the next drum draws the marker behind the last words. Then the song stops, everything holds, and the next scene
+      // takes this shot over on the hit, so nothing in the clip may move at the end.
+      tl.fromTo("#c2-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "expo.out", transformOrigin: "0% 50%" }, 12 * U - 0.02);
+      tl.fromTo("#c2-h3t", { color: "#26ecff" }, { color: "#020a0a", duration: 0.08, ease: "none", immediateRender: false }, 12 * U);
+      FX.shake(tl, "#c2-h", 12 * U + 0.01, { amp: 9, dur: 0.24, seed: 29, rot: 0.2 });
+
+      window.__timelines["c2"] = tl;
+    })();
+  </script>
+</template>

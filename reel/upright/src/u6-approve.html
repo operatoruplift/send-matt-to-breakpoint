@@ -1,0 +1,44 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u6-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .u6-l { position: absolute; left: 68px; font-size: 144px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.028em; line-height: 1; white-space: nowrap; }
+    #u6-1 { top: 250px; } #u6-2 { top: 398px; } #u6-3 { top: 546px; color: #26ecff; }
+    #u6-files { position: absolute; left: 72px; top: 768px; width: 936px; height: 156px; padding: 0 44px; display: flex; align-items: center; gap: 30px; border-radius: 26px; background: #26ecff; color: #020a0a; font-size: 72px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.015em; white-space: nowrap; }
+    #u6-files .ic { flex: none; }
+    #u6-note { position: absolute; left: 72px; top: 976px; width: 936px; padding: 44px; display: flex; align-items: flex-start; gap: 30px; border-radius: 26px; border: 3px solid rgba(251, 224, 114, 0.6); background: rgba(12, 16, 18, 0.92); font-size: 58px; font-weight: 600; line-height: 1.26; }
+    #u6-note span { text-wrap: balance; }
+    #u6-note .ic { flex: none; margin-top: 2px; color: #fbe072; }
+    #u6-pk { left: 924px; top: 96px; }
+  </style>
+  <div id="root" data-composition-id="u6" data-width="1080" data-height="1920">
+    <div id="u6-all">
+      <div class="safe">
+      <div class="disp u6-l" id="u6-1">You approve</div>
+      <div class="disp u6-l" id="u6-2">it before</div>
+      <div class="disp u6-l" id="u6-3">it posts.</div>
+      <div class="disp" id="u6-files">{{ICON:timer:84:}}<span>Files within 72 hours</span></div>
+      <div id="u6-note">{{ICON:info:72:}}<span>Filming inside the venue needs CoinDesk’s written permission.</span></div>
+      </div>
+      <div class="clu" id="u6-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("u6-pk"), FX.PK, 52, "p");
+
+      ["#u6-1", "#u6-2", "#u6-3"].forEach((id, i) => {
+        tl.fromTo(FX.words(document.querySelector(id)), { opacity: 0, y: 70, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.04 }, 0.02 + i * U * 0.6);
+      });
+      tl.fromTo("#u6-files", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" }, 2 * U - 0.02);
+      tl.fromTo("#u6-note", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 4 * U - 0.02);
+      FX.pixels(tl, "#u6-pk .px", 4 * U, 0.04);
+      [6, 10].forEach((k) => tl.fromTo("#u6-files .ic", { scale: 1.2 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false, transformOrigin: "50% 50%" }, k * U));
+
+      window.__timelines["u6"] = tl;
+    })();
+  </script>
+</template>
