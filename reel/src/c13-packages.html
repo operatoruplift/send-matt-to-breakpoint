@@ -1,0 +1,78 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c13-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    /* Both cards hold the same rows at the same heights, so prices and lists line up. */
+    .c13-card { position: absolute; top: 96px; width: 812px; height: 668px; padding: 50px 56px; }
+    #c13-a { left: 130px; border: 3px solid #26ecff; }
+    #c13-b { left: 978px; border: 3px solid #ff0062; }
+    .c13-card .kick { font-size: 56px; line-height: 1; letter-spacing: 0.1em; }
+    #c13-b .kick { color: #ff97b6; }
+    .c13-price { margin-top: 24px; height: 200px; display: flex; align-items: flex-start; white-space: nowrap; }
+    .c13-price .cur { font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 110px; line-height: 1.12; color: #26ecff; }
+    #c13-b .c13-price .cur { color: #ff2d7a; }
+    .c13-price .amt { margin-left: 8px; font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 218px; line-height: 0.92; letter-spacing: -0.035em; }
+    .c13-li { display: flex; align-items: flex-start; gap: 22px; margin-top: 20px; font-size: 46px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .c13-li .ic { flex: none; color: #26ecff; margin-top: 3px; }
+    #c13-b .c13-li .ic { color: #ff2d7a; }
+    #c13-both { position: absolute; left: 130px; top: 804px; width: 1660px; height: 176px; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; border: 0; border-radius: 16px; background: #26ecff; color: #020a0a; }
+    #c13-bl { font-size: 88px; font-weight: 600; font-stretch: 110%; letter-spacing: -0.015em; }
+    #c13-bv { font-size: 164px; font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1; }
+    #c13-flash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="c13" data-width="1920" data-height="1080">
+    <div id="c13-all">
+      <div class="card c13-card" id="c13-a">
+        <div class="kick">Spotlight</div>
+        <div class="c13-price"><span class="cur">$</span><span class="amt" id="c13-pa">300</span></div>
+        <div class="c13-li" id="c13-a1">{{ICON:video:50:}}<span>1 short video at your booth,<br />stage or side event</span></div>
+        <div class="c13-li" id="c13-a2">{{ICON:send:50:}}<span>1 X post from @RVAClassic</span></div>
+        <div class="c13-li" id="c13-a3">{{ICON:repeat-2:50:}}<span>Yours to repost, with credit</span></div>
+      </div>
+      <div class="card c13-card" id="c13-b">
+        <div class="kick">Feature</div>
+        <div class="c13-price"><span class="cur">$</span><span class="amt" id="c13-pb">600</span></div>
+        <div class="c13-li" id="c13-b1">{{ICON:clapperboard:50:}}<span>2 short videos</span></div>
+        <div class="c13-li" id="c13-b2">{{ICON:list:50:}}<span>1 X thread or longer recap</span></div>
+        <div class="c13-li" id="c13-b3">{{ICON:megaphone:50:}}<span>A mention in my event recap</span></div>
+        <div class="c13-li" id="c13-b4">{{ICON:download:50:}}<span>Raw clip on request</span></div>
+      </div>
+      <div id="c13-both"><span class="disp" id="c13-bl">One of each</span><span class="disp" id="c13-bv">$900</span></div>
+    </div>
+    <div id="c13-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      const F = FX.H[13] - FX.H[12];   // Feature, on the next bar
+      const B = FX.H[14] - FX.H[12];   // both together, on the double hit
+
+      // Spotlight has the screen to itself for a bar, centered
+      const midX = 424, midY = 106;
+      tl.fromTo("#c13-a", { x: -1100, y: midY, rotation: -8 }, { x: midX, rotation: 0, duration: 0.42, ease: "expo.out" }, 0);
+      FX.count(tl, $("c13-pa"), 0, 300, 0.02, 0.5, null, "expo.out");
+      FX.shake(tl, "#c13-all", 0.03, { amp: 16, dur: 0.3, seed: 41 });
+      [["#c13-a1", 2], ["#c13-a2", 4], ["#c13-a3", 6]].forEach(([id, k]) => tl.fromTo(id, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, k * U - 0.02));
+      [10, 12].forEach((k) => tl.fromTo("#c13-a", { borderColor: "#ffffff" }, { borderColor: "#26ecff", duration: 0.35, ease: "power2.out", immediateRender: false }, k * U));
+
+      // it steps aside as Feature lands
+      tl.to("#c13-a", { x: 0, y: 0, duration: 0.42, ease: "expo.inOut" }, F - 0.24);
+      tl.fromTo("#c13-b", { x: 1100, rotation: 9 }, { x: 0, rotation: 0, duration: 0.42, ease: "expo.out" }, F - 0.02);
+      FX.count(tl, $("c13-pb"), 0, 600, F, 0.55, null, "expo.out");
+      FX.shake(tl, "#c13-all", F + 0.03, { amp: 22, dur: 0.38, seed: 43 });
+      tl.fromTo("#c13-flash", { opacity: 0.3 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, F);
+      [["#c13-b1", 1], ["#c13-b2", 2], ["#c13-b3", 4], ["#c13-b4", 5]].forEach(([id, k]) => tl.fromTo(id, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, F + k * U - 0.02));
+
+      // the sum
+      tl.fromTo("#c13-both", { opacity: 0, y: 260, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" }, B - 0.02);
+      FX.count(tl, $("c13-bv"), 0, 900, B, 0.5, (v) => "$" + Math.round(v), "expo.out");
+      FX.shake(tl, "#c13-all", B + 0.05, { amp: 16, dur: 0.3, seed: 47 });
+      tl.fromTo("#c13-flash", { opacity: 0.22 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, B);
+      [27, 29].forEach((k) => tl.fromTo("#c13-bv", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false, transformOrigin: "100% 50%" }, k * U));
+
+      window.__timelines["c13"] = tl;
+    })();
+  </script>
+</template>

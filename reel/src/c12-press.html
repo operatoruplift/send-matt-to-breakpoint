@@ -1,0 +1,48 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c12-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c12-head { position: absolute; left: 130px; top: 116px; font-size: 124px; font-weight: 600; font-stretch: 110%; letter-spacing: -0.02em; white-space: nowrap; }
+    .c12-t { position: absolute; border-radius: 18px; overflow: hidden; background: #0c1012; border: 3px solid #2a3236; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); }
+    .c12-t img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Tiles keep each picture's own shape, so no poster or thumbnail loses its text. */
+    #c12-a { left: 130px; top: 300px; width: 369px; height: 490px; }
+    #c12-b { left: 523px; top: 300px; width: 369px; height: 490px; }
+    #c12-c { left: 940px; top: 300px; width: 413px; height: 233px; }
+    #c12-d { left: 1377px; top: 300px; width: 413px; height: 233px; }
+    #c12-e { left: 940px; top: 557px; width: 413px; height: 233px; }
+    #c12-f { left: 1377px; top: 557px; width: 413px; height: 233px; }
+    .c12-l { position: absolute; top: 836px; font-family: "ArchivoV", sans-serif; font-stretch: 108%; font-weight: 600; font-size: 66px; line-height: 1; color: #26ecff; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="c12" data-width="1920" data-height="1080">
+    <div id="c12-all">
+      <div class="disp" id="c12-head">On stage and in the press</div>
+      <div class="c12-t" id="c12-a"><img src="assets/img/stage-ai-tinkerers.jpg" alt="AI Tinkerers main stage speaker poster" /></div>
+      <div class="c12-t" id="c12-b"><img src="assets/img/stage-grokbot.jpg" alt="SpaceX and GrokBot meetup main stage speaker poster" /></div>
+      <div class="c12-t" id="c12-c"><img src="assets/img/press-yatf.jpg" alt="YATF! podcast" /></div>
+      <div class="c12-t" id="c12-d"><img src="assets/img/press-superteam.jpg" alt="Superteam Spotlight interview" /></div>
+      <div class="c12-t" id="c12-e"><img src="assets/img/press-web3tv.jpg" alt="Web3 TV interview" /></div>
+      <div class="c12-t" id="c12-f"><img src="assets/img/press-web3educator.jpg" alt="Web3 Educator showcase" /></div>
+      <div class="c12-l" id="c12-l1" style="left: 130px">Main stage speaker</div>
+      <div class="c12-l" id="c12-l2" style="left: 940px">Podcasts and interviews</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+
+      const hw = FX.words($("c12-head"));
+      tl.fromTo(hw, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out", stagger: 0.03 }, 0);
+      // two posters, then the four features in one roll
+      [["#c12-a", 0, -4], ["#c12-b", 1, 4], ["#c12-c", 3, 0], ["#c12-d", 3.5, 0], ["#c12-e", 4, 0], ["#c12-f", 4.5, 0]].forEach(([id, k, r]) => {
+        tl.fromTo(id, { opacity: 0, y: 130, rotation: r, scale: 0.94 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.4, ease: "expo.out" }, k * U + (k ? -0.02 : 0));
+      });
+      [["#c12-l1", 2], ["#c12-l2", 5]].forEach(([id, k]) => tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, k * U));
+      [["#c12-a", 8], ["#c12-b", 9], ["#c12-c", 10], ["#c12-d", 10.5], ["#c12-e", 11], ["#c12-f", 11.5]].forEach(([id, k]) => tl.fromTo(id, { borderColor: "#26ecff" }, { borderColor: "#2a3236", duration: 0.45, ease: "power2.out", immediateRender: false }, k * U));
+
+      window.__timelines["c12"] = tl;
+    })();
+  </script>
+</template>

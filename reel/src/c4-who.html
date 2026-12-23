@@ -2,34 +2,29 @@
   <style>
 {{BASECSS}}
     #c4-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    #c4-photo { position: absolute; left: 160px; top: 230px; width: 600px; height: 600px; }
+    #c4-photo { position: absolute; left: 152px; top: 168px; width: 744px; height: 744px; }
     #c4-frame { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; background: #020a0a; border: 1px solid #2a3236; }
-    #c4-frame img { position: absolute; left: 0; top: 0; width: 600px; height: 600px; object-fit: cover; }
+    #c4-frame img { position: absolute; left: 0; top: 0; width: 744px; height: 744px; object-fit: cover; }
     #c4-color { clip-path: inset(100% 0 0 0); }
-    #c4-scan { position: absolute; left: 0; top: 0; width: 600px; height: 6px; background: #26ecff; box-shadow: 0 0 30px 8px rgba(38, 236, 255, 0.6); opacity: 0; }
+    #c4-scan { position: absolute; left: 0; top: 0; width: 744px; height: 6px; background: #26ecff; box-shadow: 0 0 30px 8px rgba(38, 236, 255, 0.6); opacity: 0; }
     #c4-photo .br { position: absolute; width: 60px; height: 60px; border: 0 solid #26ecff; }
     #c4-photo .b1 { left: -22px; top: -22px; border-left-width: 4px; border-top-width: 4px; }
     #c4-photo .b2 { right: -22px; top: -22px; border-right-width: 4px; border-top-width: 4px; }
     #c4-photo .b3 { left: -22px; bottom: -22px; border-left-width: 4px; border-bottom-width: 4px; }
     #c4-photo .b4 { right: -22px; bottom: -22px; border-right-width: 4px; border-bottom-width: 4px; }
-    #c4-rec { left: 22px; top: 22px; }
-    #c4-copy { position: absolute; left: 870px; top: 150px; width: 960px; }
-    #c4-name { margin-top: 16px; font-size: 150px; font-weight: 500; font-stretch: 112%; line-height: 0.95; white-space: nowrap; }
-    #c4-handle { margin-top: 22px; display: flex; align-items: center; gap: 20px; }
-    #c4-ava { width: 92px; height: 92px; border-radius: 50%; border: 3px solid #26ecff; }
-    #c4-hd { font-size: 64px; font-weight: 600; font-stretch: 110%; color: #26ecff; white-space: nowrap; }
-    #c4-founder { margin-top: 22px; font-size: 34px; font-weight: 500; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
-    #c4-founder b { color: #fff; font-weight: 700; }
-    #c4-role { margin-top: 34px; }
-    .c4-br { flex-basis: 100%; height: 0; margin-top: -18px; }
-    #c4-chips .lgc { padding: 10px 28px 10px 10px; }
-    #c4-chips .lg { width: 50px; height: 50px; flex: none; border-radius: 12px; object-fit: cover; }
-    #c4-chips { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px; width: 960px; }
-    #c4-stage { margin-top: 30px; }
-    #c4-talks { margin-top: 18px; display: flex; gap: 18px; }
-    #c4-talks .lgc { padding: 10px 28px 10px 10px; }
-    #c4-talks .mic { width: 50px; height: 50px; flex: none; border-radius: 12px; display: grid; place-items: center; background: #26ecff; color: #031013; }
-    #c4-pk { left: 1760px; top: 70px; }
+    #c4-copy { position: absolute; left: 966px; top: 160px; width: 830px; }
+    #c4-name { margin-top: 8px; font-size: 176px; font-weight: 600; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #c4-handle { margin-top: 14px; display: flex; align-items: center; gap: 24px; }
+    #c4-ava { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #26ecff; }
+    #c4-hd { font-size: 74px; font-weight: 600; font-stretch: 110%; color: #26ecff; white-space: nowrap; }
+    #c4-founder { margin-top: 20px; font-size: 44px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    #c4-stats { position: absolute; left: 966px; bottom: 168px; width: 824px; display: flex; gap: 24px; }
+    .c4-st { padding: 36px 36px 32px; }
+    #c4-s1 { width: 382px; }
+    #c4-s2 { width: 418px; }
+    .c4-st .n { font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 112px; line-height: 0.8; letter-spacing: -0.02em; white-space: nowrap; }
+    .c4-st .l { margin-top: 24px; font-size: 44px; font-weight: 600; line-height: 1.16; white-space: nowrap; }
+    #c4-pk { left: 1764px; top: 60px; }
   </style>
   <div id="root" data-composition-id="c4" data-width="1920" data-height="1080">
     <div id="c4-all">
@@ -40,27 +35,16 @@
           <div id="c4-scan"></div>
         </div>
         <div class="br b1"></div><div class="br b2"></div><div class="br b3"></div><div class="br b4"></div>
-        <div class="tag" id="c4-rec"><div class="recdot" id="c4-dot"></div>REC</div>
       </div>
       <div id="c4-copy">
         <div class="kick" id="c4-kick">Who is filming</div>
         <div class="disp" id="c4-name">Matt Sim</div>
         <div id="c4-handle"><img id="c4-ava" src="assets/img/avatar.png" alt="" /><div class="disp" id="c4-hd">@RVAClassic</div></div>
-        <div id="c4-founder">Founder of <b>Operator Uplift</b> · <b>7,150+</b> accounts</div>
-        <div class="kick" id="c4-role">KOL / Content Creator</div>
-        <div id="c4-chips">
-          <div class="chip lgc" id="c4-c1"><img class="lg" src="assets/img/logos/binance.svg" alt="" />Binance</div>
-          <div class="chip lgc" id="c4-c2"><img class="lg" src="assets/img/logos/okx.svg" alt="" />OKX</div>
-          <div class="chip lgc" id="c4-c3"><img class="lg" src="assets/img/logos/toshibet.png" alt="" />Toshi.bet</div>
-          <div class="c4-br"></div>
-          <div class="chip lgc" id="c4-c4"><img class="lg" src="assets/img/logos/solflare.svg" alt="" />Solflare</div>
-          <div class="chip lgc" id="c4-c5"><img class="lg" src="assets/img/logos/kast.svg" alt="" />KAST</div>
-        </div>
-        <div class="kick" id="c4-stage">Main stage speaker · Dec 2026</div>
-        <div id="c4-talks">
-          <div class="chip lgc" id="c4-t1"><span class="mic">{{ICON:mic:30:}}</span>AI Tinkerers</div>
-          <div class="chip lgc" id="c4-t2"><span class="mic">{{ICON:mic:30:}}</span>SpaceX &amp; GrokBot</div>
-        </div>
+        <div id="c4-founder">Founder of Operator Uplift</div>
+      </div>
+      <div id="c4-stats">
+        <div class="card c4-st" id="c4-s1"><div class="n"><span id="c4-n1">900</span>+</div><div class="l">events in<br />one year</div></div>
+        <div class="card c4-st" id="c4-s2"><div class="n" id="c4-n2">20</div><div class="l">hackathon<br />prize finishes</div></div>
       </div>
       <div class="clu" id="c4-pk"></div>
     </div>
@@ -70,18 +54,16 @@
       const tl = gsap.timeline({ paused: true });
       const $ = (id) => document.getElementById(id);
       const U = FX.U;
-      FX.cluster($("c4-pk"), FX.PK, 44, "p");
+      FX.cluster($("c4-pk"), FX.PK, 52, "p");
 
       tl.fromTo("#c4-photo", { x: -200, opacity: 0.3, rotation: -3 }, { x: 0, opacity: 1, rotation: 0, duration: 0.42, ease: "expo.out" }, 0);
       tl.fromTo("#c4-frame img", { scale: 1.0 }, { scale: 1.07, duration: 5.0, ease: "none", transformOrigin: "50% 40%" }, 0);
       tl.fromTo("#c4-photo .br", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out", stagger: 0.03 }, 0.1);
-      tl.fromTo("#c4-rec", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.25);
-      for (let k = 0; k < 9; k++) { tl.set("#c4-dot", { opacity: 1 }, k * 2 * U); tl.set("#c4-dot", { opacity: 0.2 }, k * 2 * U + U); }
 
       // the halftone resolves into the photo
-      tl.fromTo("#c4-color", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }, 4 * U - 0.08);
-      tl.fromTo("#c4-scan", { y: 600, opacity: 1 }, { y: -10, duration: 0.5, ease: "power3.inOut" }, 4 * U - 0.08);
-      tl.to("#c4-scan", { opacity: 0, duration: 0.1, ease: "none" }, 4 * U + 0.38);
+      tl.fromTo("#c4-color", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.inOut" }, 2 * U - 0.08);
+      tl.fromTo("#c4-scan", { y: 744, opacity: 1 }, { y: -10, duration: 0.5, ease: "power3.inOut" }, 2 * U - 0.08);
+      tl.to("#c4-scan", { opacity: 0, duration: 0.1, ease: "none" }, 2 * U + 0.38);
 
       const kc = FX.chars($("c4-kick"));
       tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.014 }, 0.05);
@@ -90,23 +72,15 @@
       tl.fromTo("#c4-ava", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)" }, 3 * U - 0.04);
       const hd = FX.chars($("c4-hd"));
       tl.fromTo(hd, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.024 }, 3 * U);
-      tl.fromTo("#c4-founder", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 5 * U - 0.03);
-      [12, 14, 16].forEach((k) => tl.fromTo("#c4-chips .lg", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "power3.out", stagger: 0.03, immediateRender: false }, k * U));
+      tl.fromTo("#c4-founder", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 4 * U - 0.03);
 
-      // the title, then one brand per eighth into the stabs
-      const rc = FX.chars($("c4-role"));
-      tl.fromTo(rc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.012 }, 6 * U - 0.03);
-      [7, 8, 9, 10, 11].forEach((k, i) => {
-        tl.fromTo("#c4-c" + (i + 1), { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2)" }, k * U - 0.03);
+      // two figures, then they hold for the rest of the scene
+      [[6, "#c4-s1", "c4-n1", 900], [8, "#c4-s2", "c4-n2", 20]].forEach(([k, id, n, v]) => {
+        tl.fromTo(id, { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.8)" }, k * U - 0.03);
+        FX.count(tl, $(n), 0, v, k * U, 0.7, null, "expo.out");
       });
-      // then the two December main stages, from the next stab
-      const sc = FX.chars($("c4-stage"));
-      tl.fromTo(sc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.012 }, 12 * U - 0.03);
-      [13, 14].forEach((k, i) => {
-        tl.fromTo("#c4-t" + (i + 1), { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2)" }, k * U - 0.03);
-      });
-      tl.fromTo("#c4-talks .mic", { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "power3.out", stagger: 0.03, immediateRender: false }, 16 * U);
-      FX.pixels(tl, "#c4-pk .px", 10 * U, 0.05);
+      [[12, "#c4-s1", "#26ecff"], [14, "#c4-s2", "#ff0062"]].forEach(([k, id, c]) => tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: c, duration: 0.12, ease: "none", immediateRender: false }, k * U));
+      FX.pixels(tl, "#c4-pk .px", 6 * U, 0.05);
 
       window.__timelines["c4"] = tl;
     })();

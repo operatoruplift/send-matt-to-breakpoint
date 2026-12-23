@@ -1,13 +1,14 @@
 /* Shared motion toolkit for the Consensus reel. Every value is a function of timeline time. */
 (function () {
   "use strict";
-  var GRID = {"songStart": 1.9805, "eighth": 0.280421, "hits": [2.0, 6.4867, 10.6931, 14.8994, 19.947, 24.4337, 29.4813, 33.4072, 37.6135, 38.4547, 42.9415, 47.4282, 51.3541], "duration": 55.0};
+  var GRID = {"songStart": 1.9805, "eighth": 0.280421, "hits": [2.0, 6.4867, 10.6931, 14.8994, 19.947, 24.4337, 29.4813, 33.4072, 37.6135, 42.6611, 47.1478, 52.1954, 56.1213, 60.3276, 61.1688, 65.6556, 70.1423, 74.0682], "duration": 77.7};
   var U = GRID.eighth;               // one eighth note of Pop It (106.98 BPM)
-  var H = GRID.hits;                 // the 13 hits: every loud bar entry, in video seconds
+  var H = GRID.hits;                 // the 18 hits: every loud bar entry, in video seconds (13 and 14 are a double hit)
   function hit(i) { return H[i]; }
   function e8(i, k) { return H[i] + k * U; }   // k eighths after hit i
   var END = GRID.duration;
-  var CUT = { c0: 0, c1: H[0], c2: H[1], c3: H[2], c4: H[3], c5: H[4], c6: H[5], c7: H[6], c8: H[7], c9: H[8], c10: H[10], c11: H[11], c12: H[12], end: END };
+  // Each scene starts on a hit. Packages (c13) run through three of them, the end card (c15) through two.
+  var CUT = { c0: 0, c1: H[0], c2: H[1], c3: H[2], c4: H[3], c5: H[4], c6: H[5], c7: H[6], c8: H[7], c9: H[8], c10: H[9], c11: H[10], c12: H[11], c13: H[12], c14: H[15], c15: H[16], end: END };
 
   function rng(seed) {
     var a = seed | 0;
@@ -68,7 +69,7 @@
       var d = document.createElement("div");
       d.className = "px " + cls;
       d.style.left = c[0] * size + "px"; d.style.top = c[1] * size + "px";
-      d.style.width = size + "px"; d.style.height = size + "px";
+      d.style.width = d.style.height = size + 0.6 + "px";
       el.appendChild(d); out.push(d);
     });
     return out;

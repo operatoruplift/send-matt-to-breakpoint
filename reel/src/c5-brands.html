@@ -1,0 +1,59 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c5-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c5-kick { position: absolute; left: 0; top: 176px; width: 1920px; text-align: center; font-size: 46px; }
+    #c5-head { position: absolute; left: 0; top: 246px; width: 1920px; text-align: center; font-size: 140px; font-weight: 600; font-stretch: 112%; letter-spacing: -0.02em; white-space: nowrap; }
+    #c5-row { position: absolute; left: 130px; top: 500px; width: 1660px; display: flex; gap: 25px; }
+    .c5-t { width: 312px; height: 376px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+    .c5-t img { width: 184px; height: 184px; border-radius: 42px; object-fit: cover; }
+    .c5-t div { font-size: 50px; font-weight: 700; line-height: 1; }
+    #c5-cy { left: 0; top: 150px; }
+    #c5-pk { left: 1764px; top: 190px; }
+  </style>
+  <div id="root" data-composition-id="c5" data-width="1920" data-height="1080">
+    <div id="c5-all">
+      <div class="kick" id="c5-kick">KOL / Content Creator</div>
+      <div class="disp" id="c5-head">Brands I work with</div>
+      <div id="c5-row">
+        <div class="card c5-t" id="c5-1"><img src="assets/img/logos/binance.svg" alt="" /><div>Binance</div></div>
+        <div class="card c5-t" id="c5-2"><img src="assets/img/logos/okx.svg" alt="" /><div>OKX</div></div>
+        <div class="card c5-t" id="c5-3"><img src="assets/img/logos/toshibet.png" alt="" /><div>Toshi.bet</div></div>
+        <div class="card c5-t" id="c5-4"><img src="assets/img/logos/solflare.svg" alt="" /><div>Solflare</div></div>
+        <div class="card c5-t" id="c5-5"><img src="assets/img/logos/kast.svg" alt="" /><div>KAST</div></div>
+      </div>
+      <div class="clu" id="c5-cy"></div>
+      <div class="clu" id="c5-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c5-cy"), FX.CY, 52, "c");
+      FX.cluster($("c5-pk"), FX.PK, 52, "p");
+
+      const kc = FX.chars($("c5-kick"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.012 }, 0.02);
+      const hw = FX.words($("c5-head"));
+      tl.fromTo(hw, { opacity: 0, y: 70, scale: 1.15, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out", stagger: 0.05 }, 0);
+      FX.shake(tl, "#c5-head", 0.02, { amp: 14, dur: 0.3, seed: 15 });
+      // one brand per eighth
+      [2, 3, 4, 5, 6].forEach((k, i) => {
+        const id = "#c5-" + (i + 1);
+        tl.fromTo(id, { opacity: 0, y: 120, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, k * U - 0.03);
+      });
+      // then each logo gets its own stab while the row holds
+      [9, 10, 11, 12, 13].forEach((k, i) => {
+        const id = "#c5-" + (i + 1);
+        tl.fromTo(id + " img", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, k * U);
+        tl.fromTo(id, { borderColor: "#26ecff" }, { borderColor: "#2a3236", duration: 0.5, ease: "power2.out", immediateRender: false }, k * U);
+      });
+      FX.pixels(tl, "#c5-cy .px", 0.04, 0.04);
+      FX.pixels(tl, "#c5-pk .px", 6 * U, 0.04);
+
+      window.__timelines["c5"] = tl;
+    })();
+  </script>
+</template>

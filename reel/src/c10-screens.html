@@ -1,0 +1,52 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c10-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c10-head { position: absolute; left: 0; top: 62px; width: 1920px; text-align: center; font-size: 112px; font-weight: 600; font-stretch: 110%; letter-spacing: -0.02em; line-height: 1.04; white-space: nowrap; }
+    #c10-h2 { color: #26ecff; }
+    #c10-row { position: absolute; left: 130px; top: 336px; width: 1660px; display: flex; gap: 32px; }
+    .c10-p { width: 532px; }
+    .c10-f { position: relative; width: 532px; height: 500px; border-radius: 22px; overflow: hidden; background: #0c1012; border: 4px solid #2a3236; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); }
+    .c10-f img, .c10-f video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #c10-f2 video { left: auto; right: -2px; top: -86px; width: auto; height: 610px; }
+    #c10-f3 img { object-position: 50% 78%; opacity: 0; }
+    .c10-p .l { position: relative; z-index: 1; margin-top: 28px; text-align: center; font-family: "ArchivoV", sans-serif; font-stretch: 108%; font-weight: 600; font-size: 57px; line-height: 1; white-space: nowrap; }
+    #c10-src { position: absolute; left: 0; top: 966px; width: 1920px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="c10" data-width="1920" data-height="1080">
+    <div id="c10-all">
+      <div id="c10-head"><div class="disp" id="c10-h1" style="line-height: inherit">When I compete,</div><div class="disp" id="c10-h2" style="line-height: inherit">my jersey is on screen.</div></div>
+      <div id="c10-row">
+        <div class="c10-p" id="c10-1"><div class="c10-f" id="c10-f1"><img src="assets/img/aster-screens.jpg" alt="The Aster Open Qualifier stage and its LED wall" /></div><div class="l">At the venue</div></div>
+        <div class="c10-p" id="c10-2"><div class="c10-f" id="c10-f2"><video id="c10v1" class="clip" data-start="1.05" data-duration="3.4367" data-media-start="1.21" src="assets/footage/aster-broadcast.mp4" muted playsinline></video></div><div class="l">On the live stream</div></div>
+        <div class="c10-p" id="c10-3"><div class="c10-f" id="c10-f3"><video id="c10v2" class="clip" data-start="1.5423" data-duration="1.8227" data-media-start="0" src="assets/footage/aster-clip.mp4" muted playsinline></video><img src="assets/img/aster-card.jpg" alt="Matt Sim's player card in Aster's video" /></div><div class="l">In the clips</div></div>
+      </div>
+      <div class="note" id="c10-src">Clips via @Aster_DEX</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+
+      const w1 = FX.words($("c10-h1"));
+      tl.fromTo(w1, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out", stagger: 0.05 }, 0);
+      const w2 = FX.words($("c10-h2"));
+      tl.fromTo(w2, { opacity: 0, y: 60, scale: 1.15, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.05 }, U);
+      // three places the jersey shows up, one per beat
+      [2, 4, 6].forEach((k, i) => {
+        const id = "#c10-" + (i + 1);
+        tl.fromTo(id, { opacity: 0, y: 160, rotation: [-4, 0, 4][i] }, { opacity: 1, y: 0, rotation: 0, duration: 0.42, ease: "expo.out" }, k * U - 0.03);
+        tl.fromTo(id + " .l", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, k * U + 0.1);
+        tl.fromTo("#c10-f" + (i + 1), { borderColor: "#2a3236" }, { borderColor: ["#26ecff", "#ff0062", "#fbe072"][i], duration: 0.12, ease: "none", immediateRender: false }, (9 + i) * U);
+      });
+      tl.fromTo("#c10-f1 img", { scale: 1.0 }, { scale: 1.08, duration: 4.4, ease: "none", transformOrigin: "70% 60%" }, 0);
+      tl.fromTo("#c10-f3 img", { scale: 1.0 }, { scale: 1.08, duration: 4.4, ease: "none", transformOrigin: "50% 40%" }, 0);
+      tl.set("#c10-f3 img", { opacity: 1 }, 12 * U);   // the clip cuts to the player card
+      tl.fromTo("#c10-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 7 * U);
+
+      window.__timelines["c10"] = tl;
+    })();
+  </script>
+</template>
