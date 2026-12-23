@@ -1,0 +1,11 @@
+# Everything here is made by build/setup.sh, build/assemble.py or a render.
+node_modules/
+out/
+film/.hyperframes/
+film/renders/
+film/assets/audio/
+film/assets/fonts/
+film/assets/footage/
+film/compositions/c*.html
+film/lib/gsap.min.js
+film/lib/three.module.min.js

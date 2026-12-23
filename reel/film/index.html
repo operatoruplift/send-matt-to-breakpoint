@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>RVAClassic at Consensus Hong Kong 2027</title>
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/fx.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.0" data-width="1920" data-height="1080">
+      <div id="world" data-composition-id="world" data-composition-src="compositions/world.html" data-start="0" data-duration="55.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="c0" data-composition-id="c0" data-composition-src="compositions/c0-open.html" data-start="0.0000" data-duration="2.0000" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c1" data-composition-id="c1" data-composition-src="compositions/c1-slam.html" data-start="2.0000" data-duration="4.4867" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c2" data-composition-id="c2" data-composition-src="compositions/c2-floor.html" data-start="6.4867" data-duration="4.2064" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c3" data-composition-id="c3" data-composition-src="compositions/c3-event.html" data-start="10.6931" data-duration="4.2063" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c4" data-composition-id="c4" data-composition-src="compositions/c4-who.html" data-start="14.8994" data-duration="5.0476" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c5" data-composition-id="c5" data-composition-src="compositions/c5-x.html" data-start="19.9470" data-duration="4.4867" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c6" data-composition-id="c6" data-composition-src="compositions/c6-record.html" data-start="24.4337" data-duration="5.0476" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c7" data-composition-id="c7" data-composition-src="compositions/c7-tiktok.html" data-start="29.4813" data-duration="3.9259" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c8" data-composition-id="c8" data-composition-src="compositions/c8-recap.html" data-start="33.4072" data-duration="4.2063" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c9" data-composition-id="c9" data-composition-src="compositions/c9-packages.html" data-start="37.6135" data-duration="5.3280" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c10" data-composition-id="c10" data-composition-src="compositions/c10-ask.html" data-start="42.9415" data-duration="4.4867" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c11" data-composition-id="c11" data-composition-src="compositions/c11-steps.html" data-start="47.4282" data-duration="3.9259" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c12" data-composition-id="c12" data-composition-src="compositions/c12-end.html" data-start="51.3541" data-duration="3.6459" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="fx" data-composition-id="fx" data-composition-src="compositions/c99-fx.html" data-start="0" data-duration="55.0" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:50"></div>
+      <!-- The finished mix (song bed and six whooshes), taken from the published reel. See ../README.md, "The music". -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="55.0" data-track-index="8" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

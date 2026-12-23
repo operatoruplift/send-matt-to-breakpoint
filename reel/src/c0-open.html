@@ -1,0 +1,74 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c0-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c0-rec { left: 92px; top: 86px; }
+    #c0-tc { min-width: 196px; }
+    #c0-tr { position: absolute; right: 92px; top: 92px; font-family: "JBMono", monospace; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.82); text-align: right; line-height: 1.5; }
+    #c0-kick { position: absolute; left: 0; top: 168px; width: 1920px; text-align: center; font-size: 28px; }
+    #c0-kick .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #ff0062; margin-right: 16px; vertical-align: 3px; }
+    #c0-line { position: absolute; left: 968px; top: 532px; width: 250px; height: 2px; background: #fff; transform-origin: 0 50%; }
+    #c0-label { position: absolute; left: 1196px; top: 300px; }
+    #c0-hk { font-size: 92px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+    #c0-ll { margin-top: 14px; font-family: "JBMono", monospace; font-weight: 700; font-size: 30px; letter-spacing: 0.06em; color: #26ecff; white-space: nowrap; }
+    #c0-date { position: absolute; left: 0; top: 860px; width: 1920px; text-align: center; font-family: "JBMono", monospace; font-weight: 800; font-size: 34px; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.9); }
+    #c0-cy { left: 0; top: 420px; }
+    #c0-pk { left: 1700px; top: 800px; }
+  </style>
+  <div id="root" data-composition-id="c0" data-width="1920" data-height="1080">
+    <div id="c0-all">
+      <div class="vf"><div class="br b1"></div><div class="br b2"></div><div class="br b3"></div><div class="br b4"></div></div>
+      <div class="tag" id="c0-rec"><div class="recdot" id="c0-dot"></div>REC <span id="c0-tc">00:00:00:00</span></div>
+      <div id="c0-tr">HKCEC<br />HONG KONG</div>
+      <div class="kick" id="c0-kick"><span class="dot"></span><span id="c0-kt">Independent creator page · Filming 1 to 3 Feb</span></div>
+      <div id="c0-line"></div>
+      <div id="c0-label">
+        <div class="disp" id="c0-hk">Hong Kong</div>
+        <div id="c0-ll">22.28° N · 114.16° E</div>
+      </div>
+      <div id="c0-date">01—03 · 02 · 2027</div>
+      <div class="clu" id="c0-cy"></div>
+      <div class="clu" id="c0-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const D = FX.H[0];
+      FX.timecode(tl, $("c0-tc"), 0, D);
+      const cy = FX.cluster($("c0-cy"), FX.CY, 44, "c");
+      const pk = FX.cluster($("c0-pk"), FX.PK, 44, "p");
+
+      // brackets snap in on the first ad-lib
+      tl.fromTo("#c0-all .br", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.025, immediateRender: false }, 0.28);
+      tl.set("#c0-all .br", { opacity: 0 }, 0);
+      tl.fromTo("#c0-rec", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.fromTo("#c0-tr", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.32);
+      for (let k = 0; k < 4; k++) { tl.set("#c0-dot", { opacity: 1 }, k * 0.5); tl.set("#c0-dot", { opacity: 0.2 }, k * 0.5 + 0.25); }
+
+      // the kicker types on the second ad-lib
+      const kc = FX.chars($("c0-kt"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.007 }, 0.3);
+      tl.fromTo("#c0-kick .dot", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 0.3);
+
+      // the globe locks (world layer) at 1.2: the callout draws out from the pin
+      tl.set("#c0-line", { rotation: -28, scaleX: 0 }, 0);
+      tl.to("#c0-line", { scaleX: 1, duration: 0.24, ease: "power3.out" }, 1.2);
+      const hk = FX.chars($("c0-hk"));
+      tl.fromTo(hk, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out", stagger: 0.022 }, 1.3);
+      const ll = FX.chars($("c0-ll"));
+      tl.fromTo(ll, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.01 }, 1.3);
+      const dt = FX.chars($("c0-date"));
+      tl.fromTo(dt, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", stagger: 0.012 }, 0.95);
+
+      FX.pixels(tl, "#c0-cy .px", 0.9, 0.05);
+      FX.pixels(tl, "#c0-pk .px", 1.45, 0.05);
+
+      // everything is pulled into the pin just before the hit
+      tl.to("#c0-all", { scale: 0.86, opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power3.in", transformOrigin: "960px 540px" }, D - 0.22);
+
+      window.__timelines["c0"] = tl;
+    })();
+  </script>
+</template>

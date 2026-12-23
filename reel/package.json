@@ -1,0 +1,12 @@
+{
+  "name": "consensus-reel",
+  "private": true,
+  "description": "Pinned libraries for the Consensus Hong Kong reel. build/setup.sh copies what the film needs into film/.",
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "gsap": "3.13.0",
+    "lucide-static": "0.544.0",
+    "three": "0.170.0"
+  }
+}

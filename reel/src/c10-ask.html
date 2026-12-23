@@ -1,0 +1,64 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c10-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c10-kick { position: absolute; left: 150px; top: 130px; }
+    #c10-eq { position: absolute; left: 150px; top: 190px; display: flex; align-items: center; gap: 30px; white-space: nowrap; }
+    .c10-term { text-align: left; }
+    .c10-term .t { font-size: 30px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+    .c10-term .v { font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 120px; line-height: 1; }
+    .c10-op { font-family: "ArchivoV", sans-serif; font-weight: 400; font-size: 100px; color: rgba(255, 255, 255, 0.5); margin-top: 36px; }
+    #c10-total { position: absolute; left: 140px; top: 380px; white-space: nowrap; }
+    #c10-tv { font-size: 330px; font-weight: 600; font-stretch: 115%; line-height: 0.95; letter-spacing: -0.03em; color: #26ecff; }
+    #c10-tl { margin-left: 30px; font-size: 76px; font-weight: 500; font-stretch: 110%; display: inline-block; vertical-align: 40px; }
+    #c10-terms { position: absolute; left: 150px; top: 790px; display: flex; gap: 22px; }
+    #c10-terms .chip { font-size: 34px; }
+    #c10-terms .ic { color: #26ecff; }
+    #c10-pk { left: 1730px; top: 110px; }
+  </style>
+  <div id="root" data-composition-id="c10" data-width="1920" data-height="1080">
+    <div id="c10-all">
+      <div class="kick" id="c10-kick">One of each</div>
+      <div id="c10-eq">
+        <div class="c10-term" id="c10-f"><div class="t">Feature</div><div class="v">$600</div></div>
+        <div class="c10-op" id="c10-plus">+</div>
+        <div class="c10-term" id="c10-s"><div class="t">Spotlight</div><div class="v">$300</div></div>
+        <div class="c10-op" id="c10-eqs">=</div>
+      </div>
+      <div id="c10-total"><span class="disp" id="c10-tv">$900</span><span class="disp" id="c10-tl">in total</span></div>
+      <div id="c10-terms">
+        <div class="chip" id="c10-t1">{{ICON:calendar-days:36:}}Filmed 1 to 3 Feb 2027</div>
+        <div class="chip" id="c10-t2">{{ICON:clock:36:}}Files within 72 hours</div>
+        <div class="chip" id="c10-t3">{{ICON:circle-check:36:}}Nothing posts until approved</div>
+      </div>
+      <div class="clu" id="c10-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c10-pk"), FX.PK, 46, "p");
+
+      const kc = FX.chars($("c10-kick"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.016 }, 0);
+      // the sum builds on eighths
+      [["#c10-f", 0], ["#c10-plus", 1], ["#c10-s", 2], ["#c10-eqs", 3]].forEach(([id, k]) => {
+        tl.fromTo(id, { opacity: 0, y: 70, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, k * U - 0.02);
+      });
+      tl.fromTo("#c10-tv", { opacity: 0, scale: 1.6, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out", transformOrigin: "0% 70%" }, 4 * U - 0.02);
+      FX.count(tl, $("c10-tv"), 0, 900, 4 * U - 0.02, 0.9, (v) => "$" + Math.round(v), "expo.out");
+      FX.shake(tl, "#c10-total", 4 * U, { amp: 20, dur: 0.36, seed: 51 });
+      tl.fromTo("#c10-tl", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 6 * U);
+      FX.pixels(tl, "#c10-pk .px", 4 * U, 0.04);
+
+      // the stop: three terms, one per stab
+      [8, 9, 10].forEach((k, i) => {
+        tl.fromTo("#c10-t" + (i + 1), { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2)" }, k * U - 0.03);
+      });
+
+      window.__timelines["c10"] = tl;
+    })();
+  </script>
+</template>
