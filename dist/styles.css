@@ -900,7 +900,7 @@ h1 {
   position: absolute;
   z-index: 3;
   left: 32px;
-  top: 30px;
+  bottom: 30px;
   align-items: center;
   gap: 9px;
   padding: 8px 14px 8px 12px;
@@ -1149,7 +1149,9 @@ h1 {
   .reel-corner.c2, .reel-corner.c4 { right: 10px; }
   .reel-corner.c1, .reel-corner.c2 { top: 10px; }
   .reel-corner.c3, .reel-corner.c4 { bottom: 10px; }
-  .reel-badge { left: 16px; top: 14px; padding: 6px 10px; font-size: 0.66rem; }
+  /* No room beside the date on a phone, and the heading above says the same thing. */
+  .is-custom .reel-badge { display: none; }
+  .reel-big { width: 58px; height: 58px; }
   .reel-ui { padding: 30px 10px 6px; }
   .reel-chapter { display: none; }
   .reel-btn { width: 36px; height: 36px; }
