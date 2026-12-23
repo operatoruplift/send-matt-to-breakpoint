@@ -20,8 +20,8 @@
       <div id="c11-head"><div class="disp" id="c11-h1" style="line-height: inherit">When I compete,</div><div class="disp" id="c11-h2" style="line-height: inherit">my jersey gets seen.</div></div>
       <div id="c11-row">
         <div class="c11-p" id="c11-1"><div class="c11-f" id="c11-f1"><img src="assets/img/aster-station.jpg" alt="Matt Sim in his jersey at a trading station on the main stage" /></div><div class="l">At the venue</div></div>
-        <div class="c11-p" id="c11-2"><div class="c11-f" id="c11-f2"><video id="c11v1" class="clip" data-start="1.05" data-duration="3.4367" data-media-start="1.21" src="assets/footage/aster-broadcast.mp4" muted playsinline></video></div><div class="l">On the live stream</div></div>
-        <div class="c11-p" id="c11-3"><div class="c11-f" id="c11-f3"><video id="c11v2" class="clip" data-start="1.5423" data-duration="1.8227" data-media-start="0" src="assets/footage/aster-clip.mp4" muted playsinline></video><img src="assets/img/aster-card.jpg" alt="Matt Sim's player card in Aster's video" /></div><div class="l">In the clips</div></div>
+        <div class="c11-p" id="c11-2"><div class="c11-f" id="c11-f2"><video id="c11v1" class="clip" data-start="0.5" data-duration="3.9867" data-media-start="0.66" src="assets/footage/aster-broadcast.mp4" muted playsinline></video></div><div class="l">On the live stream</div></div>
+        <div class="c11-p" id="c11-3"><div class="c11-f" id="c11-f3"><video id="c11v2" class="clip" data-start="1.075" data-duration="1.73" data-media-start="0" src="assets/footage/aster-clip.mp4" muted playsinline></video><img src="assets/img/aster-card.jpg" alt="Matt Sim's player card in Aster's video" /></div><div class="l">In the clips</div></div>
       </div>
       <div class="note" id="c11-src">Clips via @Aster_DEX</div>
     </div>
@@ -36,7 +36,7 @@
       tl.fromTo(w1, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out", stagger: 0.05 }, 0);
       const w2 = FX.words($("c11-h2"));
       tl.fromTo(w2, { opacity: 0, y: 60, scale: 1.15, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.05 }, U);
-      // three places the jersey shows up, one per drum
+      // three places the jersey shows up, one per drum; each clip starts just before its tile, so no tile is empty
       [0, 2, 4].forEach((k, i) => {
         const id = "#c11-" + (i + 1);
         tl.fromTo(id, { opacity: 0, y: 160, rotation: [-4, 0, 4][i] }, { opacity: 1, y: 0, rotation: 0, duration: 0.42, ease: "expo.out" }, Math.max(0.04, k * U - 0.03));
@@ -45,7 +45,7 @@
       });
       tl.fromTo("#c11-f1 img", { scale: 1.0 }, { scale: 1.06, duration: 4.4, ease: "none", transformOrigin: "30% 70%" }, 0);
       tl.fromTo("#c11-f3 img", { scale: 1.0 }, { scale: 1.08, duration: 4.4, ease: "none", transformOrigin: "50% 40%" }, 0);
-      tl.set("#c11-f3 img", { opacity: 1 }, 12 * U);   // the clip cuts to the player card
+      tl.set("#c11-f3 img", { opacity: 1 }, 10 * U);   // the clip cuts to the player card before its 1.73 seconds run out
       tl.fromTo("#c11-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 5 * U);
 
       window.__timelines["c11"] = tl;
