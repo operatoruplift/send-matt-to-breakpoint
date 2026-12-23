@@ -1,0 +1,59 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u4-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .u4-card { position: absolute; left: 72px; width: 936px; padding: 50px 52px 0; border-radius: 28px; }
+    #u4-a { top: 152px; height: 580px; border: 4px solid #26ecff; }
+    #u4-b { top: 768px; height: 668px; border: 4px solid #ff0062; }
+    .u4-card .kick { font-size: 64px; line-height: 1; letter-spacing: 0.08em; }
+    #u4-b .kick { color: #ff97b6; }
+    .u4-price { margin-top: 18px; height: 214px; display: flex; align-items: flex-start; white-space: nowrap; font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; }
+    .u4-price .cur { font-size: 120px; line-height: 1.1; color: #26ecff; }
+    #u4-b .u4-price .cur { color: #ff2d7a; }
+    .u4-price .amt { margin-left: 8px; font-size: 236px; line-height: 0.9; letter-spacing: -0.035em; }
+    .u4-li { display: flex; align-items: center; gap: 24px; margin-top: 20px; font-size: 56px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .u4-li .ic { flex: none; color: #26ecff; }
+    #u4-b .u4-li .ic { color: #ff2d7a; }
+    #u4-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="u4" data-width="1080" data-height="1920">
+    <div id="u4-all"><div class="safe">
+      <div class="card u4-card" id="u4-a">
+        <div class="kick">Spotlight</div>
+        <div class="u4-price"><span class="cur">$</span><span class="amt" id="u4-pa">300</span></div>
+        <div class="u4-li" id="u4-a1">{{ICON:video:60:}}<span>1 short video</span></div>
+        <div class="u4-li" id="u4-a2">{{ICON:send:60:}}<span>1 X post</span></div>
+      </div>
+      <div class="card u4-card" id="u4-b">
+        <div class="kick">Feature</div>
+        <div class="u4-price"><span class="cur">$</span><span class="amt" id="u4-pb">600</span></div>
+        <div class="u4-li" id="u4-b1">{{ICON:clapperboard:60:}}<span>2 short videos</span></div>
+        <div class="u4-li" id="u4-b2">{{ICON:list:60:}}<span>1 X thread or longer recap</span></div>
+        <div class="u4-li" id="u4-b3">{{ICON:megaphone:60:}}<span>A mention in my recap</span></div>
+      </div>
+    </div></div>
+    <div id="u4-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      const F = FX.H[4] - FX.H[3];   // Feature lands on the second of the double hit
+
+      tl.fromTo("#u4-a", { x: -1000, rotation: -7 }, { x: 0, rotation: 0, duration: 0.4, ease: "expo.out" }, 0);
+      FX.count(tl, $("u4-pa"), 0, 300, 0.02, 0.45, null, "expo.out");
+      FX.shake(tl, "#u4-all", 0.03, { amp: 16, dur: 0.28, seed: 41 });
+      [["#u4-a1", 1], ["#u4-a2", 2]].forEach(([id, k]) => tl.fromTo(id, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, k * U - 0.02));
+
+      tl.fromTo("#u4-b", { x: 1000, rotation: 7 }, { x: 0, rotation: 0, duration: 0.4, ease: "expo.out" }, F - 0.02);
+      FX.count(tl, $("u4-pb"), 0, 600, F, 0.5, null, "expo.out");
+      FX.shake(tl, "#u4-all", F + 0.03, { amp: 20, dur: 0.34, seed: 43 });
+      tl.fromTo("#u4-flash", { opacity: 0.28 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, F);
+      [["#u4-b1", 1], ["#u4-b2", 2], ["#u4-b3", 3]].forEach(([id, k]) => tl.fromTo(id, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, F + k * U - 0.02));
+      [["#u4-a", 11, "#26ecff"], ["#u4-b", 13, "#ff0062"]].forEach(([id, k, col]) => tl.fromTo(id, { borderColor: "#ffffff" }, { borderColor: col, duration: 0.35, ease: "power2.out", immediateRender: false }, k * U));
+
+      window.__timelines["u4"] = tl;
+    })();
+  </script>
+</template>

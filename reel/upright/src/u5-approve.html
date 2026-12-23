@@ -1,0 +1,43 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u5-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .u5-l { position: absolute; left: 68px; font-size: 144px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.028em; line-height: 1; white-space: nowrap; }
+    #u5-1 { top: 250px; } #u5-2 { top: 398px; } #u5-3 { top: 546px; color: #26ecff; }
+    #u5-files { position: absolute; left: 72px; top: 768px; width: 936px; height: 156px; padding: 0 44px; display: flex; align-items: center; gap: 30px; border-radius: 26px; background: #26ecff; color: #020a0a; font-size: 72px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.015em; white-space: nowrap; }
+    #u5-files .ic { flex: none; }
+    #u5-note { position: absolute; left: 72px; top: 976px; width: 936px; padding: 44px; display: flex; align-items: flex-start; gap: 30px; border-radius: 26px; border: 3px solid rgba(251, 224, 114, 0.6); background: rgba(12, 16, 18, 0.92); font-size: 58px; font-weight: 600; line-height: 1.26; }
+    #u5-note .ic { flex: none; margin-top: 2px; color: #fbe072; }
+    #u5-pk { left: 924px; top: 96px; }
+  </style>
+  <div id="root" data-composition-id="u5" data-width="1080" data-height="1920">
+    <div id="u5-all">
+      <div class="safe">
+      <div class="disp u5-l" id="u5-1">You approve</div>
+      <div class="disp u5-l" id="u5-2">it before</div>
+      <div class="disp u5-l" id="u5-3">it posts.</div>
+      <div class="disp" id="u5-files">{{ICON:timer:84:}}<span>Files within 72 hours</span></div>
+      <div id="u5-note">{{ICON:info:72:}}<span>Filming inside the venue needs CoinDesk’s written permission.</span></div>
+      </div>
+      <div class="clu" id="u5-pk"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("u5-pk"), FX.PK, 52, "p");
+
+      ["#u5-1", "#u5-2", "#u5-3"].forEach((id, i) => {
+        tl.fromTo(FX.words(document.querySelector(id)), { opacity: 0, y: 70, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.04 }, 0.02 + i * U * 0.6);
+      });
+      tl.fromTo("#u5-files", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" }, 3 * U - 0.02);
+      tl.fromTo("#u5-note", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 4 * U - 0.02);
+      FX.pixels(tl, "#u5-pk .px", 4 * U, 0.04);
+      [11, 13].forEach((k) => tl.fromTo("#u5-files .ic", { scale: 1.2 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false, transformOrigin: "50% 50%" }, k * U));
+
+      window.__timelines["u5"] = tl;
+    })();
+  </script>
+</template>

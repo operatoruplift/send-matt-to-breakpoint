@@ -1,0 +1,67 @@
+<template>
+  <style>
+{{BASECSS}}
+    #c2-all { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #c2-kick { position: absolute; left: 130px; top: 262px; font-size: 56px; }
+    .c2-l { position: absolute; left: 126px; font-size: 114px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #c2-1 { top: 382px; } #c2-2 { top: 530px; } #c2-3 { top: 678px; color: #26ecff; }
+    /* A drawn example of the finished post. The words in it are the example's, not a quote. */
+    #c2-post { position: absolute; left: 1130px; top: 66px; width: 660px; height: 948px; padding: 34px; border-radius: 34px; }
+    #c2-by { display: flex; align-items: center; gap: 22px; height: 92px; }
+    #c2-by img { width: 92px; height: 92px; border-radius: 50%; }
+    #c2-by b { display: block; font-size: 42px; font-weight: 800; line-height: 1.1; }
+    #c2-by span { display: block; margin-top: 4px; font-size: 34px; font-weight: 500; line-height: 1.1; color: rgba(255, 255, 255, 0.72); }
+    #c2-by .gl { margin-left: auto; color: #fff; }
+    #c2-tx { margin-top: 24px; font-size: 40px; font-weight: 500; line-height: 1.36; white-space: nowrap; }
+    #c2-tx i { display: inline-block; font-style: normal; font-weight: 800; padding: 0 14px; border-radius: 12px; background: #26ecff; color: #020a0a; }
+    #c2-film { position: absolute; left: 34px; top: 290px; width: 586px; height: 618px; border-radius: 24px; overflow: hidden; background: #0c1012; }
+    #c2-pan { position: absolute; left: 0; top: 0; width: 586px; height: 618px; }
+    #c2-pan video { position: absolute; left: 0; top: -176px; width: 586px; height: 794px; object-fit: cover; }
+    #c2-bar { position: absolute; left: 24px; bottom: 24px; padding: 12px 24px; border-radius: 12px; background: #26ecff; color: #020a0a; font-weight: 800; font-size: 40px; line-height: 1.2; white-space: nowrap; }
+    #c2-cy { left: 0; top: 872px; }
+  </style>
+  <div id="root" data-composition-id="c2" data-width="1920" data-height="1080">
+    <div id="c2-all">
+      <div class="kick" id="c2-kick">What you get</div>
+      <div class="disp c2-l" id="c2-1">A short video,</div>
+      <div class="disp c2-l" id="c2-2">an X post,</div>
+      <div class="disp c2-l" id="c2-3">yours to repost.</div>
+      <div class="card" id="c2-post">
+        <div id="c2-by"><img src="assets/img/avatar.png" alt="" /><div><b>RVAClassic</b><span>@RVAClassic</span></div>{{GLYPH:x:46}}</div>
+        <div id="c2-tx">On the floor with <i>your brand</i><br />at Consensus Hong Kong</div>
+        <div id="c2-film">
+          <div id="c2-pan"><video id="c2v1" class="clip" data-start="0" data-duration="4.2063" data-media-start="0" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div>
+          <div id="c2-bar">Your brand</div>
+        </div>
+      </div>
+      <div class="clu" id="c2-cy"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      FX.cluster($("c2-cy"), FX.CY.slice(0, 4), 52, "c");
+
+      const kc = FX.chars($("c2-kick"));
+      tl.fromTo(kc, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.014 }, 0.02);
+      tl.fromTo("#c2-post", { x: 420, rotation: 7, opacity: 0.3 }, { x: 0, rotation: 0, opacity: 1, duration: 0.46, ease: "expo.out" }, 0);
+      tl.fromTo("#c2-pan", { scale: 1.0 }, { scale: 1.07, duration: 4.2, ease: "none", transformOrigin: "46% 62%" }, 0);
+
+      // one part of the package per beat, then they hold
+      [["#c2-1", 0], ["#c2-2", 2], ["#c2-3", 4]].forEach(([id, k]) => {
+        const w = FX.words(document.querySelector(id));
+        tl.fromTo(w, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.04 }, k * U + (k ? -0.02 : 0.02));
+      });
+
+      // the brand shows up twice in the example: in the words, then on the film
+      tl.fromTo("#c2-tx i", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2)" }, 2 * U - 0.02);
+      tl.fromTo("#c2-bar", { x: -340 }, { x: 0, duration: 0.4, ease: "expo.out" }, 4 * U - 0.02);
+      [10, 12].forEach((k) => tl.fromTo("#c2-bar", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false, transformOrigin: "0% 100%" }, k * U));
+      FX.pixels(tl, "#c2-cy .px", 6 * U, 0.04);
+
+      window.__timelines["c2"] = tl;
+    })();
+  </script>
+</template>

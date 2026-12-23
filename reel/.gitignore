@@ -9,3 +9,7 @@ film/assets/footage/
 film/compositions/c*.html
 film/lib/gsap.min.js
 film/lib/three.module.min.js
+upright/film/.hyperframes/
+upright/film/renders/
+upright/film/compositions/
+upright/film/lib/

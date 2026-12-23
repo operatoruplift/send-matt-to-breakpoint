@@ -1,0 +1,60 @@
+<template>
+  <style>
+{{BASECSS}}
+    #ufx-px, #ufx-flash, #ufx-grain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #ufx-px .q { position: absolute; width: 120px; height: 120px; transform: scale(0); }
+    #ufx-flash { background: #fff; opacity: 0; }
+    #ufx-grain { background-image: url("assets/img/grain.png"); background-size: 512px 512px; opacity: 0.06; mix-blend-mode: overlay; }
+  </style>
+  <div id="root" data-composition-id="ufx" data-width="1080" data-height="1920">
+    <div id="ufx-px"></div>
+    <div id="ufx-flash"></div>
+    <div id="ufx-grain"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const H = FX.H;
+      const flash = (t, a, d) => tl.fromTo("#ufx-flash", { opacity: a }, { opacity: 0, duration: d, ease: "power2.out", immediateRender: false }, t);
+      tl.set("#ufx-flash", { opacity: 0 }, 0);
+
+      // ---- the reel's pixel wipe, turned upright: squares sweep up from the bottom, and clear on the hit ----
+      const host = document.getElementById("ufx-px");
+      const COLS = 9, ROWS = 16, cells = [];
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const d = document.createElement("div");
+        d.className = "q"; d.style.left = c * 120 + "px"; d.style.top = r * 120 + "px";
+        host.appendChild(d); cells.push({ el: d, c, r });
+      }
+      tl.set(cells.map((o) => o.el), { scale: 0 }, 0);
+      // the song has a whoosh into each of these hits
+      [[1, 201], [3, 203], [5, 205]].forEach(([i, s]) => {
+        const h = H[i], rnd = FX.rng(s);
+        cells.forEach((o) => {
+          const k = (ROWS - 1 - o.r) / (ROWS - 1) + rnd() * 0.12 + (o.c % 2) * 0.02;
+          const p = rnd();
+          const col = p < 0.16 ? "#26ecff" : p < 0.25 ? "#d70052" : p < 0.27 ? "#ffffff" : "#000000";
+          const tin = h - 0.26 + k * 0.18, tout = h + 0.02 + k * 0.24;
+          tl.set(o.el, { backgroundColor: col }, tin - 0.001);
+          tl.fromTo(o.el, { scale: 0 }, { scale: 1.02, duration: 0.08, ease: "power2.out", immediateRender: false }, tin);
+          tl.fromTo(o.el, { scale: 1.02 }, { scale: 0, duration: 0.09, ease: "power2.in", immediateRender: false }, tout);
+        });
+      });
+
+      // ---- hard cuts ----
+      flash(H[0], 0.7, 0.34);
+      flash(H[2], 0.24, 0.2);
+      flash(H[6], 0.4, 0.26);
+
+      // film grain: a new offset every frame, from the frame number only
+      const g = document.getElementById("ufx-grain");
+      const o = { f: 0 };
+      tl.fromTo(o, { f: 0 }, { f: FX.END * 30, duration: FX.END, ease: "none", onUpdate: () => {
+        const n = Math.floor(o.f);
+        g.style.backgroundPosition = ((n * 7919) % 512) + "px " + ((n * 104729) % 512) + "px";
+      } }, 0);
+
+      window.__timelines["ufx"] = tl;
+    })();
+  </script>
+</template>

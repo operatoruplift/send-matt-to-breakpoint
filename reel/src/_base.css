@@ -31,4 +31,4 @@
       #root .chip { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 100px; border: 2px solid #2a3236; background: linear-gradient(180deg, #0c1012 0%, #151b1e 100%); font-weight: 600; font-size: 40px; line-height: 1.2; color: #fff; white-space: nowrap; }
       #root .chip .sq { width: 16px; height: 16px; background: #26ecff; flex: none; }
       #root .chip .sq.p { background: #ff0062; }
-      #root .note { font-family: "InterV", sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: rgba(255, 255, 255, 0.78); white-space: nowrap; }
+      #root .note { font-family: "InterV", sans-serif; font-weight: 600; font-size: 42px; line-height: 1.25; color: rgba(255, 255, 255, 0.78); white-space: nowrap; }

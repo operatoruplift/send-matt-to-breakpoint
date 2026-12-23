@@ -9,19 +9,20 @@ cp -r film/index.html film/compositions film/lib "$work/"
 for f in film/*.json; do [ -e "$f" ] && cp "$f" "$work/"; done
 ln -s "$PWD/film/assets" "$work/assets"
 python3 - "$work/compositions/c1-slam.html" <<'PY'
-import sys
+import re, sys
 p = sys.argv[1]; s = open(p, encoding="utf-8").read()
 for a, b in [
     ("</style>", """
     #c1-type { top: 72px; }
     #c1-l1, #c1-l2 { font-size: 176px; }
-    #c1-days { display: none; }
+    #c1-days, #c1-open { display: none; }
     #c1-film { top: 800px; font-size: 104px; letter-spacing: 0.04em; }
   </style>"""),
-    ("I film all three days</div>", "1 to 3 Feb 2027</div>"),
 ]:
     assert s.count(a) == 1, a
     s = s.replace(a, b)
+s, n = re.subn(r'(id="c1-film">).*?(</div>)', r"\g<1>1 to 3 Feb 2027\g<2>", s)
+assert n == 1, "the title scene has no #c1-film line"
 open(p, "w", encoding="utf-8").write(s)
 PY
 found=$(cd "$work" && npx --yes hyperframes@0.9.81 snapshot --at 5.8 2>&1 | grep -o '/[^ ]*snapshots/[0-9a-f-]*' | head -1)

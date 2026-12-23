@@ -12,7 +12,7 @@
     #c15-eq b { font-weight: 700; color: #26ecff; }
     #c15-ct { position: absolute; left: 0; top: 812px; width: 1920px; display: flex; justify-content: center; gap: 28px; }
     #c15-ct .gl { color: #fff; }
-    #c15-disc { position: absolute; left: 0; top: 968px; width: 1920px; text-align: center; font-size: 32px; }
+    #c15-disc { position: absolute; left: 0; top: 962px; width: 1920px; text-align: center; font-size: 38px; color: rgba(255, 255, 255, 0.84); }
     #c15-cy { left: 0; top: 330px; }
     #c15-pk { left: 1764px; top: 96px; }
     #c15-cursor { position: absolute; left: 0; top: 0; width: 76px; height: 76px; }
@@ -27,7 +27,7 @@
       <div class="disp" id="c15-hd">@RVACLASSIC</div>
       <div class="kick" id="c15-sub">Book your spot, 1 to 3 Feb 2027</div>
       <div id="c15-url"><div class="pill cyan" id="c15-pill">consensus.rvaclassic.xyz</div></div>
-      <div class="disp" id="c15-eq">Spotlight $300 + Feature $600 = <b>$900</b></div>
+      <div class="disp" id="c15-eq">Spotlight <b>$300</b> or Feature <b>$600</b></div>
       <div id="c15-ct">
         <div class="pill line" id="c15-x">{{GLYPH:x:40}}DM @RVAClassic</div>
         <div class="pill line" id="c15-tg">{{GLYPH:tg:40}}Telegram @operatoruplift</div>
@@ -70,6 +70,8 @@
       tl.to("#c15-pill", { scale: 1, duration: 0.4, ease: "back.out(3)" }, C + 0.02);
       tl.fromTo("#c15-pill", { backgroundColor: "#ffffff" }, { backgroundColor: "#26ecff", duration: 0.5, ease: "power2.out", immediateRender: false }, C);
       tl.set("#c15-ripple", { x: bx + 12, y: by + 8 }, 0);
+      // then it leaves, so nothing covers the address while people read it
+      tl.to("#c15-cursor", { x: 1700, y: 1130, duration: 0.7, ease: "power2.inOut" }, C + 0.9);
       tl.fromTo("#c15-ripple", { scale: 0.4, opacity: 1 }, { scale: 5, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, C);
 
       window.__timelines["c15"] = tl;

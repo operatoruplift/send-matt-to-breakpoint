@@ -48,18 +48,9 @@
         // the rotation that puts a longitude in the middle of the globe at time t, spin included
         var face = function (lon, t) { return lon - SPIN * Math.max(0, t - H[0]); };
 
-        // ---------- c0 cold open: the globe locks on Hong Kong, left of the callout ----------
-        S({ gX: 720, gY: 540, gR: 330, gA: 0, rI: 0, rX: 720, rY: 540, rOcc: 1, rLen: 420, gCell: 10, gTilt: -0.12, gRot: -1.1, glow: 0.3 }, 0);
-        T({ gA: 0.95 }, 0.05, 0.8, "power2.out");
-        T({ gRot: HK_LON, gTilt: -HK_LAT }, 0, 0.98, "power3.out");
-        T({ gR: 392 }, 0, 1.75, "power1.inOut");
-        T({ pin: 1 }, 0.84, 0.15, "power2.out");
-        [0.84, 1.12, 1.4].forEach(function (k) { tl.fromTo(P, { pinP: 0 }, { pinP: 1, duration: 0.42, ease: "power2.out", immediateRender: false }, k); });
-        T({ rI: 0.5 }, 0.2, 1.4, "power2.in");
-        T({ rI: 1.5, rLen: 640 }, 1.55, 0.45, "power3.in");
-        T({ rSpin: 0.4 }, 0, 2.0, "none");
-        // suck toward the pin just before the hit
-        T({ gR: 300, pin: 0 }, 1.8, 0.2, "power3.in");
+        // ---------- c0 the opening: the words and the footage own the frame, over a dim globe on the left ----------
+        S({ gX: 380, gY: 640, gR: 560, gA: 0.26, gCell: 11, gTilt: -HK_LAT, gRot: HK_LON - 0.5, rI: 0.35, rX: 380, rY: 640, rOcc: 1, rLen: 700, rFreq: 0.7, rSoft: 2.0, glow: 0.35, vig: 0.5, dust: 0.6 }, 0);
+        T({ gRot: HK_LON, gR: 600 }, 0, 2.0, "power1.inOut");
         T({ camZ: -80 }, 1.4, 0.6, "power3.in");
 
         // ---------- c1 the slam: a big globe behind the type ----------
@@ -70,7 +61,7 @@
         [3, 4, 5].forEach(function (k, i) { T({ rI: 0.85 - i * 0.05, rPk: i === 2 ? 0.6 : 0 }, e8(0, k) - 0.02, 0.06, "none"); T({ rI: 0.42 }, e8(0, k) + 0.05, k === 5 ? 0.4 : 0.2, "power2.out"); });
         T({ gR: 1700, gA: 0, camZ: 200 }, H[1] - 0.3, 0.3, "power3.in");
 
-        // ---------- c2 the floor: full-frame film, then the pitch over a dim globe ----------
+        // ---------- c2 what you get: a dim globe behind the example post ----------
         S({ gA: 0, rI: 0, rPk: 0, camZ: 0, gX: 1480, gY: 760, gR: 560, gTilt: -0.3, gRot: face(HK_LON, e8(1, 9)), glow: 0.35, vig: 0.55 }, H[1]);
         S({ rX: 1480, rY: 760, rLen: 800, rOcc: 1, rFreq: 0.8, rSoft: 2.0 }, e8(1, 3));
         T({ gA: 0.34 }, e8(1, 3), 0.6, "power2.out");
@@ -98,7 +89,7 @@
         T({ gY: 2170 }, H[4], 4.4, "power1.inOut");
         [9, 10, 11, 12, 13].forEach(function (k) { T({ rI: 0.8 }, e8(4, k) - 0.02, 0.05, "none"); T({ rI: 0.55 }, e8(4, k) + 0.04, 0.22, "power2.out"); });
 
-        // ---------- c6 phones: stage beams ----------
+        // ---------- c6 films for brands: stage beams ----------
         S({ gA: 0, rI: 0, rPk: 0, bI: 1.0, bAng: -0.24, dust: 1, vig: 0.6 }, H[5]);
         [0, 2, 4, 6, 8, 10, 12, 14].forEach(function (k, i) { T({ bAng: i % 2 ? -0.24 : 0.24 }, e8(5, k) - 0.05, 0.42, "power3.inOut"); });
         T({ bI: 0.55 }, e8(5, 8), 1.2, "power2.inOut");

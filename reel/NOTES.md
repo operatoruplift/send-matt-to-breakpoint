@@ -8,32 +8,49 @@
 
 | Time | Scene | Into it |
 | --- | --- | --- |
-| 0.00 | Cold open: viewfinder HUD, the halftone globe spins and locks on Hong Kong (22.28° N, 114.16° E) | — |
-| 2.00 | CONSENSUS / HONG KONG slam, three day tiles (Mon 1, Tue 2, Wed 3 Feb), “I film all three days” | white flash |
-| 6.49 | Shots from the last Consensus Hong Kong recap, then the film shrinks into a card over “Put your brand on the floor at Consensus Hong Kong.” | pixel wipe |
+| 0.00 | The opening: “Put your brand on this floor.” beside Matt on the floor of Consensus Hong Kong. All of it is on screen in the first frame, which is what people see in a chat before they press play | — |
+| 2.00 | CONSENSUS / HONG KONG slam, three day tiles (Mon 1, Tue 2, Wed 3 Feb), “Show floor open” under Tuesday and Wednesday, “A short video and an X post, from $300” | white flash |
+| 6.49 | What you get: “A short video, an X post, yours to repost.” beside a drawn example of the finished post, with “Your brand” in its words and on its film | pixel wipe |
 | 10.69 | Who walks that floor: 11,000 attendees, 122+ countries and regions, 62% senior leadership, over one slowed shot of the convention centre | flash cut |
 | 14.90 | Who is filming: Matt’s photo resolves from halftone, Founder of Operator Uplift, 900+ events in one year, 20 hackathon prize finishes | pixel wipe |
 | 19.95 | KOL / Content Creator: Binance, OKX, Toshi.bet, Solflare and KAST as app tiles | flash cut |
-| 24.43 | On TikTok: 175K+ views on three recent TikToks, then 62.5K, 66.4K and 46.6K, each on its own film | pixel wipe |
-| 29.48 | Coverage already shot: Consensus Hong Kong recap 29.3K, Interview Highlights 34.9K | flash cut |
+| 24.43 | Videos I made for brands: Photon, Solana Spaces, swap.io and Helm Trading. All four names stay up, and each lights as its film plays | pixel wipe |
+| 29.48 | Events I covered: Consensus Hong Kong, Binance Blockchain Week, Breakpoint London | flash cut |
 | 33.41 | @RVAClassic on X: 9,781 followers, the pinned post at 38,466 impressions | pixel wipe |
 | 37.61 | I compete, too: 3rd in Qualifier #2 of the Aster Open Qualifier on the main stage, then #1 in the Minara trading competition | flash cut |
-| 42.66 | My jersey is on screen: at the venue, on the live stream, in Aster’s own clips | flash cut |
+| 42.66 | When I compete, my jersey gets seen: at the venue, on the live stream, in the clips | flash cut |
 | 47.15 | Add-on, merch on camera: “Make it your logo.” I wear it, I unbox it, I post it | pixel wipe |
 | 52.20 | On stage and in the press: two main stage talks, four podcasts and interviews | flash cut |
-| 56.12 | Spotlight $300, Feature $600 on the hit at 60.33 s, $900 for one of each on the double hit at 61.17 s, then everything holds for four seconds | pixel wipe |
-| 65.66 | Four steps: pick, film, files within 72 hours, you approve | pixel wipe |
-| 70.14 | End card: @RVACLASSIC, the address, $900, DM and Telegram, disclaimer. The pointer clicks the address on the last hit | flash cut |
+| 56.12 | Spotlight $300, Feature $600 on the hit at 60.33 s, “You approve it before it posts” on the double hit at 61.17 s, then everything holds for four seconds | pixel wipe |
+| 65.66 | Three steps: pick, film, files within 72 hours. Under them, the venue’s rule: filming inside needs CoinDesk’s written permission | pixel wipe |
+| 70.14 | End card: @RVACLASSIC, the address, both prices, DM and Telegram, disclaimer. The pointer clicks the address on the last hit | flash cut |
+
+## The upright version
+
+32.27 s · 1080×1920 · its own seven scenes on eight of the same song’s hits. The sound is the reel’s first three bars, then its last ones; the join is at 14.90 s.
+
+| Time | Scene | Into it |
+| --- | --- | --- |
+| 0.00 | “Put your brand on this floor.” over Matt on the floor of Consensus Hong Kong, all of it in the first frame | — |
+| 2.00 | “A short video and an X post, from $300”, over the example post | white flash |
+| 6.49 | Videos I made for brands, two screens at once: Photon then swap.io, Solana Spaces then Helm Trading. Each stays for about two seconds | pixel wipe |
+| 10.69 | When I compete, my jersey is seen: the photo at the venue, the webcam in the live stream, Aster’s player card. “Add-on: your merch.” | flash cut |
+| 14.90 | Spotlight $300, then Feature $600 on the double hit at 15.74 s, and four and a half seconds to read them | pixel wipe |
+| 20.23 | You approve it before it posts. Files within 72 hours. Filming inside the venue needs CoinDesk’s written permission | pixel wipe |
+| 24.71 | End card: @RVAClassic, followers, the address, DM and Telegram, five brands, disclaimer. A tap lands on the address on the last hit | flash cut |
+
+- It is for sponsors who open a message or scroll TikTok on a phone, so it leads with the offer and the price, and leaves out attendance, results, talks and podcasts. The page has those.
+- The webcam in the live stream cuts Matt’s face in half in every frame there is. Here the picture is close on the jersey and the name label instead.
 
 ## Creative calls
 
 - The look is consensus.rvaclassic.xyz’s: black ground, the cyan halftone globe, Archivo wide at the site’s 110% stretch, gold kickers, pink and cyan pills, and the stacked-pixel clusters. The pixel wipe is that motif turned into the transition.
 - The five brand chips carry each brand’s own mark as an app-style tile: Binance and OKX from Simple Icons (CC0, the same marks the portfolio uses), Solflare’s app icon from solflare.com, KAST’s mark from kast.xyz, and Toshi.bet’s X profile picture, which Matt chose over the full logo because it is square like the others. Matt works with all five.
-- No CoinDesk or Consensus marks are drawn. “Consensus Hong Kong” is set in type, as the site does, and the end card keeps the site’s disclaimer.
-- Every number and line comes from the site, from Matt’s own TikToks (views read 21 Dec 2026) or, for attendance at the 2026 event, from the organizers’ release (linked in the README). “175K+” is the sum of 66.4K, 62.5K and 46.6K. “9,000+” is the sum of the views on the OKX unboxing (3,659) and giveaway (5,390) posts.
+- No CoinDesk or Consensus marks are drawn: they appear only on the signs in Matt’s own footage. “Consensus Hong Kong” is set in type, as the site does, and the end card keeps the site’s disclaimer.
+- Every number and line comes from the site or, for attendance at the 2026 event, from the organizers’ release (linked in the README). “9,000+” is the sum of the views on the OKX unboxing (3,659) and giveaway (5,390) posts.
 - The footage is Matt’s, with one exception: @Aster_DEX’s own clip of Matt at the tournament, credited on screen.
 - What a package does not include stays out of its scene. The tournament, talks and press are shown as things that have happened, merch is labelled an add-on, and nothing promises views or stage time in Hong Kong.
-- Each scene shows one idea and then holds, so its lines can be read before the cut. The film asks for about 24 characters a second, against 43 in the fifth cut, where the packages, the steps and the end card asked for about 70.
+- Each scene shows one idea and then holds, so its lines can be read before the cut. The film asks for about 24 characters a second, against 43 in the fifth cut, where the packages, the steps and the end card asked for about 70. The upright version asks for about 25.
 
 ## Measured
 
@@ -51,9 +68,22 @@
   - Pictures keep their signs, name plates and logos whole: the tournament’s big screen and the Breakpoint interview were both cut off by their tiles at first. In the live stream clip, the edge of the webcam’s own picture cuts Matt’s face, in every frame there is.
   - The mix was lengthened from the finished sound by `build/extend-sound.py`; the join is at 37.61 s, on a hit.
 - Wording, after the sixth cut (23 Dec 2026): the tournament scene names the qualifier, “Qualifier #2, on the main stage”, as the result board in Matt’s recap does, and no longer gives a prize pool.
+- Seventh cut (23 Dec 2026): a review of the film as a sponsor would see it. The length, the sound and every cut point stay the same.
+  - It opens on the show floor and the offer. It used to open on black, with the offer at 8 seconds and the first price at 56; now the price is on screen at 4 seconds.
+  - Videos made for Photon, Solana Spaces, swap.io and Helm Trading take the place of the TikTok view counts: they are what a sponsor is buying, and the packages promise posts on X, not TikTok.
+  - “I film all three days” is gone. The show floor is open on 2 and 3 February only, so those two days are marked instead.
+  - “Interview Highlights”, where Matt is the guest, is no longer shown as an event he covered.
+  - The venue’s filming rule is stated, beside an information icon: a tick could look like the permission is already in hand. $900 for one of each is gone, because it is the plain sum of the two prices.
+  - The tournament scene’s first picture shows the jersey. It was the big screen, without it.
+  - The Breakpoint picture in the events scene comes from a clip whose own frame cuts the sign; no frame of it shows the whole name, so the list beside it carries it.
+  - Small notes went from 34 to 42 px, for phones.
 
 ## Warnings kept on purpose
 
-- `composition_file_too_large`: one, for the length of `world.html`. It is one shader and its timeline, and is easier to follow in one piece.
-- `nested_media_start_basis_ambiguous`: clip times are scene-local, as intended. There are 22 of these.
-- `line_unread` on the HUD lines in the cold open and the floor scene (coordinates, REC, timecode): texture, not copy.
+Both films pass `hyperframes check` with no errors, and it finds no line that leaves too soon. What it still lists:
+
+- `composition_file_too_large`: for the length of `world.html`. It is one shader and its timeline, and is easier to follow in one piece.
+- `nested_media_start_basis_ambiguous`: clip times are scene-local, as intended. The reel has 9 of these.
+- One contrast warning in the reel, at 56.1 s: the pixel wipe is passing over the press heading in that frame.
+- Layout notes (`container_overflow`, `escaped_container`, `content_overlap`, `text_occluded`, `panel_out_of_canvas`): pictures and letters caught halfway through a move.
+- Safe-area warnings in the upright version: the checker uses the smaller area of a paid advertisement (see the README).

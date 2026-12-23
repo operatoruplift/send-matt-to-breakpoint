@@ -1,0 +1,76 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u6-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #u6-dim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: radial-gradient(ellipse 760px 900px at 50% 44%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.46) 62%, rgba(0, 0, 0, 0) 100%); }
+    #u6-ava { position: absolute; left: 430px; top: 150px; width: 220px; height: 220px; border-radius: 50%; border: 6px solid #26ecff; box-shadow: 0 0 0 12px rgba(38, 236, 255, 0.16); }
+    #u6-hd { position: absolute; left: 0; top: 408px; width: 1080px; text-align: center; font-size: 134px; font-weight: 600; font-stretch: 106%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #u6-fol { position: absolute; left: 0; top: 556px; width: 1080px; text-align: center; font-size: 50px; font-weight: 600; line-height: 1.2; color: rgba(255, 255, 255, 0.88); white-space: nowrap; }
+    #u6-url { position: absolute; left: 0; top: 656px; width: 1080px; display: flex; justify-content: center; }
+    #u6-url .pill { font-size: 68px; line-height: 1.1; padding: 34px 44px 38px; letter-spacing: -0.012em; }
+    #u6-ct { position: absolute; left: 0; top: 844px; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    #u6-ct .pill { font-size: 52px; padding: 18px 42px; }
+    #u6-ct .gl { color: #fff; }
+    #u6-bl { position: absolute; left: 0; top: 1096px; width: 1080px; text-align: center; font-size: 42px; letter-spacing: 0.08em; }
+    #u6-row { position: absolute; left: 0; top: 1168px; width: 1080px; display: flex; justify-content: center; gap: 34px; }
+    #u6-row img { width: 132px; height: 132px; border-radius: 32px; object-fit: cover; }
+    #u6-disc { position: absolute; left: 0; top: 1344px; width: 1080px; text-align: center; font-size: 42px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.84); }
+    #u6-cy { left: 0; top: 1560px; }
+    #u6-pk { left: 924px; top: 96px; }
+    #u6-ripple { position: absolute; left: 0; top: 0; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="u6" data-width="1080" data-height="1920">
+    <div id="u6-all">
+      <div id="u6-dim"></div>
+      <div class="clu" id="u6-cy"></div>
+      <div class="clu" id="u6-pk"></div>
+      <div class="safe">
+      <img id="u6-ava" src="assets/img/avatar.png" alt="RVAClassic avatar" />
+      <div class="disp" id="u6-hd">@RVAClassic</div>
+      <div id="u6-fol">9,781 followers on X, 21 Dec 2026</div>
+      <div id="u6-url"><div class="pill cyan" id="u6-pill">consensus.rvaclassic.xyz</div></div>
+      <div id="u6-ct">
+        <div class="pill line" id="u6-x">{{GLYPH:x:48}}DM @RVAClassic</div>
+        <div class="pill line" id="u6-tg">{{GLYPH:tg:50}}Telegram @operatoruplift</div>
+      </div>
+      <div class="kick" id="u6-bl">Brands I work with</div>
+      <div id="u6-row">
+        <img src="assets/img/logos/binance.svg" alt="Binance" /><img src="assets/img/logos/okx.svg" alt="OKX" /><img src="assets/img/logos/toshibet.png" alt="Toshi.bet" /><img src="assets/img/logos/solflare.svg" alt="Solflare" /><img src="assets/img/logos/kast.svg" alt="KAST" />
+      </div>
+      <div id="u6-disc">Independent. Not affiliated with<br />or endorsed by CoinDesk or Consensus.</div>
+      <div id="u6-ripple"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U;
+      const C = FX.H[7] - FX.H[6];   // the last hit of the song: a tap on the address
+      FX.cluster($("u6-cy"), FX.CY, 52, "c");
+      FX.cluster($("u6-pk"), FX.PK, 52, "p");
+
+      tl.fromTo("#u6-ava", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, 0);
+      const hd = FX.chars($("u6-hd"));
+      tl.fromTo(hd, { opacity: 0, scale: 2, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out", stagger: 0.018, transformOrigin: "50% 60%" }, 0.02);
+      tl.fromTo("#u6-fol", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 2 * U);
+      tl.fromTo("#u6-pill", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 3 * U - 0.02);
+      tl.fromTo("#u6-x", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(2)" }, 5 * U - 0.02);
+      tl.fromTo("#u6-tg", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.32, ease: "back.out(2)" }, 6 * U - 0.02);
+      tl.fromTo("#u6-bl", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 7 * U);
+      tl.fromTo("#u6-row img", { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.8)", stagger: U / 3 }, 7 * U - 0.02);
+      tl.fromTo("#u6-disc", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 0.3);
+      FX.pixels(tl, "#u6-cy .px", 0.05, 0.04);
+      FX.pixels(tl, "#u6-pk .px", 2 * U, 0.04);
+
+      tl.to("#u6-pill", { scale: 0.95, duration: 0.07, ease: "power2.out" }, C - 0.06);
+      tl.to("#u6-pill", { scale: 1, duration: 0.4, ease: "back.out(3)" }, C + 0.02);
+      tl.fromTo("#u6-pill", { backgroundColor: "#ffffff" }, { backgroundColor: "#26ecff", duration: 0.5, ease: "power2.out", immediateRender: false }, C);
+      tl.set("#u6-ripple", { x: 540, y: 730 }, 0);
+      tl.fromTo("#u6-ripple", { scale: 0.4, opacity: 1 }, { scale: 6, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, C);
+
+      window.__timelines["u6"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<template>
+  <style>
+{{BASECSS}}
+    #u0-all { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #u0-film { position: absolute; left: 0; top: -40px; width: 1080px; height: 1762px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 14%, rgba(0,0,0,0.6) 35%, #000 48%, #000 86%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 14%, rgba(0,0,0,0.6) 35%, #000 48%, #000 86%, rgba(0,0,0,0) 100%); }
+    #u0-pan, #u0-pan video { position: absolute; left: -155px; top: 0; width: 1300px; height: 1762px; }
+    #u0-pan video { left: 0; }
+    #u0-pan video { object-fit: cover; }
+    #u0-kick { position: absolute; left: 76px; top: 168px; font-size: 54px; letter-spacing: 0.08em; white-space: nowrap; }
+    #u0-h { position: absolute; left: 68px; top: 246px; font-size: 206px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.028em; line-height: 0.98; white-space: nowrap; text-shadow: 0 6px 40px rgba(0, 0, 0, 0.75); }
+    #u0-h div { line-height: inherit; }
+    #u0-h3 { color: #26ecff; }
+    #u0-who { left: 72px; top: 1424px; font-family: "InterV", sans-serif; font-size: 44px; letter-spacing: 0; }
+    #u0-pk { left: 924px; top: 96px; }
+    #u0-cy { left: 0; top: 1700px; }
+  </style>
+  <div id="root" data-composition-id="u0" data-width="1080" data-height="1920">
+    <div id="u0-all">
+      <div id="u0-film"><div id="u0-pan"><video id="u0v1" class="clip" data-start="0" data-duration="2" data-media-start="0.1" src="assets/footage/consensus-floor.mp4" muted playsinline></video></div></div>
+      <div class="safe">
+      <div class="kick" id="u0-kick">1 to 3 Feb 2027</div>
+      <div class="disp" id="u0-h"><div>Put your</div><div>brand on</div><div id="u0-h3">this floor.</div></div>
+      <div class="tag" id="u0-who">Matt Sim at Consensus Hong Kong</div>
+      </div>
+      <div class="clu" id="u0-pk"></div>
+      <div class="clu" id="u0-cy"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (id) => document.getElementById(id);
+      const U = FX.U, D = FX.H[0];
+      FX.cluster($("u0-pk"), FX.PK, 52, "p");
+      FX.cluster($("u0-cy"), FX.CY.slice(0, 4), 52, "c");
+
+      // Everything is on screen from the first frame: that frame is what people see in a chat before they press play.
+      tl.fromTo("#u0-pan", { scale: 1.0 }, { scale: 1.05, duration: D, ease: "none", transformOrigin: "50% 70%" }, 0);
+      tl.fromTo("#u0-h3", { x: 0 }, { x: 16, duration: 0.1, ease: "power2.out" }, 4 * U - 0.04);
+      tl.to("#u0-h3", { x: 0, duration: 0.4, ease: "elastic.out(1, 0.5)" }, 4 * U + 0.06);
+      tl.fromTo("#u0-h3", { color: "#ffffff" }, { color: "#26ecff", duration: 0.3, ease: "power2.out", immediateRender: false }, 4 * U);
+      tl.to("#u0-all", { scale: 1.12, filter: "blur(8px)", opacity: 0.2, duration: 0.16, ease: "power3.in", transformOrigin: "50% 62%" }, D - 0.16);
+
+      window.__timelines["u0"] = tl;
+    })();
+  </script>
+</template>
