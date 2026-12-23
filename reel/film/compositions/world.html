@@ -64,10 +64,10 @@
 
         // ---------- c1 the slam: a big globe behind the type ----------
         S({ gX: 960, gY: 620, gR: 560, gA: 0.42, gCell: 10, gTilt: -0.3, gRot: HK_LON - 0.25, rX: 960, rY: 560, rI: 2.6, rLen: 1100, rOcc: 1, rFreq: 0.6, rSoft: 1.6, camZ: 60, vig: 0.4, glow: 0.5, rPk: 0 }, H[0]);
-        T({ rI: 0.5 }, H[0], 1.0, "expo.out");
+        T({ rI: 0.5 }, H[0], 0.78, "expo.out");
         T({ camZ: 0 }, H[0], 1.2, "expo.out");
         T({ gR: 600 }, H[0], 0.8, "expo.out");
-        [3, 4, 5].forEach(function (k, i) { T({ rI: 0.85 - i * 0.05, rPk: i === 2 ? 0.6 : 0 }, e8(0, k) - 0.02, 0.06, "none"); T({ rI: 0.42 }, e8(0, k) + 0.05, 0.4, "power2.out"); });
+        [3, 4, 5].forEach(function (k, i) { T({ rI: 0.85 - i * 0.05, rPk: i === 2 ? 0.6 : 0 }, e8(0, k) - 0.02, 0.06, "none"); T({ rI: 0.42 }, e8(0, k) + 0.05, k === 5 ? 0.4 : 0.2, "power2.out"); });
         T({ gR: 1700, gA: 0, camZ: 200 }, H[1] - 0.3, 0.3, "power3.in");
 
         // ---------- c2 the floor: full-frame film, then the pitch over a dim globe ----------

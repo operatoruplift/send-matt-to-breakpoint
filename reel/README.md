@@ -1,6 +1,6 @@
 # The Consensus Hong Kong reel
 
-The source of the 55-second reel on [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz/). It is a [HyperFrames](https://github.com/heygen-com/hyperframes) film: HTML scenes animated with GSAP over a three.js globe, cut to the hits of YG's "Pop It". The site serves only the finished files in `dist/assets/reel/`; nothing in this folder is published.
+The source of the 78-second reel on [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz/). It is a [HyperFrames](https://github.com/heygen-com/hyperframes) film: HTML scenes animated with GSAP over a three.js globe, cut to the hits of YG's "Pop It". The site serves only the finished files in `dist/assets/reel/`; nothing in this folder is published.
 
 [NOTES.md](NOTES.md) has the scene list with timings, the design decisions and the history of each cut.
 
@@ -23,7 +23,7 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
 3. **Look at it.** This saves stills at the seconds you name, in `film/.hyperframes/`:
 
    ```bash
-   (cd film && npx --yes hyperframes@0.9.81 snapshot --at 23.9,29.2)
+   (cd film && npx --yes hyperframes@0.9.81 snapshot --at 23.9,46.8)
    ```
 
    Then let the checker look for cut-off text, low contrast and lines that leave too soon:
@@ -32,7 +32,7 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
    (cd film && npx --yes hyperframes@0.9.81 check)
    ```
 
-4. **Render.** About 15 minutes on four cores, and another five to encode. To try one scene first, add `--start 24.4 --end 29.6`.
+4. **Render.** About 25 minutes on four cores, and another seven to encode. To try one scene first, add `--start 42.6 --end 47.2`.
 
    ```bash
    (cd film && npx --yes hyperframes@0.9.81 render -q delivery -f 60 -w 4 -o ../out/reel.mp4)
@@ -44,7 +44,7 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
    bash build/encode.sh
    ```
 
-6. **Check that only your change changed.** Lists the seconds that differ from the published reel. Until a render from this project has been published, moments between 26.6 s and 29.5 s are always listed: the Minara card there was edited into the finished video, and this one moves up to a frame differently.
+6. **Check that only your change changed.** Lists the seconds that differ from the published reel.
 
    ```bash
    python3 build/compare.py
@@ -56,13 +56,18 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
 
 | Fact | File |
 |---|---|
-| Followers; the pinned post's impressions, likes and replies; the "Updated" date | `src/c5-x.html` |
-| Title, brands, main-stage talks, Operator Uplift's account count | `src/c4-who.html` |
-| Prize finishes, events, the two trading results | `src/c6-record.html` |
-| Views on the three latest TikToks, and their date | `src/c7-tiktok.html` |
-| Views on the Consensus recap and Interview Highlights | `src/c8-recap.html` |
-| Prices | `src/c9-packages.html`, `src/c10-ask.html`, `src/c11-steps.html`, `src/c12-end.html` |
-| Dates, venue, filming window | `src/c0-open.html`, `src/c1-slam.html`, `src/c3-event.html`, and `src/c9-packages.html` to `src/c12-end.html` |
+| Dates | `src/c0-open.html`, `src/c1-slam.html`, `src/c14-steps.html`, `src/c15-end.html` |
+| Attendance at the 2026 event, from [the organizers' release](https://investingnews.com/consensus-hong-kong-2026-concludes-with-11000-attendees-driving-the-global-dialogue-on-finance-and-digital-assets/) | `src/c3-room.html` |
+| Name, events in a year, prize finishes | `src/c4-who.html` |
+| Title and brands | `src/c5-brands.html` |
+| Views on the three TikToks, and their date | `src/c6-tiktok.html` |
+| Views on the Consensus recap and Interview Highlights | `src/c7-coverage.html` |
+| Followers, the pinned post's impressions, and their date | `src/c8-x.html` |
+| The two trading results | `src/c9-compete.html` |
+| Where a tournament jersey is seen | `src/c10-screens.html` |
+| Merch on camera, and the views on the OKX posts | `src/c11-merch.html` |
+| Talks, podcasts and interviews | `src/c12-press.html` |
+| Prices and what each package includes | `src/c13-packages.html`, `src/c15-end.html` |
 | When each scene starts | `film/index.html` |
 
 A number that counts up is written twice in its file: once as text, and once in the `FX.count` line that animates it. Change both.
@@ -75,15 +80,21 @@ A number that counts up is written twice in its file: once as text, and once in 
 | `film/index.html` | The film: which scene plays when, and the sound |
 | `film/compositions/world.html` | The globe, light rays and dust behind every scene |
 | `film/lib/fx.js` | The beat grid and the shared motion helpers |
-| `film/assets/img/` | Portrait, mark, film grain, globe map, brand tiles |
-| `footage/` | The five TikToks, as posted, with their sound removed |
-| `build/` | Setup, assembly, encoding and comparison scripts |
+| `film/assets/img/` | Portrait, mark, film grain, globe map, brand tiles, and the tournament, stage and press pictures |
+| `footage/` | Five TikToks, as posted, and four short cuts from other videos, all with their sound removed |
+| `build/` | Setup, assembly, sound, encoding and comparison scripts |
 
 ## The music
 
 The song has no separate copy here. `build/setup.sh` takes the finished sound from the published reel and `build/encode.sh` puts it back unchanged, so a change to the picture never touches it.
 
-Changing the timing or the music needs the song file again. The mix was made like this:
+The song file is lost, so new music needs it sent again. New timing can sometimes be made from the finished sound: the reel was 55 seconds until its sixth cut, and `build/extend-sound.py` made the longer mix by playing bars four to seven twice. Encode a new mix once, by naming it:
+
+```bash
+bash build/encode.sh out/reel.mp4 film/assets/audio/mix.wav
+```
+
+The 55-second mix was made like this:
 
 - **Song:** 55 seconds from 1.9805 s, through `volume=-3dB,alimiter=limit=0.84:attack=2:release=40:level=disabled,afade=t=in:st=0:d=0.02,afade=t=out:st=53.4:d=1.6`. It comes out at -14 LUFS.
 - **Whooshes:** the three from `build/whooshes.py`, in turn, at 28% volume, starting 0.34 s before the hits at 6.49, 14.90, 24.43, 33.41, 42.94 and 51.35 s and cut to half a second.
@@ -92,6 +103,10 @@ Changing the timing or the music needs the song file again. The mix was made lik
 ## Sources
 
 - **Footage:** Matt's own, from [@rvaclassic](https://www.tiktok.com/@rvaclassic): [Consensus Hong Kong recap](https://www.tiktok.com/t/ZTyK62ekQ/), [Interview Highlights](https://www.tiktok.com/t/ZTyK6YPv7/), [Nightshot](https://www.tiktok.com/@rvaclassic/video/7715856574576708877), [Night out](https://www.tiktok.com/@rvaclassic/video/7715856728549625101) and [Only possible on Solana](https://www.tiktok.com/@rvaclassic/video/7711753040448998670).
+  - `hkcec-slow.mp4` is the convention centre shot from the Consensus Hong Kong recap, slowed 3.5 times with motion interpolation.
+  - `aster-broadcast.mp4` and `aster-clip.mp4` are cut from Matt's [Binance Blockchain Week recap](https://x.com/RVAClassic/status/2130338609643602205). The second is @Aster_DEX's own clip of Matt, credited on screen.
+  - `okx-unboxing.mp4` is cut from Matt's [OKX Vietnam unboxing](https://x.com/RVAClassic/status/2133222838173888824).
+- **Pictures:** the tournament stills come from the same recap and from the photo on the sponsor page. The talk posters and the podcast and interview pictures are the ones on the sponsor page.
 - **Brand tiles:** Binance and OKX from [Simple Icons](https://simpleicons.org/), Solflare's app icon from solflare.com, KAST's mark from kast.xyz, and Toshi.bet's X profile picture. Each mark belongs to its owner.
 - **Globe map:** the earth specular map from the three.js examples (r170).
 - **Installed by setup:** GSAP, three.js, Lucide icons, Inter and JetBrains Mono, at the versions in `package.json`. Archivo comes from the site's own fonts.

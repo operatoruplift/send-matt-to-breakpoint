@@ -55,7 +55,7 @@
       tl.to("#c2-film", { scale: 0.52, x: 461, y: 64, borderRadius: 32, duration: 0.5, ease: "expo.inOut" }, G - 0.2);
       tl.to("#c2-frame", { borderWidth: 5, borderRadius: 32, duration: 0.4, ease: "power2.out" }, G);
       tl.to(["#c2-rec", "#c2-vf"], { opacity: 0, duration: 0.2, ease: "power2.in" }, G - 0.2);
-      tl.fromTo("#c2-cap", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, G + 0.36);
+      tl.fromTo("#c2-cap", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, G + 0.12);
       const w1 = FX.words($("c2-h1"));
       const w2 = FX.words($("c2-h2"));
       tl.fromTo(w1, { opacity: 0, y: 60, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out", stagger: 0.035 }, G + 0.12);

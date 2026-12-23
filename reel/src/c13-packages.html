@@ -68,7 +68,7 @@
       // the sum
       tl.fromTo("#c13-both", { opacity: 0, y: 260, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" }, B - 0.02);
       FX.count(tl, $("c13-bv"), 0, 900, B, 0.5, (v) => "$" + Math.round(v), "expo.out");
-      FX.shake(tl, "#c13-both", B + 0.05, { amp: 18, dur: 0.3, seed: 47 });
+      FX.shake(tl, "#c13-all", B + 0.05, { amp: 16, dur: 0.3, seed: 47 });
       tl.fromTo("#c13-flash", { opacity: 0.22 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, B);
       [27, 29].forEach((k) => tl.fromTo("#c13-bv", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false, transformOrigin: "100% 50%" }, k * U));
 
