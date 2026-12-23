@@ -113,6 +113,8 @@ A number that counts up is written twice in its file: once as text, and once in 
 
 The song has no separate copy here. `build/setup.sh` takes the finished sound from the published reel and `build/encode.sh` puts it back unchanged, so a change to the picture never touches it.
 
+Until the 82-second cut is on the site, the published reel still has the 78-second sound, with the skip in it. Make `mix.wav` with `build/extend-sound.py` instead (its first lines say how), then run `build/upright-sound.py`.
+
 The song file is lost, so new music needs it sent again. New timing can be made from the finished sound: the reel was 55 seconds until its sixth cut, and `build/extend-sound.py` made the longer mix by playing twelve bars twice. **Leave and come back a whole number of bars apart.** The seventh cut's join was half a beat out, and people heard the music skip. Encode a new mix once, by naming it:
 
 ```bash
