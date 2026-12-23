@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 in=${1:-out/reel.mp4}
 sound=../dist/assets/reel/consensus-reel-1080p.mp4
+mkdir -p out
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 

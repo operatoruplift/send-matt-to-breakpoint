@@ -32,7 +32,7 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
    (cd film && npx --yes hyperframes@0.9.81 check)
    ```
 
-4. **Render.** About 12 minutes on four cores. To try one scene first, add `--start 24.4 --end 29.6`.
+4. **Render.** About 15 minutes on four cores, and another five to encode. To try one scene first, add `--start 24.4 --end 29.6`.
 
    ```bash
    (cd film && npx --yes hyperframes@0.9.81 render -q delivery -f 60 -w 4 -o ../out/reel.mp4)
@@ -44,7 +44,7 @@ Needs Node, Python 3 and ffmpeg. Run everything from this folder.
    bash build/encode.sh
    ```
 
-6. **Check that only your change changed.** Lists the seconds that differ from the published reel:
+6. **Check that only your change changed.** Lists the seconds that differ from the published reel. Until a render from this project has been published, moments between 26.6 s and 29.5 s are always listed: the Minara card there was edited into the finished video, and this one moves up to a frame differently.
 
    ```bash
    python3 build/compare.py
