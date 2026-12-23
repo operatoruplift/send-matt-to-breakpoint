@@ -257,6 +257,11 @@ h1 {
   letter-spacing: -0.01em;
   line-height: 1.1;
 }
+/* The narrowest phones: "Asia/Hong_Kong" cannot wrap, and at full size it pushes the page wider than the screen. */
+@media (max-width: 359px) {
+  .fact-grid { gap: 24px 10px; }
+  .fact-grid dd { font-size: 0.86rem; }
+}
 
 .section { padding: 72px 0; }
 .section-heading { max-width: 46rem; margin: 0 auto 32px; text-align: center; }
@@ -791,6 +796,7 @@ h1 {
 /* Mobile action bar appears once the hero buttons scroll away */
 .js .mobile-cta { transform: translateY(110%); opacity: 0; }
 .js .mobile-cta.is-visible { transform: none; opacity: 1; }
+.js.is-watching .mobile-cta.is-visible { transform: translateY(110%); opacity: 0; }
 
 @media (min-width: 720px) {
   .film-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -849,6 +855,14 @@ h1 {
 }
 
 /* ---------- The reel: brand-themed player ---------- */
+/* A link to the reel lands with the whole player above the booking bar on a phone. */
+@media (max-width: 719px) {
+  .reel-section { scroll-margin-top: -40px; }
+}
+/* Short phones, such as an iPhone SE: start at the heading instead of the kicker above it. */
+@media (max-width: 719px) and (max-height: 620px) {
+  .reel-section { scroll-margin-top: -130px; }
+}
 .reel { margin: 0; }
 .reel-frame {
   position: relative;
@@ -1111,6 +1125,10 @@ h1 {
 .reel-end-kicker { color: var(--gold); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
 .reel-end-title { max-width: 18ch; color: var(--ink); font-family: var(--font-display); font-stretch: 110%; font-size: clamp(1.4rem, 3.4vw, 2.4rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.04; text-transform: uppercase; }
 .reel-end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+/* "Book coverage" above the title says it already, and there is one row for two buttons. Screen readers still hear the verb. */
+@media (max-width: 519px) {
+  .reel-end-verb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .reel-replay {
   display: inline-flex;
   align-items: center;
@@ -1155,9 +1173,13 @@ h1 {
   .reel-ui { padding: 30px 10px 6px; }
   .reel-chapter { display: none; }
   .reel-btn { width: 36px; height: 36px; }
-  .reel-end { gap: 8px; padding: 12px; }
-  .reel-end .button { min-height: 38px; padding: 8px 14px; font-size: 0.78rem; }
-  .reel-end-kicker { display: none; }
+  /* The player is only about 200px tall here: two lines, one row of buttons, and room around them. */
+  .reel-end { gap: 8px; padding: 10px; }
+  .reel-end-kicker { font-size: 0.66rem; line-height: 1; }
+  .reel-end-title { max-width: 20ch; font-size: clamp(1rem, 4.7vw, 1.6rem); }
+  .reel-end-actions { flex-wrap: nowrap; gap: 8px; margin-top: 4px; }
+  .reel-end .button { min-height: 38px; padding: 8px clamp(10px, 3.6vw, 16px); font-size: clamp(0.68rem, 3.1vw, 0.78rem); white-space: nowrap; }
+  .reel-replay { margin-top: 0; padding: 6px 14px; font-size: 0.88rem; }
 }
 @media (hover: none) {
   .reel-vol { display: none; }

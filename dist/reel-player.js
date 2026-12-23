@@ -137,6 +137,17 @@
     const first = end.querySelector('a, button');
     if (first && fig.contains(document.activeElement)) first.focus({ preventScroll: true });
   });
+  // On phones and tablets the booking bar would cover the bottom of the player, so it steps aside while the reel is on
+  // screen and playing, or showing its end card, which has booking buttons of its own.
+  let onScreen = true;
+  const makeRoom = () => document.documentElement.classList.toggle('is-watching', onScreen && (!video.paused || video.ended));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      onScreen = entries[entries.length - 1].intersectionRatio >= 0.5;
+      makeRoom();
+    }, { threshold: [0, 0.5, 1] }).observe(frame);
+  }
+  ['play', 'pause', 'ended', 'seeking'].forEach(ev => video.addEventListener(ev, makeRoom));
   video.addEventListener('waiting', () => fig.classList.add('is-waiting'));
   ['playing', 'canplay', 'seeked'].forEach(ev => video.addEventListener(ev, () => fig.classList.remove('is-waiting')));
   video.addEventListener('loadedmetadata', () => { D = video.duration || D; dur.textContent = fmt(D); render(); });
