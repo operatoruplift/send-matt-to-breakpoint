@@ -13,6 +13,7 @@ build/encode.sh takes in place of out/reel.mp4.
 import re
 import subprocess
 import sys
+import tempfile
 
 FPS = 60
 OUT = "out/reel-patched.mp4"
@@ -59,24 +60,29 @@ def main():
             print(f"{path}: {where} frame against the full render at {bf / FPS:.3f} s: {db:.1f} dB")
             if db < MATCH_DB:
                 sys.exit("not the same picture there: render a wider span")
-    parts, chain, at = [], [], 0
-    for i, (first, end, path) in enumerate(spans, 1):
+    # One short file at a time, then one join without re-encoding. A single ffmpeg filter doing all of it keeps the waiting
+    # frames in memory: with three spans it passed 9 GB and was killed.
+    pieces, at = [], 0
+    for first, end, path in spans:
         if first > at:
-            parts.append(f"[0:v]trim=start_frame={at}:end_frame={first},setpts=PTS-STARTPTS[b{i}]")
-            chain.append(f"[b{i}]")
-        parts.append(f"[{i}:v]setpts=PTS-STARTPTS[s{i}]")
-        chain.append(f"[s{i}]")
+            pieces.append((base, at, first - at))
+        pieces.append((path, 0, end - first))
         at = end
     if at < total:
-        parts.append(f"[0:v]trim=start_frame={at},setpts=PTS-STARTPTS[z]")
-        chain.append("[z]")
-    graph = ";".join(parts) + ";" + "".join(chain) + f"concat=n={len(chain)}:v=1:a=0[v]"
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", base]
-    for _, _, path in spans:
-        cmd += ["-i", path]
-    cmd += ["-filter_complex", graph, "-map", "[v]", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "8",
-            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", OUT]
-    subprocess.run(cmd, check=True)
+        pieces.append((base, at, total - at))
+    with tempfile.TemporaryDirectory(dir="out") as tmp:
+        for i, (path, start, count) in enumerate(pieces):
+            seek = ["-ss", f"{(start - 0.5) / FPS:.6f}"] if start else []
+            piece = f"{tmp}/{i:02d}.mp4"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", *seek, "-i", path, "-vf", "setpts=PTS-STARTPTS", "-frames:v", str(count),
+                            "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-bf", "0",
+                            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", piece],
+                           check=True)
+            if frames(piece) != count:
+                sys.exit(f"{path}: wanted {count} frames from {start}, got {frames(piece)}")
+        with open(f"{tmp}/list.txt", "w") as f:
+            f.writelines(f"file '{i:02d}.mp4'\n" for i in range(len(pieces)))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", f"{tmp}/list.txt", "-c", "copy", OUT], check=True)
     n = frames(OUT)
     print(f"{OUT}: {n} frames, {n / FPS:.3f} s")
     if n != total:
