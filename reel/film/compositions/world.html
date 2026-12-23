@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>world</title>
+    <style>
+      #world-root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #world-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      #world-stage canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="world-root" data-composition-id="world" data-width="1920" data-height="1080" data-start="0" data-duration="55" data-motion-blur="off">
+      <div id="world-stage"></div>
+      <div id="world-drv" class="clip" data-start="0" data-duration="55" data-track-index="0" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"></div>
+    </div>
+
+    <!-- Parameter timeline. Classic script, so the timeline exists before the WebGL module runs. -->
+    <script>
+      (function () {
+        "use strict";
+        window.__timelines = window.__timelines || {};
+        (function () {
+          var c = document.createElement("canvas");
+          c.id = "world-canvas"; c.width = 1920; c.height = 1080;
+          document.getElementById("world-stage").appendChild(c);
+        })();
+        var H = FX.H, U = FX.U, e8 = FX.e8, C = FX.CUT;
+        var HK_LON = 1.9925, HK_LAT = 0.3889; // 114.16 E, 22.28 N
+
+        // Every value the shader reads.
+        var P = (window.__worldP = {
+          vig: 0.5, glow: 0.35,
+          gX: 960, gY: 540, gR: 340, gRot: -1.2, gTilt: -0.389, gA: 0, gCell: 11, gSpin: 0,
+          rX: 960, rY: 540, rI: 0, rLen: 520, rFreq: 1, rSpin: 0, rSoft: 2.2, rOcc: 1, rPk: 0,
+          bI: 0, bAng: 0, bSpread: 1,
+          dust: 0.5, camZ: 0, pin: 0, pinP: 0,
+        });
+
+        var tl = gsap.timeline({ paused: true });
+        var T = function (vars, at, dur, ease) { tl.to(P, Object.assign({ duration: dur, ease: ease || "power2.inOut" }, vars), at); };
+        var S = function (vars, at) { tl.set(P, vars, at); };
+
+        // slow continuous spin from the first hit on (a function of time only)
+        tl.fromTo(P, { gSpin: 0 }, { gSpin: 53 * 0.09, duration: 53, ease: "none" }, H[0]);
+
+        // ---------- c0 cold open: the globe locks on Hong Kong ----------
+        S({ gX: 960, gY: 540, gR: 330, gA: 0, rI: 0, rX: 960, rY: 540, rOcc: 1, rLen: 420, gCell: 10, gTilt: -0.12, gRot: -1.1, glow: 0.3 }, 0);
+        T({ gA: 0.95 }, 0.05, 1.0, "power2.out");
+        T({ gRot: HK_LON, gTilt: -HK_LAT }, 0, 1.22, "power3.out");
+        T({ gR: 392 }, 0, 1.85, "power1.inOut");
+        T({ pin: 1 }, 1.2, 0.15, "power2.out");
+        [1.2, 1.45, 1.7].forEach(function (k) { tl.fromTo(P, { pinP: 0 }, { pinP: 1, duration: 0.42, ease: "power2.out", immediateRender: false }, k); });
+        T({ rI: 0.5 }, 0.2, 1.4, "power2.in");
+        T({ rI: 1.5, rLen: 640 }, 1.55, 0.45, "power3.in");
+        T({ rSpin: 0.4 }, 0, 2.0, "none");
+        // suck toward the pin just before the hit
+        T({ gR: 300, pin: 0 }, 1.78, 0.22, "power3.in");
+        T({ camZ: -80 }, 1.4, 0.6, "power3.in");
+
+        // ---------- c1 the slam: a big globe behind the type ----------
+        S({ gX: 960, gY: 600, gR: 560, gA: 0.55, gCell: 10, gTilt: -0.3, gRot: HK_LON - 0.25, rX: 960, rY: 560, rI: 2.6, rLen: 1100, rOcc: 1, rFreq: 0.6, rSoft: 1.6, camZ: 60, vig: 0.4, glow: 0.5, rPk: 0 }, H[0]);
+        T({ rI: 0.55 }, H[0], 1.0, "expo.out");
+        T({ camZ: 0 }, H[0], 1.2, "expo.out");
+        T({ gR: 600 }, H[0], 0.8, "expo.out");
+        [0, 4, 8].forEach(function (k) { T({ gRot: "+=0.22" }, e8(0, k) - 0.02, 0.7, "expo.out"); });
+        [10, 12, 14].forEach(function (k, i) { T({ rI: 0.9 - i * 0.05, rPk: i === 2 ? 0.6 : 0 }, e8(0, k) - 0.02, 0.06, "none"); T({ rI: 0.45 }, e8(0, k) + 0.05, 0.4, "power2.out"); });
+        T({ gR: 1700, gA: 0, camZ: 200 }, H[1] - 0.3, 0.3, "power3.in");
+
+        // ---------- c2 montage, then the headline over a dim globe ----------
+        S({ gA: 0, rI: 0, rPk: 0, camZ: 0, gX: 1480, gY: 760, gR: 560, gTilt: -0.3, glow: 0.35, vig: 0.55 }, H[1]);
+        T({ gA: 0.4 }, e8(1, 8), 0.6, "power2.out");
+        S({ rX: 1480, rY: 760, rLen: 800, rOcc: 1, rFreq: 0.8, rSoft: 2.0 }, e8(1, 8));
+        T({ rI: 0.5 }, e8(1, 8), 0.8, "power2.out");
+        T({ gX: 1440, gR: 600 }, e8(1, 8), 2.0, "power1.inOut");
+
+        // ---------- c3 venue footage owns the frame ----------
+        S({ gA: 0, rI: 0, dust: 0.35 }, H[2]);
+
+        // ---------- c4 who is filming: a cyan key light ----------
+        S({ rX: 1560, rY: -420, rI: 0, rLen: 1200, rOcc: 0, rFreq: 0.45, rSoft: 2.0, dust: 0.8, vig: 0.5, rPk: 0, gA: 0 }, H[3]);
+        T({ rI: 0.7 }, H[3], 0.8, "expo.out");
+        T({ rSpin: 1.6 }, H[3], 5.0, "none");
+        [10, 12, 14, 16].forEach(function (k) { T({ rI: 0.95 }, e8(3, k) - 0.02, 0.05, "none"); T({ rI: 0.62 }, e8(3, k) + 0.04, 0.35, "power2.out"); });
+
+        // ---------- c5 + c6 numbers over a halftone planet horizon ----------
+        S({ gX: 960, gY: 2150, gR: 1450, gA: 0.7, gCell: 12, gTilt: 0.1, gRot: HK_LON, rX: 960, rY: 1080, rI: 0, rLen: 900, rOcc: 1, rFreq: 1.1, rSoft: 2.3, vig: 0.55, dust: 0.7, glow: 0.55 }, H[4]);
+        T({ rI: 1.0 }, H[4], 0.25, "power2.out");
+        T({ rI: 0.6 }, H[4] + 0.25, 1.4, "power2.out");
+        T({ gY: 2060 }, H[4], 4.4, "power1.inOut");
+        T({ rSpin: 2.8 }, H[4], 9.5, "none");
+        S({ rPk: 0.55 }, H[5]);
+        T({ rI: 1.05 }, H[5], 0.2, "power2.out");
+        T({ rI: 0.6 }, H[5] + 0.2, 1.4, "power2.out");
+        T({ gY: 2160, gRot: "+=0.5" }, H[5], 5.0, "power1.inOut");
+
+        // ---------- c7 phones: stage beams ----------
+        S({ gA: 0, rI: 0, rPk: 0, bI: 1.1, bAng: -0.24, dust: 1, vig: 0.6 }, H[6]);
+        [0, 2, 4, 6, 8, 10, 12].forEach(function (k, i) { T({ bAng: i % 2 ? -0.24 : 0.24 }, e8(6, k) - 0.05, 0.42, "power3.inOut"); });
+        T({ bI: 0.6 }, e8(6, 9), 1.2, "power2.inOut");
+
+        // ---------- c8 recap: low beams under the footage ----------
+        S({ bI: 0.35, bAng: 0.1 }, H[7]);
+        T({ bAng: -0.1 }, H[7], 4.2, "power1.inOut");
+
+        // ---------- c9 packages: the horizon returns, two flares ----------
+        S({ bI: 0, gX: 960, gY: 2200, gR: 1500, gA: 0.65, gCell: 12, gTilt: 0.1, rX: 960, rY: 1080, rI: 2.2, rLen: 1000, rOcc: 1, rFreq: 0.9, rSoft: 1.8, rPk: 0, vig: 0.5, dust: 0.7 }, H[8]);
+        T({ rI: 0.5 }, H[8], 0.5, "expo.out");
+        S({ rPk: 0.7, rI: 2.4 }, H[9]);
+        T({ rI: 0.55 }, H[9], 0.9, "expo.out");
+        T({ gY: 2100, gRot: "+=0.6" }, H[8], 5.3, "power1.inOut");
+
+        // ---------- c10 terms: globe at right ----------
+        S({ gX: 1560, gY: 560, gR: 520, gA: 0.5, gCell: 10, gTilt: -0.3, gRot: HK_LON, rX: 1560, rY: 560, rI: 1.6, rLen: 900, rOcc: 1, rFreq: 0.7, rSoft: 1.8, rPk: 0 }, H[10]);
+        T({ rI: 0.45 }, H[10], 0.8, "expo.out");
+        T({ gR: 560 }, H[10], 4.4, "power1.inOut");
+
+        // ---------- c11 steps: back to the horizon ----------
+        S({ gX: 960, gY: 2250, gR: 1550, gA: 0.55, gCell: 12, gTilt: 0.1, rX: 960, rY: 1080, rI: 1.4, rLen: 900, rOcc: 1, rPk: 0.3 }, H[11]);
+        T({ rI: 0.45 }, H[11], 0.7, "expo.out");
+        T({ gY: 2350, gA: 0.35 }, H[11] + 2.6, 1.3, "power2.inOut");
+
+        // ---------- c12 end card: the globe lands behind the avatar ----------
+        S({ pin: 0, gX: 960, gY: 470, gR: 400, gA: 0.5, gCell: 9, gTilt: -HK_LAT, gRot: HK_LON - 0.9, rX: 960, rY: 470, rI: 2.8, rLen: 1200, rOcc: 1, rFreq: 0.7, rSoft: 1.5, rPk: 0, vig: 0.45, camZ: 120, glow: 0.6 }, H[12]);
+        T({ rI: 0.6 }, H[12], 1.2, "expo.out");
+        T({ camZ: 0 }, H[12], 1.5, "expo.out");
+        T({ gR: 430 }, H[12], 3.6, "power1.out");
+        T({ gRot: HK_LON - 0.3 }, H[12], 1.6, "expo.out");
+
+        tl.eventCallback("onUpdate", function () { if (window.__worldRender) window.__worldRender(tl.time()); });
+        window.__timelines["world"] = tl;
+        window.__worldHK = [HK_LAT, HK_LON];
+      })();
+    </script>
+
+    <script type="importmap">
+      { "imports": { "three": "./lib/three.module.min.js" } }
+    </script>
+    <script type="module">
+      import * as THREE from "three";
+      const W = 1920, H = 1080;
+      const canvas = document.getElementById("world-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.autoClear = false;
+
+      const land = new THREE.TextureLoader().load("assets/img/earth_spec.jpg");
+      land.wrapS = THREE.RepeatWrapping; land.minFilter = THREE.LinearFilter; land.generateMipmaps = false;
+      const HK = window.__worldHK;
+      const U = {
+        uRes: { value: new THREE.Vector2(W, H) }, uTime: { value: 0 }, uVig: { value: 0.5 }, uGlow: { value: 0.3 },
+        uGlobe: { value: new THREE.Vector3(960, 540, 300) }, uGlobeP: { value: new THREE.Vector4(0, 0.3, 0, 10) },
+        uRay: { value: new THREE.Vector4(960, 540, 0, 500) }, uRayP: { value: new THREE.Vector4(1, 0, 2, 1) }, uPk: { value: 0 },
+        uBeam: { value: new THREE.Vector4(0, 0, 1, 0) }, uLand: { value: land }, uPin: { value: new THREE.Vector2(0, 0) },
+        uHK: { value: new THREE.Vector3(Math.cos(HK[0]) * Math.sin(HK[1]), Math.sin(HK[0]), Math.cos(HK[0]) * Math.cos(HK[1])) },
+      };
+      const frag = /* glsl */ `
+        precision highp float;
+        uniform vec2 uRes; uniform float uTime, uVig, uGlow, uPk;
+        uniform vec3 uGlobe, uHK; uniform vec4 uGlobeP, uRay, uRayP, uBeam;
+        uniform sampler2D uLand; uniform vec2 uPin;
+        #define PI 3.14159265
+        float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+        float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+          return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+        vec3 toWorld(vec2 d){
+          float z = sqrt(max(0., 1. - dot(d, d)));
+          vec3 n = vec3(d.x, -d.y, z);
+          float ct = cos(uGlobeP.y), st = sin(uGlobeP.y);
+          n = vec3(n.x, ct*n.y - st*n.z, st*n.y + ct*n.z);
+          float cy = cos(uGlobeP.x), sy = sin(uGlobeP.x);
+          return vec3(cy*n.x + sy*n.z, n.y, -sy*n.x + cy*n.z);
+        }
+        void main(){
+          vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+          vec2 q = p / uRes;
+          vec3 cyan = vec3(0.149, 0.925, 1.0);
+          vec3 pink = vec3(0.843, 0.0, 0.322);
+          // ---- ground: black with a faint teal bloom behind the globe ----
+          vec3 col = vec3(0.0);
+          float gl = exp(-max(length(p - uGlobe.xy) - uGlobe.z * 0.2, 0.) / (uGlobe.z * 0.9));
+          col += vec3(0.0, 0.11, 0.13) * gl * uGlow * uGlobeP.z;
+          // ---- halftone globe: screen-space dot grid, land from a real mask ----
+          float cell = uGlobeP.w;
+          vec2 cc = (floor(p / cell) + 0.5) * cell;
+          vec2 dC = (cc - uGlobe.xy) / uGlobe.z;
+          vec2 dP = (p - uGlobe.xy) / uGlobe.z;
+          float r2 = dot(dC, dC);
+          float disc = 1. - smoothstep(0.985, 1.0, length(dP));
+          float dotv = 0.;
+          if (r2 < 1.0) {
+            float z = sqrt(1. - r2);
+            vec3 m = toWorld(dC);
+            float lat = asin(clamp(m.y, -1., 1.));
+            float lon = atan(m.x, m.z);
+            float ocean = texture2D(uLand, vec2(lon / (2.*PI) + 0.5, 0.5 - lat / PI)).r;
+            float landv = 1. - smoothstep(0.35, 0.65, ocean);
+            vec3 L = normalize(vec3(-0.35, 0.45, 0.82));
+            float lam = clamp(dot(vec3(dC.x, -dC.y, z), L) * 0.8 + 0.3, 0., 1.);
+            float limb = smoothstep(0.0, 0.3, z);
+            float v = mix(0.06, 0.95, landv) * (0.35 + 0.65 * lam) * limb;
+            float rad = cell * 0.5 * sqrt(v) * 1.05;
+            dotv = 1. - smoothstep(rad - 0.75, rad + 0.75, length(p - cc));
+          }
+          // ---- Hong Kong pin at its exact pixel ----
+          float pinv = 0., ringv = 0.;
+          if (uPin.x > 0.001 && dot(dP, dP) < 1.0) {
+            vec3 mp = toWorld(dP);
+            float ad = acos(clamp(dot(mp, uHK), -1., 1.)) * uGlobe.z;
+            pinv = (1. - smoothstep(8., 10., ad)) * uPin.x;
+            float rr0 = 14. + uPin.y * 110.;
+            ringv = (1. - smoothstep(1.5, 3.5, abs(ad - rr0))) * (1. - uPin.y) * uPin.x;
+          }
+          float ga = uGlobeP.z;
+          col = mix(col, col + vec3(0.0, 0.035, 0.04), disc * ga);
+          col = mix(col, cyan * 0.85, dotv * ga * 0.85);
+          // ---- light rays from behind (eclipse corona) ----
+          vec2 dr = p - uRay.xy;
+          float rr = length(dr);
+          float ang = atan(dr.y, dr.x) + uRayP.y;
+          float f = uRayP.x;
+          float s = (0.5 + 0.5*sin(ang*13.0*f + 1.7)) * (0.55 + 0.45*sin(ang*7.0*f - 0.6 + uTime*0.21));
+          s += 0.45 * (0.5 + 0.5*sin(ang*29.0*f + 2.9 - uTime*0.17));
+          s += 0.25 * (0.5 + 0.5*sin(ang*53.0*f + 0.4 + uTime*0.11));
+          s = pow(clamp(s * 0.62, 0., 1.4), uRayP.z);
+          float fall = exp(-rr / max(uRay.w, 1.));
+          float inG = 1. - smoothstep(uGlobe.z * 0.995, uGlobe.z * 1.03, length(p - uGlobe.xy));
+          float occ = mix(1., 1. - inG * smoothstep(0.05, 0.25, ga), uRayP.w);
+          float rays = s * fall * uRay.z * occ;
+          float rim = exp(-max(length(p - uGlobe.xy) - uGlobe.z, 0.) / 24.) * (1. - inG) * uRayP.w * uRay.z * 0.6 * ga;
+          vec3 rayc = mix(vec3(0.55, 0.96, 1.0), vec3(1.0, 0.28, 0.55), uPk);
+          col += rayc * (rays + rim) * 0.42;
+          // ---- stage beams from above, cyan and pink in turn ----
+          if (uBeam.x > 0.001) {
+            for (int i = 0; i < 5; i++) {
+              float fi = float(i);
+              vec2 o = vec2(160. + fi * 400., -160.);
+              vec2 v = p - o;
+              float a = atan(v.x, v.y);
+              float target = uBeam.y * (mod(fi, 2.) < 0.5 ? 1. : -1.) + (fi - 2.) * 0.16;
+              float w = 0.075 * uBeam.z;
+              float cone = exp(-pow((a - target) / w, 2.));
+              float core = exp(-pow((a - target) / (w * 0.32), 2.)) * 0.6;
+              float fog = 0.6 + 0.4 * vnoise(p * 0.0045 + vec2(uTime * 0.12 + fi, -uTime * 0.05));
+              vec3 bc = mod(fi, 2.) < 0.5 ? vec3(0.35, 0.92, 1.0) : vec3(1.0, 0.2, 0.5);
+              col += bc * (cone + core) * exp(-length(v) / 1150.) * fog * uBeam.x * 0.3;
+            }
+          }
+          col = mix(col, vec3(1.0), pinv);
+          col = mix(col, vec3(1.0, 0.0, 0.38), ringv * 0.95);
+          float vg = smoothstep(0.35, 1.05, length((q - 0.5) * vec2(1.0, 0.82)));
+          col *= 1. - vg * uVig;
+          gl_FragColor = vec4(col, 1.0);
+        }`;
+      const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+        uniforms: U, depthTest: false, depthWrite: false,
+        vertexShader: `void main(){ gl_Position = vec4(position.xy, 0., 1.); }`,
+        fragmentShader: frag,
+      }));
+      const bgScene = new THREE.Scene(); bgScene.add(quad);
+      const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      // ---- 3D dust field: parallax, and a rush on zoom-throughs ----
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const rnd = mulberry32(20270201);
+      const N = 1500;
+      const pos = new Float32Array(N * 3), seed = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        pos[i * 3] = (rnd() - 0.5) * 2600; pos[i * 3 + 1] = (rnd() - 0.5) * 1500; pos[i * 3 + 2] = -rnd() * 2400 + 300;
+        seed[i] = rnd();
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      g.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+      const dustU = { uTime: { value: 0 }, uAmt: { value: 0.5 }, uCamZ: { value: 0 } };
+      const dust = new THREE.Points(g, new THREE.ShaderMaterial({
+        uniforms: dustU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute float aSeed; uniform float uTime, uCamZ; varying float vA; varying float vS;
+          void main(){
+            vec3 p = position;
+            p.y += mod(uTime * (12. + aSeed * 22.) + aSeed * 1500., 1500.) - 750.;
+            p.x += sin(uTime * 0.35 + aSeed * 40.) * 30.;
+            p.z = mod(p.z + uCamZ * 6. + 2100., 2400.) - 2100.;
+            vec4 mv = modelViewMatrix * vec4(p, 1.);
+            gl_Position = projectionMatrix * mv;
+            float d = -mv.z;
+            gl_PointSize = clamp((2.0 + aSeed * 5.0) * 900. / d, 1.0, 26.0);
+            vA = smoothstep(2400., 900., d) * smoothstep(40., 260., d) * (0.35 + 0.65 * fract(aSeed * 7.13));
+            vS = aSeed;
+          }`,
+        fragmentShader: `
+          uniform float uAmt; varying float vA; varying float vS;
+          void main(){
+            float r = length(gl_PointCoord - 0.5);
+            float a = smoothstep(0.5, 0.0, r);
+            vec3 c = vS > 0.88 ? vec3(1.0, 0.25, 0.55) : vec3(0.5, 0.95, 1.0);
+            gl_FragColor = vec4(c * a * vA * uAmt * 0.5, 1.0);
+          }`,
+      }));
+      const fgScene = new THREE.Scene(); fgScene.add(dust);
+      const cam = new THREE.PerspectiveCamera(50, W / H, 1, 5000);
+      cam.position.set(0, 0, 600);
+
+      const P = window.__worldP;
+      function renderAt(t) {
+        U.uTime.value = t; U.uVig.value = P.vig; U.uGlow.value = P.glow; U.uPk.value = P.rPk;
+        U.uGlobe.value.set(P.gX, P.gY, P.gR);
+        U.uGlobeP.value.set(P.gRot + P.gSpin, P.gTilt, P.gA, P.gCell);
+        U.uRay.value.set(P.rX, P.rY, P.rI, P.rLen);
+        U.uRayP.value.set(P.rFreq, P.rSpin, P.rSoft, P.rOcc);
+        U.uBeam.value.set(P.bI, P.bAng, P.bSpread, 0);
+        U.uPin.value.set(P.pin, P.pinP);
+        dustU.uTime.value = t; dustU.uAmt.value = P.dust; dustU.uCamZ.value = P.camZ;
+        renderer.clear();
+        renderer.render(bgScene, orthoCam);
+        renderer.render(fgScene, cam);
+      }
+      window.__worldRender = renderAt;
+      const tl = window.__timelines["world"];
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["world"] = new Promise((resolve) => {
+        const done = () => { renderer.compile(bgScene, orthoCam); renderer.compile(fgScene, cam); renderAt(tl ? tl.time() : 0); renderer.getContext().finish(); resolve(); };
+        if (land.image && land.image.complete) done();
+        else { const img = new Image(); img.onload = () => { land.image = img; land.needsUpdate = true; done(); }; img.onerror = done; img.src = "assets/img/earth_spec.jpg"; }
+      });
+      renderAt(tl ? tl.time() : 0);
+    </script>
+  </body>
+</html>
