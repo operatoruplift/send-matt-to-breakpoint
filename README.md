@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/banner.webp" alt="The top of consensus.rvaclassic.xyz: Content from the floor at Consensus Hong Kong, in large white letters over Victoria Harbour at dusk, with the mountains and two towers standing in front of the title. Under it, a booking bar: Spotlight, $300, 1 short video and 1 X post. Feature, $600, 2 videos, a thread and a recap mention. 1 to 3 Feb 2027, HKCEC, Hong Kong. Independent creator page. Not affiliated with or endorsed by CoinDesk or Consensus." width="100%">
+<img src="docs/readme/banner.webp" alt="The top of consensus.rvaclassic.xyz: Content from the floor at Consensus Hong Kong, in large white letters over Victoria Harbour at dusk, with the mountains and two towers standing in front of the title. Under it, a booking bar: Spotlight, $300, 1 short video and 1 X post. Feature, $600, 2 videos, a thread and a recap mention. 2 and 3 Feb 2027, HKCEC, Hong Kong. Independent creator page. Not affiliated with or endorsed by CoinDesk or Consensus." width="100%">
 
 <br><br>
 
@@ -11,7 +11,7 @@
 <br><br>
 
 <img src="https://img.shields.io/badge/packages-%24300_and_%24600-F7D9C6?style=flat-square&labelColor=000000" alt="Packages at $300 and $600">
-<img src="https://img.shields.io/badge/event-Hong_Kong%2C_1_to_3_Feb_2027-FBE072?style=flat-square&labelColor=000000" alt="Event in Hong Kong, 1 to 3 Feb 2027">
+<img src="https://img.shields.io/badge/event-Hong_Kong%2C_2_and_3_Feb_2027-FBE072?style=flat-square&labelColor=000000" alt="Event in Hong Kong, 2 and 3 Feb 2027">
 <img src="https://img.shields.io/badge/build-none%2C_static_HTML-C5CCD4?style=flat-square&labelColor=000000" alt="No build step, static HTML">
 <img src="https://img.shields.io/badge/hosted_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=000000" alt="Hosted on Vercel">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6F6163?style=flat-square&labelColor=000000" alt="License: MIT"></a>
@@ -38,9 +38,9 @@
   <img src="docs/readme/screens-light.webp" alt="The page on a phone in four steps. Plan it: pick a package, where to film, which days, and merch to wear on camera. Pick a package: Spotlight at $300, Feature at $600, or one of each for $900, with merch on camera as an add-on. See the coverage: event recaps, interviews and client films, with view counts for the TikToks. Send the brief: email it, copy it, or paste it on X or Telegram; final files arrive within 72 hours." width="100%">
 </picture>
 
-<p align="center"><sub>Captured on 24 December 2026 at phone size.</sub></p>
+<p align="center"><sub>Captured on 24 December 2026 at phone size, with the dates updated on 25 December.</sub></p>
 
-**This is an independent creator page for Matt Sim (@RVAClassic).** It offers two content packages for Consensus Hong Kong 2027, CoinDesk's Asia flagship, at the Hong Kong Convention and Exhibition Centre. The event is 1 to 3 Feb 2027, focused on digital assets, tokenization, institutional finance and AI. The page is live at [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz), and its earlier addresses, binanceweek.rvaclassic.xyz and breakpoint.rvaclassic.xyz, redirect to it. The top of the page, the footer and the share image all state that it is not affiliated with or endorsed by CoinDesk or Consensus.
+**This is an independent creator page for Matt Sim (@RVAClassic).** It offers two content packages for Consensus Hong Kong 2027, CoinDesk's Asia flagship, at the Hong Kong Convention and Exhibition Centre. The event is 2 and 3 Feb 2027, focused on digital assets, tokenization, institutional finance and AI. The page is live at [consensus.rvaclassic.xyz](https://consensus.rvaclassic.xyz), and its earlier addresses, binanceweek.rvaclassic.xyz and breakpoint.rvaclassic.xyz, redirect to it. The top of the page, the footer and the share image all state that it is not affiliated with or endorsed by CoinDesk or Consensus.
 
 There is no checkout. The bar under the title is a planner: a sponsor picks a package, where to film, which days and any merch, and the page writes a short brief they can email, copy, or paste on X or Telegram. Each package button also opens an email to matthew.d.sim@gmail.com with the package in the subject line, and sponsors can also message [@RVAClassic on X](https://x.com/RVAClassic) or [@operatoruplift on Telegram](https://t.me/operatoruplift). Matt is looking for one Feature ($600) and one Spotlight ($300), $900 in total support for Consensus Hong Kong. The offer is a draft: nothing has been sent or booked.
 
@@ -94,7 +94,7 @@ As listed on the sponsor page. Every X figure on the page was pulled 21 December
   </tr>
 </table>
 
-Filmed 1 to 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming. Filming inside HKCEC needs written permission from the CoinDesk events team. What is not included: guaranteed view counts, stage time, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
+Filmed 2 and 3 Feb 2027 (Asia/Hong_Kong). Delivered within 72 hours of filming. Filming inside HKCEC needs written permission from the CoinDesk events team. What is not included: guaranteed view counts, stage time, token or trading calls, or any post that goes out before you have seen the draft if you want a review.
 
 After the packages come eight films Matt has already shot, with view counts for the TikToks, and the reel. An Exposure section then opens on the harbour with the size of the 2026 event, by the organizers' own count, and shows where a sponsor's brand gets seen: Matt's 3rd place in Qualifier #2 of the Aster Open Qualifier, on the main stage at Binance Blockchain Week Bangkok, his main-stage talks at AI Tinkerers Da Nang (5 Dec 2026) and the SpaceX & GrokBot Hosted Meetup in Da Nang (12 Dec 2026), the merch add-on (with Matt's unboxing of OKX Vietnam's Christmas care package, Dec 2026, as a recent example), and the interviews, podcasts and articles he has been featured in, led by episode 1 of the YATF! (Your Average Tech Founder) podcast, each article labeled branded content as its publication discloses. It says plainly that past appearances are not part of a package and that stage time in Hong Kong is not promised.
 
@@ -120,7 +120,7 @@ Between the facts there are four things to scroll through or play with: a box of
 <table>
   <tr valign="top">
     <td width="16%" align="center"><img src="https://img.shields.io/badge/LIVE-34d399?style=for-the-badge" alt="Live"></td>
-    <td>The sponsor page is live at <a href="https://consensus.rvaclassic.xyz">consensus.rvaclassic.xyz</a>. The earlier sponsor addresses, binanceweek.rvaclassic.xyz and breakpoint.rvaclassic.xyz, redirect to it. Consensus Hong Kong, 1 to 3 Feb 2027 at HKCEC. Filming 1 to 3 Feb 2027 (Asia/Hong_Kong), with delivery within 72 hours.</td>
+    <td>The sponsor page is live at <a href="https://consensus.rvaclassic.xyz">consensus.rvaclassic.xyz</a>. The earlier sponsor addresses, binanceweek.rvaclassic.xyz and breakpoint.rvaclassic.xyz, redirect to it. Consensus Hong Kong, 2 and 3 Feb 2027 at HKCEC. Filming 2 and 3 Feb 2027 (Asia/Hong_Kong), with delivery within 72 hours.</td>
     <td width="22%"><a href="https://consensus.rvaclassic.xyz">Sponsor page</a></td>
   </tr>
   <tr valign="top">
@@ -182,7 +182,7 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 | `dist/index.html` | Sponsor page for Consensus Hong Kong 2027, Spotlight and Feature, and social metadata |
 | `dist/styles.css` | The sponsor page's look: the dusk palette taken from its photos, the event's pink for booking, titles that stand behind the city, the misty slide change, the package and film pages, the brief, and the rules for phones, reduced motion and no script |
 | `dist/hk.js` | What the sponsor page does: the three-slide opening, the planner and the brief it writes, package and film pages that open from their cards (each has its own address, and Back closes it), silent film previews, scroll reveals and count-ups. Without it the packages are plain sections, and each film links to where it was posted |
-| `dist/assets/consensus-hk-og.jpg` | The 1200 by 630 share image, drawn with the page's own styles. The page requests it as `?v=4`; raise that number when the image changes so X and Telegram fetch the new one |
+| `dist/assets/consensus-hk-og.jpg` | The 1200 by 630 share image, drawn with the page's own styles. The page requests it as `?v=5`; raise that number when the image changes so X and Telegram fetch the new one |
 | `dist/assets/hk/` | The Hong Kong photographs, their cut-out masks and the clouds. Sources, licences and what was changed are in [its README](dist/assets/hk/README.md) |
 | `dist/assets/binanceweek-og.png` | The previous Bangkok share image, kept in the folder and no longer requested by the page |
 | `dist/reel-player.js` | The brand-themed player for the reel: poster with a play button, chaptered timeline with hover preview, keyboard control, sound and full screen, auto-hiding controls, an end screen with the booking buttons. Without it the video keeps its native controls |

@@ -949,7 +949,7 @@ main:focus, h2:focus { outline: none; }
 
 /* ---------- Smaller screens ---------- */
 /* the date sits beside the centred links, so it needs a wide window */
-@media (max-width: 1380px) {
+@media (max-width: 1410px) {
   .nav-when, .nav-rule { display: none; }
 }
 @media (max-width: 1260px) {
@@ -969,6 +969,11 @@ main:focus, h2:focus { outline: none; }
   .steps li:nth-child(2)::after { display: none; }
   .mobile-cta { display: flex; }
   .foot { padding-bottom: 110px; }
+}
+/* four fields in one row: a little tighter, so the dates fit on a tablet */
+@media (max-width: 860px) {
+  .field-btn { gap: 8px; padding-inline: 8px; }
+  .field-btn small { font-size: 0.76rem; }
 }
 @media (max-aspect-ratio: 4/5) {
   .slide-peak { --ar: 0.5625; --py: 0; --py-c: 0%; --f: 0.307; --mask: url("/assets/hk/peak-tall-mask.webp"); }
@@ -1039,6 +1044,12 @@ main:focus, h2:focus { outline: none; }
   .sheet-fields { grid-template-columns: 1fr; gap: 12px; }
   .sheet-list div { grid-template-columns: 84px 1fr; }
   .sheet-actions .btn { gap: 7px; font-size: 0.94rem; }
+}
+
+/* the smallest phones: the dates still fit in their field */
+@media (max-width: 340px) {
+  .field-btn { gap: 6px; padding-inline: 8px; }
+  .field-btn small { font-size: 0.76rem; }
 }
 
 /* A phone too short for the ridge and two rows of title: the letters go in front of the photo instead. */

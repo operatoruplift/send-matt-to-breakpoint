@@ -21,7 +21,8 @@
 
   /* ================= The brief: one state shared by the planner, the cards and the detail pages ================= */
   const PRICE = { Spotlight: '$300', Feature: '$600', 'Spotlight and Feature': '$900' };
-  const brief = { package: '', place: new Set(), days: new Set([1, 2, 3]), shirts: 0, caps: 0, films: new Map() };
+  const DAYS = [2, 3]; // February 2027: the days the show floor is open, and the days Matt films
+  const brief = { package: '', place: new Set(), days: new Set(DAYS), shirts: 0, caps: 0, films: new Map() };
   const views = [];
   const changed = () => views.forEach(fn => fn());
   const list = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -31,7 +32,6 @@
     place: () => { const t = list([...brief.place]); return t ? t[0].toUpperCase() + t.slice(1) : ''; },
     days: () => {
       const d = [...brief.days].sort();
-      if (d.length === 3) return '1 to 3 Feb 2027';
       return d.length ? list(d.map(String)) + ' Feb 2027' : '';
     },
     merch: () => [brief.shirts && count(brief.shirts, 'shirt or hoodie', 'shirts or hoodies'), brief.caps && count(brief.caps, 'cap', 'caps')].filter(Boolean).join(', '),
@@ -313,7 +313,7 @@
     // February 2027 starts on a Monday and is exactly four weeks long.
     const cal = $('[data-cal]', planner);
     ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => cal.append(make('<span class="dow" aria-hidden="true">' + d + '</span>')));
-    for (let d = 1; d <= 28; d++) cal.append(d <= 3 ? dayButton(d, 'day') : make('<span class="off" aria-hidden="true">' + d + '</span>'));
+    for (let d = 1; d <= 28; d++) cal.append(DAYS.includes(d) ? dayButton(d, 'day') : make('<span class="off" aria-hidden="true">' + d + '</span>'));
     $$('.step', planner).forEach(wireStep);
     const out = key => $('[data-out="' + key + '"]', planner);
     views.push(() => {
@@ -430,7 +430,7 @@
     });
     $('.detail-left', page).append(thumbs);
     const box = make('<div class="booking-box"><div class="booking-row"><span>Film on</span><span class="days"></span></div></div>');
-    [1, 2, 3].forEach(d => $('.days', box).append(dayButton(d)));
+    DAYS.forEach(d => $('.days', box).append(dayButton(d)));
     const step = make('<div class="step" data-step="shirts"><span><b>' + (id === 'merch' ? 'Shirts or hoodies' : 'Merch on camera') + '</b><small>' + (id === 'merch' ? 'Pieces to wear' : 'Pieces to wear, priced separately') + '</small></span><button type="button" data-by="-1" aria-label="One piece less">' + icon('minus') + '</button><output>0</output><button type="button" data-by="1" aria-label="One piece more">' + icon('plus') + '</button></div>');
     box.append(step);
     wireStep(step);
