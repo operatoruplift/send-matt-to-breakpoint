@@ -2,11 +2,11 @@
 
 Applied October 23, 2026 from Matt’s supplied logo and brand-sheet references.
 
-The portfolio uses Lavender `#C3A1F2`, White `#F4F4F6`, Obsidian `#0A0A0C`, and Graphite `#1F1F23`. Use Purple `#8551BF` with white text for primary buttons. On light surfaces, use `#7239A8` for small purple text and interactive indicators. Keep external client and publication logos in their native colors.
+The identity uses Lavender `#C3A1F2`, White `#F4F4F6`, Obsidian `#0A0A0C`, and Graphite `#1F1F23`. Since the redesign of December 25, 2026 the portfolio is a light page: White `#F4F4F6` with ink `#17101F`, and night `#0D0914` for the logo strip, the poster flight, the products and Creator. Purple `#7239A8` with white text is for buttons, and on light surfaces for lines, numbers and small purple text; `#8551BF` is its hover. Lavender `#C3A1F2` is for numbers and small text on night. Keep external client and publication logos in their native colors.
 
-The standalone brand kit uses Space Grotesk and Saira. Its font files and OFL licenses are in `dist/portfolio/brand/fonts/`. The portfolio retains its established Kanit body/display typography and the original colorful hero with DM Sans, Playfair Display, and Poppins. Keep brand palette changes scoped to the portfolio body; do not recolor or desaturate the hero scene.
+The standalone brand kit uses Space Grotesk and Saira. Its font files and OFL licenses are in `dist/portfolio/brand/fonts/`. The portfolio sets headings and numbers in DM Serif Display, with an italic for the word that matters, and everything else in Inter. Both are in `dist/portfolio/fonts/`. The purple tape printed SHIPPED is its signature: on the head in the opening, on the ribbon beside the four steps, and as short strips that hold up photos. Use it sparingly, and never over a real person's face or a partner's logo.
 
-The supplied classical bust, circle, pixel grid, and star form the identity. Primary and monochrome logos are true vector paths. Preserve the circle and proportions; leave clear space. Use the small ICO/PNG exports for favicons and the primary SVG for larger display.
+The supplied classical bust, circle, pixel grid, and star form the identity. The taped head in the opening is separate artwork, from the template the page follows; it never replaces the logo. Primary and monochrome logos are true vector paths. Preserve the circle and proportions; leave clear space. Use the small ICO/PNG exports for favicons and the primary SVG for larger display.
 
 Tagline: **Build. Compete. Create.** Voice: direct, concrete, and specific about the work. Keep competition prize pools distinct from personal winnings, and team outcomes distinct from individual placements. Avoid invented urgency, guarantees, and social metrics.
 
