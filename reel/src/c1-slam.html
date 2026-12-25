@@ -11,8 +11,8 @@
     .c1-day .dw { font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: 0.12em; text-indent: 0.12em; color: #fbe072; }
     .c1-day .dn { font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 124px; line-height: 0.8; }
     .c1-day .dm { font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: 0.12em; text-indent: 0.12em; color: rgba(255, 255, 255, 0.86); }
-    /* The exhibition is open on the second and third day only, so the bar sits under those two tiles. */
-    #c1-open { position: absolute; left: 810px; top: 804px; width: 636px; height: 72px; border-radius: 14px; background: #26ecff; color: #020a0a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 42px; letter-spacing: 0.06em; white-space: nowrap; }
+    /* The show floor is open on both days, so the bar runs under both tiles. */
+    #c1-open { position: absolute; left: 642px; top: 804px; width: 636px; height: 72px; border-radius: 14px; background: #26ecff; color: #020a0a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 42px; letter-spacing: 0.06em; white-space: nowrap; }
     #c1-film .pr { position: relative; display: inline-block; margin-left: 16px; }
     #c1-film .gd { position: relative; display: inline-block; }
     #c1-mark { position: absolute; left: -18px; right: -18px; top: -4px; bottom: -8px; border-radius: 12px; background: #fbe072; }
@@ -27,9 +27,8 @@
         <div class="disp" id="c1-l2">HONG KONG</div>
       </div>
       <div id="c1-days">
-        <div class="card c1-day" id="c1-d1"><div class="dw">MON</div><div class="dn">01</div><div class="dm">FEB</div></div>
-        <div class="card c1-day" id="c1-d2"><div class="dw">TUE</div><div class="dn">02</div><div class="dm">FEB</div></div>
-        <div class="card c1-day" id="c1-d3"><div class="dw">WED</div><div class="dn">03</div><div class="dm">FEB</div></div>
+        <div class="card c1-day" id="c1-d1"><div class="dw">TUE</div><div class="dn">02</div><div class="dm">FEB</div></div>
+        <div class="card c1-day" id="c1-d2"><div class="dw">WED</div><div class="dn">03</div><div class="dm">FEB</div></div>
       </div>
       <div id="c1-open">SHOW FLOOR OPEN</div>
       <div class="disp" id="c1-film">A short video and an X post, <span class="pr"><i id="c1-mark"></i><span class="gd">from $300</span></span></div>
@@ -54,10 +53,10 @@
       tl.fromTo(l2, { opacity: 0, scale: 2.2, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.012, transformOrigin: "50% 40%" }, 2 * U - 0.02);
       FX.shake(tl, "#c1-type", 2 * U + 0.02, { amp: 18, dur: 0.34, seed: 5 });
       FX.pixels(tl, "#c1-pk .px", 2 * U, 0.04);
-      [0, 1, 2].forEach((i) => {
+      [0, 1].forEach((i) => {
         const id = "#c1-d" + (i + 1), t = 3 * U - 0.03 + i * 0.075;
-        tl.fromTo(id, { opacity: 0, y: 90, rotation: [-6, 0, 6][i] }, { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "back.out(1.6)" }, t);
-        if (i) tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: "#26ecff", duration: 0.12, ease: "none", immediateRender: false }, 4 * U);
+        tl.fromTo(id, { opacity: 0, y: 90, rotation: [-6, 6][i] }, { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "back.out(1.6)" }, t);
+        tl.fromTo(id, { borderColor: "#2a3236" }, { borderColor: "#26ecff", duration: 0.12, ease: "none", immediateRender: false }, 4 * U);
       });
       tl.fromTo("#c1-open", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.out", transformOrigin: "0% 50%" }, 4 * U - 0.03);
       tl.fromTo("#c1-film", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.34, ease: "expo.out", transformOrigin: "50% 60%" }, 6 * U - 0.03);

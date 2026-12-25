@@ -16,12 +16,14 @@ for a, b in [
     #c1-type { top: 72px; }
     #c1-l1, #c1-l2 { font-size: 176px; }
     #c1-days, #c1-open { display: none; }
-    #c1-film { top: 800px; font-size: 104px; letter-spacing: 0.04em; }
+    #root #c1-film { top: 800px; font-size: 104px; font-weight: 700; font-stretch: 100%; letter-spacing: 0.04em; line-height: 1.2; }
+    #c1-cy { top: 620px; } #c1-pk { top: 560px; }
   </style>"""),
 ]:
     assert s.count(a) == 1, a
     s = s.replace(a, b)
-s, n = re.subn(r'(id="c1-film">).*?(</div>)', r"\g<1>1 to 3 Feb 2027\g<2>", s)
+# the offer line makes way for the dates, in the gold capitals of the reel's small headings
+s, n = re.subn(r'<div class="disp" (id="c1-film">).*?(</div>)', r'<div class="kick" \g<1>2 and 3 Feb 2027\g<2>', s)
 assert n == 1, "the title scene has no #c1-film line"
 open(p, "w", encoding="utf-8").write(s)
 PY

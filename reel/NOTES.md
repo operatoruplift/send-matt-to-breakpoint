@@ -9,7 +9,7 @@
 | Time | Scene | Into it |
 | --- | --- | --- |
 | 0.00 | Cold open: a viewfinder over a lit, spinning globe. It locks onto Hong Kong on the song’s first hit (0.88 s) and dives in on the second (1.71 s) | — |
-| 2.00 | CONSENSUS / HONG KONG, three day tiles (Mon 1, Tue 2, Wed 3 Feb), “Show floor open” under Tuesday and Wednesday, “A short video and an X post, from $300” with a marker drawn behind the price | white flash |
+| 2.00 | CONSENSUS / HONG KONG, two day tiles (Tue 2, Wed 3 Feb) with “Show floor open” under them, “A short video and an X post, from $300” with a marker drawn behind the price | white flash |
 | 6.49 | This year’s Consensus Hong Kong recap, cut to the beat: the hillside title, a robot on the show floor, a KAST card, the OKX Wallet sign with a focus box that locks onto it, a club, the harbour. Then the show floor itself: “Put your brand on this floor.” | pixel wipe |
 | 10.69 | What you get: the show-floor shot is knocked down into an example of the finished post. “A short video, an X post, yours to repost.” | match cut |
 | 14.90 | Who is filming: Matt’s photo resolves from halftone, Founder of Operator Uplift, 900+ events in one year, 20 hackathon prize finishes | pixel wipe |
@@ -33,7 +33,7 @@
 | Time | Scene | Into it |
 | --- | --- | --- |
 | 0.00 | The same cold open on a tall page: the globe locks onto Hong Kong, then the camera dives in | — |
-| 2.00 | CONSENSUS / HONG KONG / 1 to 3 Feb 2027 between two screens of this year’s recap, which cut in turn; the focus box locks onto the OKX Wallet sign. Then the show floor: “Put your brand on this floor.” | white flash |
+| 2.00 | CONSENSUS / HONG KONG / 2 and 3 Feb 2027 between two screens of this year’s recap, which cut in turn; the focus box locks onto the OKX Wallet sign. Then the show floor: “Put your brand on this floor.” | white flash |
 | 6.21 | The show-floor shot is knocked down into the example post: “A short video and an X post, from $300” | match cut |
 | 10.41 | Videos I made for brands, two screens at once: Photon then swap.io, Solana Spaces then Helm Trading | pixel wipe |
 | 15.46 | When I compete, my jersey is seen: the photo at the venue, the webcam in the live stream, Aster’s player card. “Add-on: your merch.” | flash cut |
@@ -86,6 +86,7 @@
   - “Who walks that floor” moved from the fourth scene to just before the tournament.
   - The focus box and the shrinking film move by transforms and `clip-path`. Moving `left` and `top` snaps to whole pixels and stutters.
 - Ninth cut (25 Dec 2026): one scene, at Matt’s request. The length, the sound and every other frame are the eighth cut’s. The Minara result was an earlier run’s, $25,104.42. Matt’s best run ended at $49,758.88 (+4,875.89%), ahead of all 42 other players, as [the result card he posted under the same thread](https://x.com/RVAClassic/status/2134231470688612716) shows. The scene also says the money was virtual, which it had not: [the challenge](https://minara.ai/agent/news-challenge) is played with a simulated $1,000 account. It has its own name now, too.
+- Tenth cut (25 Dec 2026): the dates, at Matt’s request. The film gave the event as 1 to 3 Feb 2027; it now says 2 and 3 Feb 2027, like the page: the days the show floor is open at HKCEC, by [the organizers’ FAQ](https://consensus-hongkong.coindesk.com/faq/). The title scene loses its Monday tile, and the “Show floor open” bar runs under the two that are left. The recap’s kicker, the end card and the player’s cover have the new dates too. The length, the sound and every other scene are the ninth cut’s. The upright version’s source has the new dates; it was not rendered again, because the site does not serve it.
 
 ## Warnings kept on purpose
 
@@ -93,6 +94,6 @@ Both films pass `hyperframes check` with no errors. What it still lists:
 
 - `composition_file_too_large`: for the length of `world.html`. It is one shader and its timeline, and is easier to follow in one piece.
 - `nested_media_start_basis_ambiguous`: clip times are scene-local, as intended. The reel has 15 of these.
-- `line_unread`, for the coordinates under “Hong Kong” in both openings (0.9 s, there as decoration), and for “1 to 3 Feb 2027” under the upright title (1.1 s; the date is back above the next line at once).
+- `line_unread`, for the coordinates under “Hong Kong” in both openings (0.9 s, there as decoration), and for “2 and 3 Feb 2027” under the upright title (1.1 s; the date is back above the next line at once).
 - Layout notes (`container_overflow`, `escaped_container`, `content_overlap`, `text_occluded`, `panel_out_of_canvas`): pictures and letters caught halfway through a move.
 - Safe-area warnings in the upright version: the checker uses the smaller area of a paid advertisement (see the README).
