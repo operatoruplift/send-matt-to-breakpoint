@@ -13,6 +13,10 @@ if [[ $sound == *.wav ]]; then audio=(-c:a aac -b:a 224k); else audio=(-c:a copy
 mkdir -p out
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+# work from a private copy: putting the first finished file on the page while the phone copy was still encoding replaced
+# the published reel under the encoder, and damaged that copy's sound
+cp "$sound" "$tmp/sound.${sound##*.}"
+sound=$tmp/sound.${sound##*.}
 
 encode () { # name width kbit/s level
   local rate=$(( $3 * 2 ))k
