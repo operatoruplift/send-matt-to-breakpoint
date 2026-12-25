@@ -1,3 +1,15 @@
-/* RVAClassic | Pastel Lavender. Display: Saira. Body: Space Grotesk. */
-:root{--rva-lavender:#C3A1F2;--rva-white:#F4F4F6;--rva-obsidian:#0A0A0C;--rva-graphite:#1F1F23;--rva-lavender-ink:#7239A8;--rva-cta:#8551BF;--rva-muted-dark:#B2AABD;--rva-muted-light:#62586D;--rva-display:"Saira",sans-serif;--rva-body:"Space Grotesk",sans-serif;--rva-radius:16px;--rva-space:8px}
-/* For readable buttons: obsidian text on lavender. On white, use lavender-ink for body-size links. */
+/* RVAClassic, version 2.0 (December 2026). Headings and numbers: DM Serif Display. Everything else: Inter. */
+:root{
+  /* light page */
+  --rva-white:#F4F4F6;--rva-ink:#17101F;--rva-text:#3B3247;--rva-muted-light:#62586D;--rva-soft:#DCD0EC;--rva-lilac:#EDE6F7;
+  /* night page */
+  --rva-night:#0D0914;--rva-night-card:#191222;--rva-night-text:#CBC2D6;--rva-night-muted:#A79DB4;
+  /* accents: purple on light, lavender on night */
+  --rva-purple:#7239A8;--rva-purple-hover:#8551BF;--rva-lavender:#C3A1F2;
+  /* in the logo and dark graphics */
+  --rva-obsidian:#0A0A0C;--rva-graphite:#1F1F23;
+  --rva-display:"DM Serif Display",Georgia,serif;--rva-body:"Inter",system-ui,sans-serif;--rva-radius:16px;--rva-space:8px;
+  /* names from version 1.0, kept so that nothing using them breaks */
+  --rva-lavender-ink:#7239A8;--rva-cta:#8551BF;--rva-muted-dark:#B2AABD;
+}
+/* Buttons: white on purple. Small text: purple on white, lavender on night. Never small lavender text on white. */
