@@ -29,4 +29,4 @@ The ribbon, the tape and the star were modelled for this page and rendered in Bl
 | `poster-spotlight` | A still from Matt's Superteam Spotlight interview at Breakpoint 2026 |
 | `poster-velocity` | Velocity Esports in 2015, photographed by Andrew Sim |
 | `face-wins`, `face-accounts`, `face-dinner`, `face-nightshot` | The four sides of the box of numbers: the taped head, the Operator Uplift app, a frame of Matt's film of the Photon dinner, and a frame of his Nightshot TikTok |
-| `share.jpg` | The 1200 by 630 link preview, taken from the page's own opening. The page asks for it as `?v=1`; raise that number when the picture changes, so X and Telegram fetch the new one |
+| `share.jpg` | The 1200 by 630 link preview, taken from the page's own opening. The page asks for it as `?v=2`; raise that number when the picture changes, so X and Telegram fetch the new one |

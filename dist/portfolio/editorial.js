@@ -22,7 +22,7 @@
 
   /* ---- the opening: cards on a curve, passing behind the bust ---- */
   const hero = $('.hero'), cards = $$('.card'), bust = $('.bust');
-  const PT = [[1760, 236], [1560, 304], [1365, 366], [1207, 406], [1033, 433], [846, 434], [660, 408], [440, 396], [225, 387], [65, 366], [-130, 330], [-330, 280]];
+  const PT = [[1760, 258], [1560, 328], [1365, 388], [1207, 419], [1033, 436], [846, 433], [660, 408], [440, 396], [225, 387], [65, 366], [-130, 330], [-330, 280]];
   const [curve, LEN] = (() => { // Catmull-Rom through the points, then 601 even samples
     const raw = []; for (let i = 0; i < PT.length - 1; i++) { const p0 = PT[Math.max(i - 1, 0)], p1 = PT[i], p2 = PT[i + 1], p3 = PT[Math.min(i + 2, PT.length - 1)]; for (let k = 0; k < 60; k++) { const u = k / 60, v = 1 - u, b = j => v ** 3 * p1[j] + 3 * v * v * u * (p1[j] + (p2[j] - p0[j]) / 6) + 3 * v * u * u * (p2[j] - (p3[j] - p1[j]) / 6) + u ** 3 * p2[j]; raw.push([b(0), b(1)]); } } raw.push(PT[PT.length - 1]);
     const len = [0]; for (let i = 1; i < raw.length; i++) len.push(len[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1])); const L = len[len.length - 1], out = []; for (let i = 0, j = 1; i <= 600; i++) { const s = L * i / 600; while (j < len.length - 1 && len[j] < s) j++; const t = (s - len[j - 1]) / (len[j] - len[j - 1] || 1); out.push([raw[j - 1][0] + (raw[j][0] - raw[j - 1][0]) * t, raw[j - 1][1] + (raw[j][1] - raw[j - 1][1]) * t]); } return [out, L];

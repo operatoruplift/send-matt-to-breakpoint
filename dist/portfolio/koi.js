@@ -119,7 +119,7 @@ export default function pond(host, { still, held = () => false } = {}) {
   const photo = () => { for (let i = 0; i < 240; i++) step(STEP); measure(); pellets = []; draw(0); tell(); };
   const size = () => {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h; const dpr = min(2, devicePixelRatio || 1); canvas.width = round(W * dpr); canvas.height = round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); cw = clamp(round(W / 125), 8, 12); ch = cw + 2; cols = ceil(W / cw); rows = ceil(H / ch); const n = cols * rows; dim = new Float32Array(n).fill(1); wake = new Float32Array(n); next = new Float32Array(n); busy = new Uint8Array(n); shade = new Uint8Array(n);
-    g.font = `600 ${round(.72 * ch)}px ui-monospace, SFMono-Regular, Menlo, monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const first = !seeded; measure(); if (first) seed(); if (still.matches) { if (first) photo(); else draw(0); } else if (!raf) draw(0);
+    g.font = `600 ${round(.72 * ch)}px ui-monospace, SFMono-Regular, Menlo, monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; const first = !seeded; measure(); if (first) { seed(); tell(); measure(); } if (still.matches) { if (first) photo(); else draw(0); } else if (!raf) draw(0);
   };
   new ResizeObserver(size).observe(host); size(); tell();
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) go(); else halt(); }).observe(host);
