@@ -12,13 +12,13 @@
 | 2.00 | CONSENSUS / HONG KONG, three day tiles (Mon 1, Tue 2, Wed 3 Feb), “Show floor open” under Tuesday and Wednesday, “A short video and an X post, from $300” with a marker drawn behind the price | white flash |
 | 6.49 | This year’s Consensus Hong Kong recap, cut to the beat: the hillside title, a robot on the show floor, a KAST card, the OKX Wallet sign with a focus box that locks onto it, a club, the harbour. Then the show floor itself: “Put your brand on this floor.” | pixel wipe |
 | 10.69 | What you get: the show-floor shot is knocked down into an example of the finished post. “A short video, an X post, yours to repost.” | match cut |
-| 14.90 | Who is filming: Matt’s photo resolves from halftone, Founder of Operator Uplift, 900+ events in one year, 20 hackathon prize finishes | pixel wipe |
+| 14.90 | Who is filming: Matt’s photo resolves from halftone, his two roles (Founder, Operator Uplift; Lead Engineer, Candles trading app), 900+ events in one year, 20 hackathon prize finishes | pixel wipe |
 | 19.94 | KOL / Content Creator: Binance, OKX, Toshi.bet, Solflare and KAST as app tiles | flash cut |
 | 24.43 | Videos I made for brands: Photon, Solana Spaces, swap.io and Helm Trading. All four names stay up, and each lights as its film plays | pixel wipe |
 | 29.48 | Events I covered: Consensus Hong Kong, Binance Blockchain Week, Breakpoint London | flash cut |
 | 33.40 | @RVAClassic on X: 9,781 followers, the pinned post at 38,466 impressions | pixel wipe |
 | 37.61 | Who walks that floor: 11,000 attendees, 122+ countries and regions, 62% senior leadership, over one slowed shot of the convention centre | flash cut |
-| 41.81 | I compete, too: 3rd in Qualifier #2 of the Aster Open Qualifier on the main stage, then #1 in the Minara trading competition | pixel wipe |
+| 41.81 | I compete, too: 3rd in Qualifier #2 of the Aster Open Qualifier on the main stage, then #1 in the Minara News Trading Challenge, with a virtual $1,000 that became $49,758 | pixel wipe |
 | 46.86 | When I compete, my jersey gets seen: at the venue, on the live stream, in the clips | flash cut |
 | 51.35 | Add-on, merch on camera: “Make it your logo.” I wear it, I unbox it, I post it | pixel wipe |
 | 56.39 | On stage and in the press: two main stage talks, four podcasts and interviews | flash cut |
@@ -85,6 +85,9 @@
   - The hits were measured again from the separated drum track. Until this cut only the scene changes sat on them. Now the moves inside each scene do too.
   - “Who walks that floor” moved from the fourth scene to just before the tournament.
   - The focus box and the shrinking film move by transforms and `clip-path`. Moving `left` and `top` snaps to whole pixels and stutters.
+- Ninth cut (25 Dec 2026): two scenes, at Matt’s request. The length, the sound and every other frame are the eighth cut’s.
+  - The Minara result was an earlier run’s, $25,104.42. Matt’s best run ended at $49,758.88 (+4,875.89%), ahead of all 42 other players, as [the result card he posted under the same thread](https://x.com/RVAClassic/status/2134231470688612716) shows. The scene also says the money was virtual, which it had not: [the challenge](https://minara.ai/agent/news-challenge) is played with a simulated $1,000 account. It has its own name now, too.
+  - Who is filming gains Matt’s second role, Lead Engineer at [Candles](https://buycandles.xyz/). “Trading app” says what Candles is. The two roles come in on one drum, half an eighth apart, each with its company’s mark; the name and handle are a little smaller to make room.
 
 ## Warnings kept on purpose
 

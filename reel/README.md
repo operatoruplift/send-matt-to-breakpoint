@@ -81,7 +81,7 @@ bash build/encode.sh out/upright.mp4 film/assets/audio/mix-upright.wav
 | The days the show floor is open, from [the organizers' FAQ](https://consensus-hongkong.coindesk.com/faq/) | `src/c1-slam.html` | |
 | What a brand gets, as an example post | `src/c3-get.html` | `upright/src/u2-offer.html` |
 | Attendance at the 2026 event, from [the organizers' release](https://investingnews.com/consensus-hong-kong-2026-concludes-with-11000-attendees-driving-the-global-dialogue-on-finance-and-digital-assets/) | `src/c9-room.html` | |
-| Name, events in a year, prize finishes | `src/c4-who.html` | |
+| Name, the two roles, events in a year, prize finishes | `src/c4-who.html` | |
 | Title and brands | `src/c5-brands.html` | `upright/src/u7-end.html` |
 | Videos made for brands | `src/c6-films.html` | `upright/src/u3-films.html` |
 | Events covered | `src/c7-events.html` | |
@@ -139,6 +139,6 @@ The 55-second mix was made like this:
   - `bbw-main-stage.mp4`, `aster-broadcast.mp4` and `aster-clip.mp4`: from the [Binance Blockchain Week recap](https://x.com/RVAClassic/status/2130338609643602205). The last is @Aster_DEX's own clip of Matt, credited on screen.
   - `okx-unboxing.mp4`: from the [OKX Vietnam unboxing](https://x.com/RVAClassic/status/2133222838173888824).
 - **Pictures:** the tournament photo is the one on the sponsor page, and the player card is a frame of Aster's clip. The Breakpoint London picture is a frame of [Matt's video from there](https://x.com/RVAClassic/status/2124426549013418308), at 1.96 s. The Superteam Spotlight picture is a frame of [the interview](https://x.com/RVAClassic/status/2122781154160030103), at 14.8 s, where the sign is whole. The talk posters and the other podcast and interview pictures are the ones on the sponsor page.
-- **Brand tiles:** Binance and OKX from [Simple Icons](https://simpleicons.org/), Solflare's app icon from solflare.com, KAST's mark from kast.xyz, and Toshi.bet's X profile picture. Each mark belongs to its owner.
+- **Brand tiles:** Binance and OKX from [Simple Icons](https://simpleicons.org/), Solflare's app icon from solflare.com, KAST's mark from kast.xyz, and Toshi.bet's X profile picture. Beside Matt's roles, Operator Uplift's mark is its own and Candles' is from buycandles.xyz. Each mark belongs to its owner.
 - **Globe map:** the earth specular map from the three.js examples (r170).
 - **Installed by setup:** GSAP, three.js, Lucide icons, Inter and JetBrains Mono, at the versions in `package.json`. Archivo comes from the site's own fonts.

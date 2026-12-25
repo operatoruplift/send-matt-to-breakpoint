@@ -13,17 +13,19 @@
     #c4-photo .b3 { left: -22px; bottom: -22px; border-left-width: 4px; border-bottom-width: 4px; }
     #c4-photo .b4 { right: -22px; bottom: -22px; border-right-width: 4px; border-bottom-width: 4px; }
     #c4-copy { position: absolute; left: 966px; top: 160px; width: 830px; }
-    #c4-name { margin-top: 8px; font-size: 176px; font-weight: 600; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-    #c4-handle { margin-top: 14px; display: flex; align-items: center; gap: 24px; }
-    #c4-ava { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #26ecff; }
-    #c4-hd { font-size: 74px; font-weight: 600; font-stretch: 110%; color: #26ecff; white-space: nowrap; }
-    #c4-founder { margin-top: 20px; font-size: 44px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    #c4-name { margin-top: 8px; font-size: 164px; font-weight: 600; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
+    #c4-handle { margin-top: 10px; display: flex; align-items: center; gap: 22px; }
+    #c4-ava { width: 84px; height: 84px; border-radius: 50%; border: 4px solid #26ecff; }
+    #c4-hd { font-size: 68px; font-weight: 600; font-stretch: 110%; color: #26ecff; white-space: nowrap; }
+    #c4-roles { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .c4-role { display: flex; align-items: center; gap: 18px; font-size: 44px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .c4-role img { width: 50px; height: 50px; object-fit: contain; }
     #c4-stats { position: absolute; left: 966px; bottom: 168px; width: 824px; display: flex; gap: 24px; }
-    .c4-st { padding: 36px 36px 32px; }
+    .c4-st { padding: 30px 36px 28px; }
     #c4-s1 { width: 382px; }
     #c4-s2 { width: 418px; }
-    .c4-st .n { font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 112px; line-height: 0.8; letter-spacing: -0.02em; white-space: nowrap; }
-    .c4-st .l { margin-top: 24px; font-size: 44px; font-weight: 600; line-height: 1.16; white-space: nowrap; }
+    .c4-st .n { font-family: "ArchivoV", sans-serif; font-stretch: 112%; font-weight: 600; font-size: 108px; line-height: 0.8; letter-spacing: -0.02em; white-space: nowrap; }
+    .c4-st .l { margin-top: 20px; font-size: 44px; font-weight: 600; line-height: 1.16; white-space: nowrap; }
     #c4-pk { left: 1764px; top: 60px; }
   </style>
   <div id="root" data-composition-id="c4" data-width="1920" data-height="1080">
@@ -40,7 +42,10 @@
         <div class="kick" id="c4-kick">Who is filming</div>
         <div class="disp" id="c4-name">Matt Sim</div>
         <div id="c4-handle"><img id="c4-ava" src="assets/img/avatar.png" alt="" /><div class="disp" id="c4-hd">@RVAClassic</div></div>
-        <div id="c4-founder">Founder of Operator Uplift</div>
+        <div id="c4-roles">
+          <div class="c4-role" id="c4-founder"><img src="assets/img/logos/operator-uplift.svg" alt="" />Founder, Operator Uplift</div>
+          <div class="c4-role" id="c4-lead"><img src="assets/img/logos/candles.svg" alt="" />Lead Engineer, Candles trading app</div>
+        </div>
       </div>
       <div id="c4-stats">
         <div class="card c4-st" id="c4-s1"><div class="n"><span id="c4-n1">900</span>+</div><div class="l">events in<br />one year</div></div>
@@ -72,7 +77,8 @@
       tl.fromTo("#c4-ava", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.7)" }, 2 * U - 0.04);
       const hd = FX.chars($("c4-hd"));
       tl.fromTo(hd, { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.024 }, 2 * U);
-      tl.fromTo("#c4-founder", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 4 * U - 0.03);
+      // the two roles on one drum, the second half an eighth behind
+      [[4, "#c4-founder"], [4.5, "#c4-lead"]].forEach(([k, id]) => tl.fromTo(id, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, k * U - 0.03));
 
       // two figures, then they hold for the rest of the scene
       [[6, "#c4-s1", "c4-n1", 900], [10, "#c4-s2", "c4-n2", 20]].forEach(([k, id, n, v]) => {
