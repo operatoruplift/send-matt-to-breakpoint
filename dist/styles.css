@@ -948,8 +948,12 @@ main:focus, h2:focus { outline: none; }
 .has-dot :fullscreen, .has-dot :fullscreen * { cursor: auto !important; }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 1180px) {
-  .nav-when, .nav-rule, .nav-text { display: none; }
+/* the date sits beside the centred links, so it needs a wide window */
+@media (max-width: 1380px) {
+  .nav-when, .nav-rule { display: none; }
+}
+@media (max-width: 1260px) {
+  .nav-text { display: none; }
 }
 @media (max-width: 1000px) {
   .nums-three span { font-size: 0.88rem; }
