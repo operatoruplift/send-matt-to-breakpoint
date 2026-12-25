@@ -775,8 +775,9 @@ main:focus, h2:focus { outline: none; }
 /* ---------- Exposure ---------- */
 /* The box is taller than the photo so the cloud bank can end inside it, and nothing spills sideways. */
 .harbour { --deep: max(36vw, 230px); --tall: clamp(360px, 50vw, 980px); position: relative; z-index: 0; height: calc(var(--tall) + var(--deep)); margin: 0 calc(var(--side) * -1) calc(var(--deep) * -1); overflow: hidden; }
-/* the clip takes the two fully faded rows at each edge, where a screen at 125% or 150% scaling could draw one row without the mask */
-.harbour-photo { position: absolute; inset: 0 0 var(--deep); overflow: hidden; clip-path: inset(2px 0); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 78%, transparent 99%); }
+.harbour-photo { position: absolute; inset: 0 0 var(--deep); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, transparent 0, #000 26%, #000 78%, transparent 99%); }
+/* the picture stays 3px inside the mask: flush with it, a scaled screen could draw one row of the photo past the mask, as a dark line */
+.harbour-photo picture { position: absolute; inset: 3px 0; overflow: hidden; }
 .harbour-photo img { position: absolute; inset: -5% 0; width: 100%; height: 110%; max-width: none; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0); }
 .clouds-harbour { --cw: max(112vw, 700px); inset: 0; }
 .clouds-harbour i { left: 50%; width: var(--cw); height: calc(var(--cw) * 0.42); margin-left: calc(var(--cw) * -0.5); background-image: url("/assets/hk/cloud-bank.webp"); }
