@@ -5,3 +5,5 @@
 .openai/
 node_modules/
 *.log
+
+__pycache__/
