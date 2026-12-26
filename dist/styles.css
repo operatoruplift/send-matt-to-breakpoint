@@ -834,7 +834,7 @@ main:focus, h2:focus { outline: none; }
 .reads-views small b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .reads-views i { font-style: normal; }
 @media (max-width: 960px) {
-  .reads-views a { grid-template-columns: 1fr auto; gap: 3px 16px; }
+  .reads.reads-views a { grid-template-columns: 1fr auto; gap: 3px 16px; }
   .reads-views span { grid-area: 1 / 1; }
   .reads-views small { grid-area: 1 / 2; }
   .reads-views a > b { grid-column: 1 / -1; }
