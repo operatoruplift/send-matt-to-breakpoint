@@ -28,6 +28,40 @@
 <link rel="icon" href="/portfolio/brand/favicons/favicon.ico" sizes="any">
 <link rel="icon" href="/portfolio/brand/favicons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/portfolio/brand/favicons/favicon-180.png">
+<script>/* If the host refuses a file, because many people on one network opened the site at once, ask for it again: once soon, then after the host's own 30 seconds */
+(function (d) {
+  var H = d.documentElement, jobs = {}, SOON = [1, 7, 32, 45], LATER = [6, 32, 40, 60], css = d.createElement('style');
+  css.textContent = 'img.late{opacity:0!important}'; d.head.appendChild(css);
+  function again(key, waits, run) { var j = jobs[key] || (jobs[key] = { n: 0, run: [] }); if (j.n >= waits.length) return false; if (j.run.indexOf(run) < 0) j.run.push(run); if (!j.t) j.t = setTimeout(function () { var r = j.run; j.run = []; j.t = 0; j.n++; r.forEach(function (f) { f(); }); }, waits[j.n] * 1000 + Math.random() * 3000); return true; }
+  function copy(el) { var n = d.createElement(el.tagName); [].forEach.call(el.attributes, function (a) { n.setAttribute(a.name, a.value); }); return n; }
+  function sheets() { return [].slice.call(d.querySelectorAll('link[rel="stylesheet"]')); }
+  function styles() { // one fresh copy of each style sheet; once it is here, the ones before it go
+    var done = {}; sheets().reverse().forEach(function (l) { if (done[l.href]) return; done[l.href] = 1; var n = copy(l); n.onload = function () { if (n.isConnected) sheets().forEach(function (o) { if (o !== n && o.href === n.href && o.compareDocumentPosition(n) & 4) o.remove(); }); }; l.parentNode.insertBefore(n, l.nextSibling); });
+  }
+  d.addEventListener('error', function (e) {
+    var i = e.target, t = (i.tagName || '').toLowerCase();
+    if (t === 'img' && i.src) i.classList.toggle('late', again(i.currentSrc || i.src, LATER, function () { i.src = i.getAttribute('src'); }));
+    else if (t === 'image') again(i.getAttribute('href'), LATER, function () { i.setAttribute('href', i.getAttribute('href')); });
+    else if (t === 'link' && i.rel === 'stylesheet') again('css', SOON, styles);
+    else if (t === 'link' && i.rel === 'preload') again('fonts', LATER, styles);
+    else if (t === 'script' && i.src.indexOf(location.origin) === 0) { H.classList.remove('motion', 'wait'); again(i.src, SOON, function () { i.replaceWith(copy(i)); }); }
+  }, true);
+  d.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') e.target.classList.remove('late'); }, true);
+  // pictures named in a style sheet, and a video's cover, give no error of their own, so the host's answers are looked up
+  function relink(path) { // the rule gets a new address for the same picture; an unchanged one would keep the failed answer
+    var at = new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\?[^"\')]*)?', 'g'), to = path + '?again=' + (Date.now() % 1e6 | 0);
+    function walk(rules) { [].forEach.call(rules, function (r) { if (r.style && r.style.cssText.indexOf(path) > -1) r.style.cssText = r.style.cssText.replace(at, to); if (r.cssRules) walk(r.cssRules); }); }
+    [].forEach.call(d.styleSheets, function (s) { try { walk(s.cssRules); } catch (e) { /* not ours to read */ } });
+    [].forEach.call(d.querySelectorAll('video[poster]'), function (v) { var p = v.getAttribute('poster'); if (p.split('?')[0] === path) { v.removeAttribute('poster'); v.setAttribute('poster', p); } });
+  }
+  function refused(url) { var path = url.slice(location.origin.length).split('?')[0]; again(path, LATER, function () { relink(path); }); }
+  if (window.PerformanceObserver) try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) {
+    if (!/^(css|video)$/.test(e.initiatorType) || e.name.indexOf(location.origin + '/') || !/\.(webp|png|jpe?g|svg)(\?|$)/.test(e.name)) return;
+    if (e.responseStatus >= 400) refused(e.name);
+    else if (e.responseStatus === undefined) { var i = new Image(); i.onerror = function () { refused(e.name); }; i.src = e.name; }
+  }); }).observe({ type: 'resource', buffered: true }); } catch (e) { /* an older browser */ }
+  if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingerror', function () { again('fonts', LATER, styles); });
+})(document);</script>
 <link rel="preload" href="/assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script>document.documentElement.classList.replace('no-js', 'js');</script>

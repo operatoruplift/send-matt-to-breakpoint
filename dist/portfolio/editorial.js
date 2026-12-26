@@ -5,7 +5,7 @@
   const D = document, H = D.documentElement, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), outCubic = t => 1 - (1 - t) ** 3, inOut = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
   const still = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)'), stacked = matchMedia('(max-width: 1099.98px), (max-aspect-ratio: 23/20)');
-  let motion = H.classList.contains('motion'), held = false;
+  let motion = H.classList.contains('motion'), held = false; H.setAttribute('data-ready', '');
 
   /* ---- one loop for everything that moves; it sleeps when nothing does ---- */
   const jobs = new Set(); let raf = 0, last = 0;
@@ -112,5 +112,5 @@
   const open = () => { const el = location.hash.length > 1 && D.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.matches('details')) el.open = true; }; addEventListener('hashchange', open); open();
 
   /* ---- the koi load when the pond is near ---- */
-  const pond = $('.pond'); if (pond && pond.dataset.src && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); import(pond.dataset.src).then(m => m.default(pond, { still, held: () => held })).catch(() => 0); }, { rootMargin: '700px 0px' }); io.observe(pond); }
+  const pond = $('.pond'); if (pond && pond.dataset.src && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); const koi = n => import(pond.dataset.src + (n ? `&again=${n}` : '')).then(m => m.default(pond, { still, held: () => held }), () => { if (n < 3) setTimeout(koi, 32000, n + 1); }); koi(0); }, { rootMargin: '700px 0px' }); io.observe(pond); }
 })();

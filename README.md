@@ -199,6 +199,8 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 | `dist/portfolio/koi.js` | The koi pond, drawn on a canvas as small tiles. It loads only when the pond is close to the screen and rests whenever it is out of view |
 | `dist/portfolio/fonts/` | DM Serif Display and Inter, with their OFL licences |
 | `dist/portfolio/assets/editorial/` | The head, ribbon, star, cards and posters made for the redesign. [Its README](dist/portfolio/assets/editorial/README.md) says where the head comes from and how each was made |
+| `dist/portfolio/assets/sheets/` | Small pictures that appear together, packed into one file each |
+| `art/`, `tools/sheets.py` | Those pictures on their own, and the script that packs them |
 | `dist/portfolio/assets/` | Build previews, film previews and history media |
 | `dist/portfolio/brand/` | The public brand kit: asset browser, guide, logos, favicons, fonts, tokens and ZIP |
 | `dist/robots*.txt`, `dist/sitemap*.xml`, `dist/llms-apex.txt`, `dist/llms-consensus.txt` | Per-host crawler files, chosen by `vercel.json` |
@@ -208,6 +210,16 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 </details>
 
 <br>
+
+## When a room full of people opens it
+
+Vercel protects every site from floods of traffic. Once one network address has asked for about 300 files in under a minute, it answers some requests with a 403 and a security check for the next 30 seconds. A page can pass that check; a picture cannot, so it goes missing. People at an event often share one address, so both pages are built to ask for little and to recover by themselves. Measured on 26 December 2026, a phone opening the portfolio asks for 10 files instead of 45, and 59 instead of 101 by the end of the page.
+
+- **Sheets.** `python3 tools/sheets.py` packs the pictures in `art/` into `dist/portfolio/assets/sheets/`. The page shows one cell of a sheet at a time (`.cel` in `editorial.css`). Run it again after changing a picture. A new card can also be an ordinary `<img>`.
+- **Logos.** The vector ones are drawn inside the page, once, at its end. The bitmap ones share `logos.webp`.
+- **No `poster` on a video further down the page.** Browsers fetch it at once, wherever the video is. The `<img>` under each preview does that job and waits for its turn.
+- **Recovery.** The first script in each page's `<head>` asks again for a refused picture, font, style sheet, script or video cover: once after a few seconds, then after the 30. If the page's own script is refused, everything that would have faded in is simply shown.
+- **Caching** (`vercel.json`). Browsers keep pictures and video for a day, fonts for good, and CSS and JavaScript for an hour when the link carries `?v=`. Raise `?v=` when a style sheet or script changes. A picture that has to change at once needs a new name or a `?v=` of its own.
 
 ## Credits and sources
 
@@ -228,7 +240,7 @@ Updated on 26 December 2026:
 - **Afterglow Da Nang** (10 January 2027, with Flap Vietnam) is the first card in Events, because Matt is a co-host on Luma. `data-until` and `data-then` in the markup change its wording once the night has passed.
 - **Candles** carries its top 15 place in the US App Store's Finance chart, a figure supplied by Matt.
 - Also added: the Binance unboxing, the full YATF! episode on X and the Make APAC Great Again member spotlight.
-- **On X** is ranked by views: ten picture cards, a list of 29 more posts, and 1.2M+ views in the headline numbers (200 of his own posts, counted 26 December 2026). The pictures in `dist/portfolio/assets/posts/` are the posts' own photos and frames of their videos; the boarding pass is drawn from the flight in its post.
+- **On X** is ranked by views: ten picture cards, a list of 29 more posts, and 1.2M+ views in the headline numbers (200 of his own posts, counted 26 December 2026). The pictures, in `art/clips/` and `dist/portfolio/assets/posts/`, are the posts' own photos and frames of their videos; the boarding pass is drawn from the flight in its post.
 
 The Featured in section links interviews from Web3 TV, Ivy Tier, Web3 Educator, Matt's Operator Uplift interview archive, Benyam Ephrem, Outpost Lookout and Secret Experts Podcast Episode 18. The original Web3 TV upload replaces the duplicate Operator Uplift repost. The unlisted archive link was supplied for inclusion by Matt; the Spotify episode covers an earlier AI-agent chapter of Operator Uplift. Thumbnails for the YouTube interviews come from the linked uploads. LinkedIn reach is the rounded public-profile count displayed on October 22, 2026. The Actioners and The Residency story links Matt's own posts documenting the rejection and later selection. The EMpower Founders Residency line links the residency's Da Nang 2026 cohort page, which lists Matt Sim of Uplift among the founders. Founders Inc workspace use was confirmed by Matt; workspace use is not described as program acceptance.
 
