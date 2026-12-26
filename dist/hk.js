@@ -413,7 +413,7 @@
   }
   const others = (id, n) => { const all = films.map(f => f.dataset.film); const at = all.indexOf(id); return all.map((_, i) => all[(at + 1 + i) % all.length]).filter(x => x !== id).slice(0, n); };
 
-  const PROOF = '<div class="proof"><span class="proof-logos" aria-hidden="true"><span><img src="/portfolio/assets/okx-logo.svg" alt=""></span><span class="is-full"><img src="/portfolio/assets/toshibet-mark.webp" alt=""></span><span class="is-full"><img src="/assets/matt.jpg" alt=""></span></span><p><b>9,781 followers on X.</b> KOL for Binance, OKX, Toshi.bet, Solflare and KAST.</p></div>';
+  const PROOF = '<div class="proof"><span class="proof-logos" aria-hidden="true"><span><img src="/portfolio/assets/okx-logo.svg" alt=""></span><span class="is-full"><img src="/portfolio/assets/toshibet-mark.webp" alt=""></span><span class="is-full"><img src="/assets/matt.jpg" alt=""></span></span><p><b>9,796 followers on X.</b> KOL for Binance, OKX, Toshi.bet, Solflare and KAST.</p></div>';
 
   function buildPackage(page) {
     const id = page.id;
