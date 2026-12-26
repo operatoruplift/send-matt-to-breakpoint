@@ -213,7 +213,7 @@ Public source: https://github.com/operatoruplift/send-matt-to-breakpoint
 
 ## When a room full of people opens it
 
-Vercel protects every site from floods of traffic. Once one network address has asked for about 300 files in under a minute, it answers some requests with a 403 and a security check for the next 30 seconds. A page can pass that check; a picture cannot, so it goes missing. People at an event often share one address, so both pages are built to ask for little and to recover by themselves. Measured on 26 December 2026, a phone opening the portfolio asks for 10 files instead of 45, and 59 instead of 101 by the end of the page.
+Vercel protects every site from floods of traffic. When one network address asks for many files in a short time, it can answer some requests with a 403 and a security check for about 30 seconds. The limit is not published and it moves: in tests on 26 December 2026 it struck on a third visit in a row, and at another moment let eight through. A page can pass that check; a picture cannot, so it used to stay missing until the visitor reloaded. People at an event often share one address, so both pages ask for little and recover by themselves. Measured on 26 December 2026, a phone opening the portfolio asks for 10 files instead of 45, and 59 instead of 101 by the end of the page.
 
 - **Sheets.** `python3 tools/sheets.py` packs the pictures in `art/` into `dist/portfolio/assets/sheets/`. The page shows one cell of a sheet at a time (`.cel` in `editorial.css`). Run it again after changing a picture. A new card can also be an ordinary `<img>`.
 - **Logos.** The vector ones are drawn inside the page, once, at its end. The bitmap ones share `logos.webp`.
