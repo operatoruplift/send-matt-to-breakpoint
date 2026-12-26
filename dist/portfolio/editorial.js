@@ -105,6 +105,9 @@
   /* ---- links on the page: glide to what is near, jump with a short fade to what is far ---- */
   D.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), el = a && a.hash.length > 1 && D.getElementById(a.hash.slice(1)); if (!el || !motion) return; const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 2; H.style.scrollBehavior = far ? 'auto' : 'smooth'; if (far) $('main').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); setTimeout(() => { H.style.scrollBehavior = ''; }, 900); });
 
+  /* ---- an event that has passed says so ---- */
+  $$('[data-until]').forEach(el => { if (Date.now() > Date.parse(el.dataset.until)) $$('[data-then]', el).forEach(t => { t.textContent = t.dataset.then; }); });
+
   /* ---- a link into a closed fold opens it ---- */
   const open = () => { const el = location.hash.length > 1 && D.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && el.matches('details')) el.open = true; }; addEventListener('hashchange', open); open();
 

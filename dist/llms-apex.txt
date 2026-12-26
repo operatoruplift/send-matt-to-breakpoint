@@ -19,12 +19,12 @@ As listed on Matt's X profile on 6 December 2026. Candles was updated by Matt on
 - KAST KOL, since February 2026.
 - RedotPay KOL, since February 2026.
 - Superteam Talent scout, since January 2026.
-- Earlier: Lead Engineer at Candles (November to December 2026, https://www.buycandles.xyz/), a trading app for iOS and Android with 400k+ traders by its own count, Superteam Malaysia participant (February to August 2026), Ourbit KOL (February to July 2026), Nomadz and WalletConnect KOL (February to May 2026), Founders Inc member for workspace (September to November 2025), The Residency founder resident (June to November 2025), XSET content on contract (August 2020 to August 2021) and MLG creator (August 2014 to May 2017).
+- Earlier: Lead Engineer at Candles (November to December 2026, https://www.buycandles.xyz/), a trading app for iOS and Android with 400k+ traders by its own count, which reached the top 15 in the US App Store's Finance chart, Superteam Malaysia participant (February to August 2026), Ourbit KOL (February to July 2026), Nomadz and WalletConnect KOL (February to May 2026), Founders Inc member for workspace (September to November 2025), The Residency founder resident (June to November 2025), XSET content on contract (August 2020 to August 2021) and MLG creator (August 2014 to May 2017).
 - Founder of Operator Uplift. Ex-Velocity Esports.
 
 ## Operator Uplift
 
-- [Operator Uplift](https://operatoruplift.com/): A stake in keeping your word. Choose a commitment, stake money and submit photo or app proof. Keep your commitment and your stake comes back; miss it and 96% of your stake goes to the people who finished. Practice challenges are free and need no deposit or wallet signature. Built on Solana and live in the Solana Mobile Seeker dApp Store, with 7,150+ accounts.
+- [Operator Uplift](https://operatoruplift.com/): Keep your word. Prove your growth. Pick one small goal, show what you did each day, and build a streak with friends. Free challenges need no wallet, deposit or fee. In staked challenges, finish and your stake comes back; miss it and 96% of it goes to the people who finished. Public staking isn't open yet. Built on Solana and live in the Solana Mobile Seeker dApp Store, with 7,150+ accounts.
 - Operator Uplift received a $1,000 Solana Foundation grant via Superteam Malaysia.
 
 ## Builds
@@ -37,7 +37,7 @@ As listed on Matt's X profile on 6 December 2026. Candles was updated by Matt on
 - [Allowance](https://allowanceonsolana.vercel.app/): Human-approved budgets for AI agents buying Solana data through x402, with visible decisions and receipts.
 - [Eva Tarot](https://evatarot.xyz/): Client website, launch video and social strategy for a local Vietnamese business.
 - [LOFI 247](https://github.com/operatoruplift/lofi247): Self-hosted 24/7 lofi radio station that streams live to X.
-- December 2026 hackathon builds that take Operator Uplift to other platforms (no results announced yet): [Uplift Pulse](https://github.com/operatoruplift/uplift-seeker), a native Android app for Solana Seeker with commitment deposits on devnet; [Proof Market](https://github.com/operatoruplift/uplift-subnet-verifier), Bittensor subnets reviewing daily photo proof, for the 2026 Bittensor Global Hackathon; [Uplift Commitments](https://github.com/operatoruplift/uplift-commitments), commitment deposits on gno.land, for Gnome Tavern; and a [commitment escrow](https://github.com/operatoruplift/uplift-avalanche) verified on Avalanche Fuji, with a BNB Smart Chain testnet build for BNB Bangkok.
+- December 2026 hackathon builds that take Operator Uplift to other platforms (entries, not counted as wins here): [Uplift Pulse](https://github.com/operatoruplift/uplift-seeker), a native Android app for Solana Seeker with commitment deposits on devnet; [Proof Market](https://github.com/operatoruplift/uplift-subnet-verifier), Bittensor subnets reviewing daily photo proof, for the 2026 Bittensor Global Hackathon; [Uplift Commitments](https://github.com/operatoruplift/uplift-commitments), commitment deposits on gno.land, for Gnome Tavern; and a [commitment escrow](https://github.com/operatoruplift/uplift-avalanche) verified on Avalanche Fuji, with a BNB Smart Chain testnet build for BNB Bangkok.
 - Also built: [Superteam Malaysia](https://superteammalaysia.vercel.app/), [Margin Protector AI](https://marginprotectorai.vercel.app/), [Lotline](https://lotline.dev/), [Sphere](https://sphereofinfluence.vercel.app/), [RWA Lens](https://rwalensonsolana.vercel.app/), [Striker Terminal](https://strikerterminal.vercel.app/) and [Breakpoint APAC](https://breakpoint-apac.vercel.app/).
 
 ## Hackathons
@@ -56,6 +56,7 @@ As listed on Matt's X profile on 6 December 2026. Candles was updated by Matt on
 ## Events
 
 - 900+ events attended in one year.
+- Next up: co-hosting Afterglow Da Nang with Flap Vietnam, a rooftop night for traders, builders and KOLs. Sunday 10 January 2027, 20:00 to 23:00, BlackOut Rooftop Bar, 25th floor, Radisson RED Danang. Free, by request on Luma. https://luma.com/8kd0nfau
 - Private GTM Dinner for Photon: 600 RSVPs and 120 accepted guests. Co-hosted with one week to plan.
 - Hacker House Launch Event for The Residency: 500 RSVPs, with 100–200 people present over 5–6 hours. Hosted and ran it.
 - Networking Event & Pitch Competition for icm.run: 400 RSVPs and 75 attendees. Set up in four days.
@@ -71,14 +72,16 @@ As listed on Matt's X profile on 6 December 2026. Candles was updated by Matt on
 
 ## Creator
 
-- Founder interviews, event coverage and short-form edits on [TikTok](https://www.tiktok.com/@rvaclassic) and [YouTube](https://www.youtube.com/@rvaclassic). 9,798 X followers on @RVAClassic and 2,154 TikTok followers on @rvaclassic (25 December 2026). On TikTok, the Consensus Hong Kong recap has 29.3K views and Interview Highlights 34.9K. Recent short edits, views counted 25 December 2026: Nightshot, 66,400 views (posted 5 December 2026) https://www.tiktok.com/@rvaclassic/video/7715856574576708877; Night out, 62,500 views (posted 5 December 2026) https://www.tiktok.com/@rvaclassic/video/7715856728549625101; Only possible on Solana, 46,600 views (posted 24 November 2026) https://www.tiktok.com/@rvaclassic/video/7711753040448998670. 7K LinkedIn followers (October 2026).
-- Films on his own channel: a two-minute recap of Binance Blockchain Week Bangkok (8 December 2026; 66 events accepted, 22 attended): https://x.com/RVAClassic/status/2130338609643602205. An unboxing of OKX Vietnam's Christmas care package (16 December 2026): https://x.com/RVAClassic/status/2133222838173888824, paired with a giveaway: https://x.com/RVAClassic/status/2133133819926688188
+- Founder interviews, event coverage and short-form edits on [TikTok](https://www.tiktok.com/@rvaclassic) and [YouTube](https://www.youtube.com/@rvaclassic). 9,796 X followers on @RVAClassic and 2,154 TikTok followers on @rvaclassic (26 December 2026). On TikTok, the Consensus Hong Kong recap has 29.3K views and Interview Highlights 35K. Recent short edits, views counted 26 December 2026: Nightshot, 66,400 views (posted 5 December 2026) https://www.tiktok.com/@rvaclassic/video/7715856574576708877; Night out, 62,500 views (posted 5 December 2026) https://www.tiktok.com/@rvaclassic/video/7715856728549625101; Only possible on Solana, 46,600 views (posted 24 November 2026) https://www.tiktok.com/@rvaclassic/video/7711753040448998670. 7K LinkedIn followers (October 2026).
+- Last Alive: a 25-minute anime of Matt's life, from homeless in America to building a new life in Asia. Posted on X on 23 December 2026, 9,797 views by 26 December. https://x.com/RVAClassic/status/2135783075942670346. Its opening song, "Pull Up a Chair": https://x.com/RVAClassic/status/2135785214354088247
+- Films on his own channel: a two-minute recap of Binance Blockchain Week Bangkok (8 December 2026; 66 events accepted, 22 attended): https://x.com/RVAClassic/status/2130338609643602205. An unboxing of OKX Vietnam's Christmas care package (16 December 2026): https://x.com/RVAClassic/status/2133222838173888824, paired with a giveaway: https://x.com/RVAClassic/status/2133133819926688188. An unboxing of Binance's Christmas care package (21 December 2026): https://x.com/RVAClassic/status/2135038296527196213
 - Client films: the launch video and product demo for Helm Trading. A client video for swap.io (11 November 2026): https://x.com/RVAClassic/status/2120373032955130178. A Breakpoint merch video for Solana Spaces (November 2026): https://x.com/RVAClassic/status/2123154958627598374. Photography and video for Photon.
-- Pinned post, “same same but different @toly”: 38,726 views and 217 likes as of 25 December 2026. https://x.com/RVAClassic/status/2122354442532188534
+- Pinned post, “same same but different @toly”: 38,774 views and 217 likes as of 26 December 2026. https://x.com/RVAClassic/status/2122354442532188534
 
 ## Interviews and articles
 
-- [Your Average Tech Founder (YATF!), Episode 1: He got a high-paying job by... going to the toilet?](https://www.youtube.com/watch?v=q5FvQvQmQbY), billed on its cover as "Homeless to Silicon Valley in 1 year"
+- [Your Average Tech Founder (YATF!), Episode 1: He got a high-paying job by... going to the toilet?](https://www.youtube.com/watch?v=q5FvQvQmQbY), billed on its cover as "Homeless to Silicon Valley in 1 year". The full 84 minutes are also on X: https://x.com/RVAClassic/status/2134574800194719828
+- [Make APAC Great Again: member spotlight on Matt, 15 December 2026](https://x.com/magainweb3/status/2132792600436596965). An invite-only collective of 250+ KOLs in Asia-Pacific.
 - [Web3 TV: Founder of Operator Uplift at Breakpoint 2025](https://www.youtube.com/watch?v=bd5P4LVTSeE)
 - [Ivy Tier: Starting Virginia Velocity at 14](https://www.youtube.com/watch?v=hMhkIQyLEXo)
 - [Web3 Educator: Showcase with Yinusa: Operator Uplift](https://www.youtube.com/watch?v=Da29BFeaadk)
@@ -97,7 +100,7 @@ As listed on Matt's X profile on 6 December 2026. Candles was updated by Matt on
   - Booths and events: a sponsored Operator Uplift booth at WISE HCMC+ 2026, and hosted events with up to 600 RSVPs.
   - Interviews: episode 1 of the YATF! (Your Average Tech Founder) podcast, Superteam Spotlight at Breakpoint 2026, Web3 TV at Breakpoint 2025, a founder interview with Benyam Ephrem, and two more podcast episodes.
   - Articles: CEO Weekly, Voyage New York and New York Weekly (branded content).
-  - Audience: 9,798 followers on X, 2,154 on TikTok and 7K on LinkedIn; three recent TikToks passed 66K, 62K and 46K views.
+  - Audience: 9,796 followers on X, 2,154 on TikTok and 7K on LinkedIn; three recent TikToks passed 66K, 62K and 46K views.
 - Video editing, graphic design, social media management and business development: quoted per project.
 - [Book a 15-minute call](https://cal.com/rvaclassic/15min)
 
